@@ -15,9 +15,6 @@
   const mes = (s) => { const [d, m, y] = s.split('-'); return ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][+m - 1] + ' de ' + y; };
   // primera oración (o dos, si la primera es muy corta)
   const short = (t) => { const s = t.match(/[^.]+\.(\s|$)/g) || [t]; return (s[0].length < 70 && s[1] ? s[0] + s[1] : s[0]).trim(); };
-  // ciudad de la lista → lugar de la sección Sector donde están sus clínicas
-  const SECTOR_DE = { duran: 'guayaquil', cayambe: 'quito' };
-  const placeFor = (id) => { const L = window.EC_CLINICAS.lugares; return L.find((l) => l.id === id) || L.find((l) => l.id === SECTOR_DE[id]) || null; };
   const periodo = () => `${mes(GUIA.desde)} a ${mes(GUIA.hasta)}`;
 
   /* ═════════════ Inicio ═════════════ */
@@ -76,7 +73,7 @@
           <ol class="route">
             <li><span class="num">01</span><div><h3><a href="#/provincias">Provincia</a></h3><p>Las 24 provincias en el mapa, con su capital y las ciudades que más se piden. ${top4.map(([id]) => P[id].name).join(', ')} concentran el ${top4pct} % de los casos.</p></div><div class="meta"><span>24</span></div></li>
             <li><span class="num">02</span><div><h3><a href="#/ciudades">Ciudad</a></h3><p>Las ${CITIES.length} ciudades más frecuentes, ordenadas por número de casos, con su provincia y su cantón.</p></div><div class="meta"><span>${CITIES.length}</span></div></li>
-            <li><span class="num">03</span><div><h3><a href="#/sectores">Sector</a></h3><p>Las clínicas dentales de la red en el mapa, separadas por las zonas del listado de proveedores: norte, centro y sur de Quito y Guayaquil, los valles y las demás ciudades.</p></div><div class="meta"><span>${window.EC_CLINICAS.lugares.length} ciudades</span></div></li>
+            <li><span class="num">03</span><div><h3><a href="#/sectores">Sector</a></h3><p>Quito, Guayaquil y Cuenca divididas en zonas de colores (norte, centro, sur, valles) con sus sectores más comunes, para saber hacia dónde queda lo que dicta el cliente.</p></div><div class="meta"><span>${window.EC_SECTORES.ciudades.length} ciudades</span></div></li>
           </ol>
           <div class="extras two" id="division">
             <div class="extra"><h3>Además: el cantón</h3><p>Cada provincia se divide en cantones (223 en todo el país). Cada cantón tiene una ciudad principal, la <b>cabecera cantonal</b>, que casi siempre lleva su mismo nombre: cantón Cuenca, ciudad de Cuenca. A veces no: la cabecera del cantón Lago Agrio es Nueva Loja, y la de Francisco de Orellana es El Coca.</p></div>
@@ -115,8 +112,7 @@
       </div>`;
     const A = root.querySelector('#atlas'), detail = root.querySelector('#detail'), plist = root.querySelector('#plist'), q = root.querySelector('#q'), count = root.querySelector('#count');
     const map = new EC.AtlasMap(root.querySelector('#map'));
-    map.setScene({ focus: 'all', tint: 0.5, labels: 'provinces', places: 'capitals', equator: false, cantones: false }, { animate: false });
-    map.view.insertAdjacentHTML('beforeend', legendHTML());
+    map.setScene({ focus: 'all', tint: 0.6, labels: 'provinces', places: 'capitals', equator: false, cantones: false, regions: 'provinces' }, { animate: false });
     const buttons = {};
     const order = EC.PROV_IDS.slice().sort((a, b) => provCases(b) - provCases(a) || P[a].name.localeCompare(P[b].name, 'es'));
     function buildList(filter = '') {
@@ -207,18 +203,8 @@
     q.addEventListener('input', () => buildList(norm(q.value.trim())));
 
     function clinicsHTML(c) {
-      const pl = placeFor(c.id);
-      if (pl) {
-        const z = pl.id !== c.id ? pl.zonas.find((x) => norm(x.name) === norm(c.name)) : null;
-        const n = z ? z.clinicas.length : pl.zonas.reduce((a, x) => a + x.clinicas.length, 0);
-        return `<a class="btn arrow" href="#/sectores/${pl.id}" style="margin-top:1.2rem">Ver ${n === 1 ? 'su clínica' : 'sus ' + n + ' clínicas'}${z ? ' (zona ' + esc(z.name) + ' de ' + esc(pl.name) + ')' : ''}</a>`;
-      }
-      // sin clínica propia: la más cercana de la red
-      let best = null;
-      window.EC_CLINICAS.lugares.forEach((l) => l.zonas.forEach((z) => z.clinicas.forEach((k) => { const d = Math.hypot(k.x - c.x, k.y - c.y); if (!best || d < best.d) best = { d, l, z, k }; })));
-      if (!best) return '';
-      const km = Math.round(best.d * 0.278);
-      return `<p class="note-plain">No hay clínica de la red en ${esc(c.name)}. La más cercana está en <a href="#/sectores/${best.l.id}">${esc(best.l.id === 'quito' || best.l.id === 'guayaquil' ? (/^(Norte|Sur|Centro)$/.test(best.z.name) ? best.z.name + ' de ' + best.l.name : best.z.name.startsWith('Valles') ? best.z.name + ' (' + best.l.name + ')' : best.z.name) : best.l.name)}</a>, a unos ${km} km en línea recta.</p>`;
+      const sc = window.EC_SECTORES.ciudades.find((x) => x.id === c.id);
+      return sc ? `<a class="btn arrow" href="#/sectores/${c.id}" style="margin-top:1.2rem">Ver sus zonas y sectores</a>` : '';
     }
     function render() {
       const c = city, p = P[c.prov], reg = EC.REGIONS[p.region];
@@ -256,105 +242,73 @@
     return { destroy: () => map.destroy() };
   };
 
-  /* ═════════════ 3 · Sector (clínicas por zona) ═════════════ */
+  /* ═════════════ 3 · Sector (zonas de color con sus sectores) ═════════════ */
   V.sectores = function (root, app, param) {
-    const CL = window.EC_CLINICAS;
-    const places = CL.lugares;
-    const byProv = {};
-    places.forEach((l) => (byProv[l.prov] = byProv[l.prov] || []).push(l));
-    const provOrder = Object.keys(byProv).sort((a, b) => (P[a] ? P[a].name : a).localeCompare(P[b] ? P[b].name : b, 'es'));
-    const count = (l) => l.zonas.reduce((a, z) => a + z.clinicas.length, 0);
+    const CITYS = window.EC_SECTORES.ciudades;
     root.innerHTML = `
-      <h1 class="sr-only page-title" tabindex="-1">Clínicas dentales por zona</h1>
+      <h1 class="sr-only page-title" tabindex="-1">Zonas y sectores de la ciudad</h1>
       <div class="atlas sectors" id="sectors">
-        <aside class="atlas-side" aria-label="Zonas y clínicas">
-          <div class="side-block"><p class="step-tag">3 · Sector</p><label class="lbl" for="city">Ciudad</label>
-            <select class="search" id="city">${provOrder.map((pv) => `<optgroup label="${esc(P[pv] ? P[pv].name : pv)}">${byProv[pv].map((l) => `<option value="${l.id}">${esc(l.name)}${l.aka ? ' (' + esc(l.aka) + ')' : ''} · ${count(l)} ${count(l) === 1 ? 'clínica' : 'clínicas'}</option>`).join('')}</optgroup>`).join('')}</select>
-            <p class="foot-note" style="margin-top:.7rem">Clínicas dentales de la red, por zona y por barrio. En Quito, Guayaquil y Cuenca las áreas del mapa son parroquias urbanas o barrios.</p></div>
+        <aside class="atlas-side" aria-label="Zonas y sectores">
+          <div class="side-block"><p class="step-tag">3 · Sector</p>
+            <div class="filters" id="tabs" role="group" aria-label="Ciudad">${CITYS.map((c) => `<button type="button" class="chip tab" data-city="${c.id}">${esc(c.name)}</button>`).join('')}</div>
+            <p class="foot-note" style="margin-top:.8rem">Cada color es una zona de la ciudad; dentro, sus sectores más comunes. Toque una zona o un sector para verlo en el mapa.</p></div>
           <div class="side-block" style="border-bottom:none"><ul class="zones" id="zones"></ul><p class="foot-note" id="snote"></p></div>
         </aside>
         <div class="atlas-stage"><div class="stage-map"><div id="map" style="height:100%"></div></div></div>
       </div>`;
-    const sel = root.querySelector('#city'), zones = root.querySelector('#zones'), snote = root.querySelector('#snote');
-    const map = new EC.AtlasMap(root.querySelector('#map'), { label: 'Mapa de clínicas dentales' });
-    const SCENE = { tint: 0.4, labels: false, places: false, equator: false, cantones: false, regions: true };
+    const tabs = root.querySelector('#tabs'), zones = root.querySelector('#zones'), snote = root.querySelector('#snote');
+    const map = new EC.AtlasMap(root.querySelector('#map'), { label: 'Mapa de zonas y sectores' });
+    const SCENE = { tint: 0.25, labels: false, places: false, equator: false, cantones: false, regions: false };
     map.setScene({ ...SCENE, focus: 'all' }, { animate: false });
-    let place = null;
-    const clinicBtns = {};
-    const boxOf = (list, min = 40) => {
-      const xs = list.map((s) => s.x), ys = list.map((s) => s.y);
-      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      const w = Math.max((x1 - x0) * 1.5, min), h = Math.max((y1 - y0) * 1.5, min);
-      return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
+    let city = null;
+    const secBtns = {};
+    const bbox = (ids) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      ids.forEach((id) => { const e = map.areaEl[id]; if (!e) return; const b = e.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+      return x0 === Infinity ? null : { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     };
+    const go = (b, animate = true) => { if (!b) return; const f = map.fit(b, 0.06); if (animate) map.flyTo(f, 650); else map.setView(map.clampView(f)); };
     function openZone(i, fly = true) {
       zones.querySelectorAll('.zone').forEach((li, k) => { const on = k === i; li.classList.toggle('is-open', on); li.querySelector('.zhead').setAttribute('aria-expanded', on); });
-      map.markActive(null);
-      if (fly) map.flyTo(map.fit(boxOf(place.zonas[i].clinicas, place.areas ? 40 : 90), 0), 700);
+      map.markZone(i); map.markArea(null);
+      Object.values(secBtns).forEach((b) => b.classList.remove('is-active'));
+      if (fly) go(bbox(city.zonas[i].sectores.map((s) => s.id)));
     }
-    function flyBarrio(list) {
-      map.markActive(null);
-      const pg = list[0].pg, el2 = pg && map.areaEl && map.areaEl[pg];
-      map.markArea(pg || null);
-      if (el2) { const bb = el2.getBBox(); map.flyTo(map.fit({ x: bb.x, y: bb.y, w: bb.width, h: bb.height }, 0.08), 600); }
-      else map.flyTo(map.fit(boxOf(list), 0), 600);
-    }
-    function focusClinic(id) {
-      const zi = place.zonas.findIndex((z) => z.clinicas.some((c) => c.id === id));
+    function focusSector(id) {
+      const zi = city.zonas.findIndex((z) => z.sectores.some((s) => s.id === id));
       if (zi < 0) return;
       openZone(zi, false);
-      const c = place.zonas[zi].clinicas.find((x) => x.id === id);
-      map.markActive(id);
-      map.flyTo(map.fit({ x: c.x - 9, y: c.y - 9, w: 18, h: 18 }, 0), 700);
-      Object.entries(clinicBtns).forEach(([k, b]) => b.classList.toggle('is-active', k === id));
-      if (clinicBtns[id]) clinicBtns[id].scrollIntoView({ block: 'nearest' });
-    }
-    const conBarrios = () => place.barrios.length > 1 || (place.barrios[0] && place.barrios[0].name !== 'Centro');
-    function pick(id, animate = true) {
-      place = places.find((l) => l.id === id) || places[0];
-      sel.value = place.id;
-      zones.innerHTML = ''; Object.keys(clinicBtns).forEach((k) => delete clinicBtns[k]);
-      place.zonas.forEach((z, i) => {
-        const head = el('button', { type: 'button', class: 'zhead', 'aria-expanded': 'false' }, [z.name, el('small', null, z.clinicas.length + (z.clinicas.length === 1 ? ' clínica' : ' clínicas'))]);
-        head.addEventListener('click', () => openZone(i));
-        const ul = el('ul', { class: 'clist2' });
-        const groups = {};
-        z.clinicas.forEach((c) => (groups[c.barrio] = groups[c.barrio] || []).push(c));
-        Object.keys(groups).sort((a, b) => a.localeCompare(b, 'es')).forEach((bn) => {
-          if (!conBarrios()) { groups[bn].forEach((c) => { const b = el('button', { type: 'button' }, [el('b', null, c.name), el('span', null, c.dir || '')]); b.addEventListener('click', () => focusClinic(c.id)); clinicBtns[c.id] = b; ul.append(el('li', null, b)); }); return; }
-          const bh = el('li', { class: 'barrio' }, el('button', { type: 'button', class: 'bhead' }, [bn, el('small', null, String(groups[bn].length))]));
-          bh.querySelector('button').addEventListener('click', () => flyBarrio(groups[bn]));
-          ul.append(bh);
-          groups[bn].forEach((c) => {
-            const b = el('button', { type: 'button' }, [el('b', null, c.name), el('span', null, c.dir || '')]);
-            b.addEventListener('click', () => focusClinic(c.id));
-            clinicBtns[c.id] = b; ul.append(el('li', null, b));
-          });
-        });
-        zones.append(el('li', { class: 'zone' + (place.zonas.length === 1 && z.name === 'Todas las clínicas' ? ' solo' : '') }, [head, ul]));
-      });
-      const all = place.zonas.flatMap((z) => z.clinicas);
-      map.setAreas(place.areas || []);
-      if (conBarrios()) map.setSectors(place.barrios);
-      else { const cl = place.zonas.flatMap((z) => z.clinicas); map.setSectors([{ name: place.name, x: cl.reduce((a, k) => a + k.x, 0) / cl.length, y: cl.reduce((a, k) => a + k.y, 0) / cl.length + 5 }]); }
-      map.setMarkers(all.map((c) => ({ id: c.id, x: c.x, y: c.y, type: 'clinica', glyph: '+', typeName: 'Clínica', label: c.name, note: c.dir })));
-      const prov = P[place.prov] ? P[place.prov].name : '';
-      snote.textContent = `${place.name}${prov ? ', ' + prov : ''}. Ubicación aproximada: el punto indica el sector, no la puerta de la clínica. Confirme siempre con la dirección y el mapa de despacho.`;
-      map.setScene({ ...SCENE, labels: place.areas ? false : 'provinces', focus: 'all' }, { animate: false });
-      { const f0 = map.fit(place.areas ? boxOf(place.zonas[0].clinicas) : boxOf(place.zonas[0].clinicas, 90), 0); if (animate) map.flyTo(f0, 700); else map.setView(map.clampView(f0)); }
-      openZone(0, false);
-      history.replaceState(null, '', '#/sectores/' + place.id);
-    }
-    sel.addEventListener('change', () => pick(sel.value));
-    map.on('marker', (id) => focusClinic(id));
-    map.on('area', (id) => {
-      const all = place.zonas.flatMap((z) => z.clinicas.filter((c) => c.pg === id));
       map.markArea(id);
-      if (!all.length) return;
-      const zi = place.zonas.findIndex((z) => z.clinicas.some((c) => c.pg === id));
-      openZone(zi, false); flyBarrio(all);
-      if (clinicBtns[all[0].id]) clinicBtns[all[0].id].scrollIntoView({ block: 'nearest' });
-    });
+      Object.entries(secBtns).forEach(([k, b]) => b.classList.toggle('is-active', k === id));
+      go(bbox([id]));
+    }
+    function pick(id, animate = true) {
+      city = CITYS.find((c) => c.id === id) || CITYS[0];
+      tabs.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-pressed', b.dataset.city === city.id));
+      zones.innerHTML = ''; Object.keys(secBtns).forEach((k) => delete secBtns[k]);
+      city.zonas.forEach((z, i) => {
+        if (!z.sectores.length) return;
+        const head = el('button', { type: 'button', class: 'zhead', 'aria-expanded': 'false' }, [el('span', { class: 'zsw', style: `--zc:${z.color}` }), z.name, el('small', null, z.sectores.length + (z.sectores.length === 1 ? ' sector' : ' sectores'))]);
+        head.addEventListener('click', () => openZone(i));
+        const box = el('div', { class: 'secs' });
+        z.sectores.slice().sort((a, b) => a.name.localeCompare(b.name, 'es')).forEach((s) => {
+          const b = el('button', { type: 'button', class: 'chip sec', style: `--zc:${z.color}` }, s.name);
+          b.addEventListener('click', () => focusSector(s.id));
+          secBtns[s.id] = b; box.append(b);
+        });
+        zones.append(el('li', { class: 'zone', 'data-z': i }, [head, box]));
+      });
+      map.setMarkers([]);
+      map.setAreas(city.areas.map((a) => ({ ...a, color: city.zonas[a.z].color })));
+      map.setSectors(city.zonas.flatMap((z) => z.sectores.map((s) => ({ name: s.name, x: s.x, y: s.y }))));
+      snote.textContent = `${city.name}, ${P[city.prov].name}. Límites de parroquias y barrios de OpenStreetMap: referenciales, no oficiales.`;
+      map.markZone(null);
+      go(bbox(city.areas.map((a) => a.id)), animate);
+      zones.querySelectorAll('.zone').forEach((li) => li.classList.remove('is-open'));
+      history.replaceState(null, '', '#/sectores/' + city.id);
+    }
+    tabs.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => pick(b.dataset.city)));
+    map.on('area', (id) => focusSector(id));
     pick(param, false);
     return { destroy: () => map.destroy() };
   };

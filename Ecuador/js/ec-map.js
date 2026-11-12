@@ -88,6 +88,18 @@
         const meta = EC.PROVS[p.id];
         this.fillEl[p.id] = svg('path', { class: 'fill', d: p.d, 'data-id': p.id, 'data-region': meta.region }, this.gFills);
       }
+      // Un color por provincia sin repetir entre vecinas (coloreo voraz; se usa con regions: 'provinces')
+      {
+        const adj = G.adjacency || {}, col = {}, used = new Array(8).fill(0);
+        const nb = (id) => new Set([...(adj[id] || []), ...Object.keys(adj).filter((k) => (adj[k] || []).includes(id))]);
+        G.provinces.map((p) => p.id).sort((a, b) => nb(b).size - nb(a).size).forEach((id) => {
+          const taken = new Set([...nb(id)].map((n) => col[n]).filter((v) => v != null));
+          let best = -1;
+          for (let k = 0; k < 8; k++) if (!taken.has(k) && (best < 0 || used[k] < used[best])) best = k;
+          col[id] = best; used[best]++;
+          this.fillEl[id].setAttribute('data-pc', best);
+        });
+      }
       this.gIslands = svg('g', { class: 'isl-fills' }, s);
       // Islas (contorno propio para dar más peso visual a Galápagos)
       this.gLines = svg('g', { class: 'lines' }, s);
@@ -417,6 +429,7 @@
       const r = this.root;
       r.classList.toggle('no-relief', !L('relief'));
       r.classList.toggle('no-regions', !L('regions'));
+      r.classList.toggle('prov-colors', L('regions') === 'provinces');
       r.classList.toggle('show-equator', !!L('equator'));
       r.classList.toggle('show-cantones', !!L('cantones'));
       r.classList.toggle('show-graticule', L('graticule') !== false);
@@ -551,7 +564,18 @@
     setAreas(list) {
       if (!this.gAreas) { this.gAreas = svg('g', { class: 'areas' }); this.svg.insertBefore(this.gAreas, this.gRefs || this.gSectors || this.gLabels); }
       this.gAreas.textContent = ''; this.areaEl = {};
-      for (const a of list || []) this.areaEl[a.id] = svg('path', { class: 'area' + (a.hot ? ' hot' : ''), d: a.d, 'data-id': a.id, 'fill-rule': 'evenodd' }, this.gAreas);
+      for (const a of list || []) {
+        const p = svg('path', { class: 'area' + (a.hot ? ' hot' : '') + (a.color ? ' zarea' : ''), d: a.d, 'data-id': a.id, 'data-z': a.z == null ? '' : a.z, 'fill-rule': 'evenodd' }, this.gAreas);
+        if (a.color) p.style.setProperty('--zc', a.color);
+        this.areaEl[a.id] = p;
+      }
+    }
+
+    // Resalta una zona (índice) y atenúa las demás; null las muestra todas por igual.
+    markZone(z) {
+      if (!this.gAreas) return;
+      this.gAreas.classList.toggle('has-sel', z != null);
+      for (const p of Object.values(this.areaEl || {})) p.classList.toggle('in-sel', z != null && p.dataset.z === String(z));
     }
 
     markArea(id) { for (const k of Object.keys(this.areaEl || {})) this.areaEl[k].classList.toggle('is-sel', k === id); }

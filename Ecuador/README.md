@@ -2,9 +2,9 @@
 
 Guía de consulta para ubicar direcciones dictadas por teléfono. Las direcciones se piden siempre en este orden, y el módulo tiene exactamente tres secciones:
 
-1. **Provincia**: las 24 provincias en el mapa, ordenadas por número de casos, con capital, región, ciudades frecuentes y limítrofes.
+1. **Provincia**: las 24 provincias en el mapa, cada una con su color, ordenadas por número de casos, con capital, región, ciudades frecuentes y limítrofes.
 2. **Ciudad**: las ciudades más frecuentes (las que superan 10 casos en el reporte), con su provincia, cantón y altitud.
-3. **Sector**: las clínicas dentales de la red en el mapa, separadas por las zonas del listado de proveedores (Quito: norte, centro, sur, valles, Machachi, Cayambe, Guayllabamba; Guayaquil: norte, centro, sur, Durán, Milagro; Cuenca por zonas; y 28 ciudades más). En Quito, Guayaquil y Cuenca el mapa dibuja los límites de los barrios (parroquias urbanas y barrios de OpenStreetMap; `tools/fetch-barrios.js`) y cada clínica se asigna al que la contiene. La ubicación es aproximada: el sector o la cabecera, no la puerta.
+3. **Sector**: Quito, Guayaquil y Cuenca divididas en zonas de colores (norte, centro, sur, valles…) con sus sectores más comunes dibujados con sus límites (parroquias urbanas y barrios de OpenStreetMap). La agrupación está en `tools/zonas-sectores.json` y se genera con `node tools/build-sectores.js`.
 
 La portada (`#/`) es una introducción breve al país: seis datos y cómo se dicta una dirección.
 
@@ -13,14 +13,13 @@ La portada (`#/`) es una introducción breve al país: seis datos y cómo se dic
 ## De dónde sale qué
 - **Qué ciudades y en qué orden:** reporte de asistencias (`transference_*.xlsx`, junio a octubre de 2026, 2 763 casos en Ecuador). Solo se guarda el conteo agregado en `tools/data/frecuencia.json`; el Excel y los datos de personas no se publican.
 - Algunas «ciudades» del reporte son en realidad barrios o parroquias (Belisario Quevedo, Solanda, Bellavista, Lizarzaburu, Ayacucho, Carcelén…). El constructor las suma a su ciudad y las lista como sector.
-- **Clínicas:** listado de proveedores dentales (`Listado de Asignacion Proveedores…xlsx`, noviembre de 2026). En `tools/data/clinicas.json` solo se guardan nombre, dirección, ciudad y zona; **no** se publican teléfonos, prioridades ni instrucciones internas ("no sugerir"). `tools/build-clinicas.js` las ubica con anclas aproximadas (sectores de `js/guia-data.js` o coordenadas).
 
 ## Límites del módulo
 Es una ayuda de contexto. **No sustituye** el mapa de despacho ni la ubicación en vivo del cliente. Los límites son referenciales y las posiciones de los sectores son aproximadas. El mapa no muestra calles.
 
 ## Estructura
 - `js/content-provincias.js`: textos y cifras de las 24 provincias.
-- `js/guia-data.js`: frecuencias y ciudades (generado por `tools/build-guia.js`). `js/clinicas-data.js`: clínicas por zona (generado por `tools/build-clinicas.js`).
+- `js/guia-data.js`: frecuencias y ciudades (generado por `tools/build-guia.js`). `js/sectores-data.js`: zonas y sectores (generado por `tools/build-sectores.js`).
 - `js/ec-map.js`: componente de mapa (SVG, zoom, arrastre, teclado, marcadores).
 - `js/geo-data.js`: geometría de provincias (generado).
 - `js/ec-views.js`, `js/ec-app.js`: pantallas y enrutador.

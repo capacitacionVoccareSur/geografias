@@ -30,18 +30,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await go('#/ciudades/guayaquil');
   ok((await p.$eval('#detail h2', (e) => e.textContent)) === 'Guayaquil', 'debe abrir Guayaquil');
   await go('#/ciudades/el-coca'); ok((await p.$eval('#detail h2', (e) => e.textContent)) === 'El Coca', 'El Coca debe existir con ese nombre');
-  await go('#/ciudades/la-troncal'); ok(/más cercana/.test(await p.$eval('#detail', (e) => e.textContent)), 'La Troncal debe sugerir la clínica más cercana');
+  await go('#/ciudades/quito'); ok(!!(await p.$('#detail a[href="#/sectores/quito"]')), 'Quito debe enlazar a sus zonas');
   await go('#/'); ok(!!(await p.$('#division')), 'el inicio debe explicar cantón y parroquia');
   console.log('ciudades:', nCities);
 
+  await go('#/provincias');
+  ok((await p.$$eval('.fill[data-pc]', (f) => new Set(f.map((x) => x.dataset.pc)).size)) >= 4, 'cada provincia debe tener su color');
+
   await go('#/sectores/quito');
-  ok((await p.$$('.zone')).length === 8, 'Quito debe tener 8 zonas');
-  ok((await p.$$('.ref')).length === 33, 'Quito debe mostrar sus 33 clínicas');
-  await p.click('.zone:nth-child(3) .zhead'); await sleep(900);
-  ok((await p.$$('.ref')).length === 33, 'el mapa conserva todas las clínicas de la ciudad');
-  await p.click('.zone.is-open .clist2 li:not(.barrio) button'); await sleep(900);
-  ok(!!(await p.$('.ref.is-active')), 'debe resaltar la clínica');
-  await go('#/sectores/guayaquil'); ok((await p.$$('.zone')).length === 5, 'Guayaquil debe tener 5 zonas');
+  const nz = (await p.$$('.zone')).length, na = (await p.$$('.area.zarea')).length;
+  ok(nz >= 4, 'Quito debe tener sus zonas'); ok(na >= 25, 'Quito debe dibujar sus sectores');
+  ok((await p.$$('.ref')).length === 0, 'no debe haber clínicas');
+  await p.click('.zone:nth-child(4) .zhead'); await sleep(800);
+  ok((await p.$$('.area.zarea.in-sel')).length >= 5, 'la zona Sur debe resaltarse');
+  await p.click('.zone.is-open .chip.sec'); await sleep(800);
+  ok(!!(await p.$('.area.zarea.is-sel')), 'debe resaltar el sector');
+  console.log('sectores Quito: zonas', nz, '| áreas', na);
+  await go('#/sectores/guayaquil'); ok((await p.$$('.zone')).length === 4, 'Guayaquil debe tener 4 zonas');
   await go('#/sectores/cuenca'); ok((await p.$$('.zone')).length === 5, 'Cuenca debe tener 5 zonas');
 
   await go('#/atlas');

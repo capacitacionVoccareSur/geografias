@@ -529,3 +529,26 @@ select.search { appearance: none; cursor: pointer; }
 .note-plain { margin-top: 1.2rem; color: var(--ink-2); }
 .zone.solo { border-top: none; }
 .zone.solo .zhead { display: none; }
+/* Un color por provincia (sección Provincia) */
+.prov-colors .fill[data-pc='0'] { --rc: #d9a13b; }
+.prov-colors .fill[data-pc='1'] { --rc: #c75b3c; }
+.prov-colors .fill[data-pc='2'] { --rc: #5f8f55; }
+.prov-colors .fill[data-pc='3'] { --rc: #3f7da6; }
+.prov-colors .fill[data-pc='4'] { --rc: #9468ad; }
+.prov-colors .fill[data-pc='5'] { --rc: #cf7d9c; }
+.prov-colors .fill[data-pc='6'] { --rc: #8a9a35; }
+.prov-colors .fill[data-pc='7'] { --rc: #3e9d93; }
+/* Zonas de color (sección Sector) */
+.area.zarea { fill: var(--zc); fill-opacity: 0.42; stroke: #fff; stroke-opacity: 0.9; stroke-width: 1.1; cursor: pointer; mix-blend-mode: normal; }
+.area.zarea:hover { fill-opacity: 0.6; }
+.areas.has-sel .area.zarea { fill-opacity: 0.14; }
+.areas.has-sel .area.zarea.in-sel { fill-opacity: 0.55; }
+.area.zarea.is-sel, .areas.has-sel .area.zarea.is-sel { fill-opacity: 0.8; stroke: var(--ink); stroke-width: 2; }
+.zsw { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 2px; background: var(--zc); margin-right: 0.55rem; flex: none; align-self: center; }
+.zone .zhead { justify-content: flex-start; }
+.zone .zhead small { margin-left: auto; }
+.secs { display: none; flex-wrap: wrap; gap: 0.35rem; padding: 0.1rem 0.2rem 0.9rem; }
+.zone.is-open .secs { display: flex; }
+.chip.sec { cursor: pointer; text-transform: none; letter-spacing: 0.02em; font-size: 0.74rem; border-color: color-mix(in srgb, var(--zc) 60%, transparent); background: color-mix(in srgb, var(--zc) 12%, transparent); color: var(--ink); }
+.chip.sec:hover { background: color-mix(in srgb, var(--zc) 28%, transparent); }
+.chip.sec.is-active { background: var(--zc); color: #fff; border-color: var(--zc); }

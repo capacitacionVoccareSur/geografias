@@ -1,0 +1,32 @@
+{
+  "quito": {
+    "name": "Quito", "prov": "pichincha",
+    "zonas": [
+      { "name": "Norte", "color": "#3f7da6", "sectores": ["Carcelén", "El Condado", "Ponceano", "Comité del Pueblo", "Cotocollao", "Kennedy", "La Concepción", "Cochapamba", "San Isidro del Inca", "Calderón", "Pomasqui", "Llano Chico"] },
+      { "name": "Centro norte", "color": "#3e9d93", "sectores": ["Iñaquito", "Jipijapa", "Rumipamba", "Belisario Quevedo", "Mariscal Sucre"] },
+      { "name": "Centro", "color": "#d9a13b", "sectores": ["Centro Histórico", "San Juan", "Itchimbia", "La Libertad", "Puengasí"] },
+      { "name": "Sur", "color": "#c75b3c", "sectores": ["Chimbacalle", "La Magdalena", "Chilibulo", "La Argelia", "San Bartolo", "La Ferroviaria", "Solanda", "La Mena", "Chillogallo", "Quitumbe", "La Ecuatoriana", "Turubamba", "Guamaní"] },
+      { "name": "Valle de Tumbaco", "color": "#9468ad", "sectores": ["Cumbayá", "Tumbaco", "Puembo", "Nayón", "Zámbiza"] },
+      { "name": "Valle de los Chillos", "color": "#cf7d9c", "sectores": ["Conocoto", "Alangasí", "Guangopolo", "La Merced", "Amaguaña"] }
+    ]
+  },
+  "guayaquil": {
+    "name": "Guayaquil", "prov": "guayas",
+    "zonas": [
+      { "name": "Norte", "color": "#3f7da6", "sectores": ["Alborada", "Sauces", "Samanes", "Ciudadela Garzota", "Guayacanes", "Kennedy Norte", "Kennedy", "Urdesa", "Urdesa Central", "Urdenor 1", "Las Orquideas", "Los Vergeles", "Pascuales", "Bastión Popular", "Prosperina", "Mapasingue", "La Florida", "Los Ceibos"] },
+      { "name": "Centro", "color": "#d9a13b", "sectores": ["Rocafuerte", "Bolívar-Sagrario", "Roca", "Olmedo-San Alejo", "Las Peñas", "Cerro Santa Ana", "Urdaneta", "Sucre", "Nueve de Octubre Oeste", "García Moreno", "Ayacucho", "Atarazana", "Orellana"] },
+      { "name": "Sur", "color": "#c75b3c", "sectores": ["Barrio Cuba", "Barrio Centenario", "La Saiba", "Ximena", "Guasmo Este", "Guasmo Oeste", "Floresta", "Los Esteros", "Huancavilca", "Isla Trinitaria", "Unión"] },
+      { "name": "Oeste (Suburbio y Vía a la Costa)", "color": "#5f8f55", "sectores": ["Febres Cordero", "Letamendi", "Batallón del Suburbio", "Puerto Lisa", "Abel Gilbert", "Puerto Azul Norte", "Puerto Azul Sur", "Belohorizonte", "Portal al Sol"] }
+    ]
+  },
+  "cuenca": {
+    "name": "Cuenca", "prov": "azuay",
+    "zonas": [
+      { "name": "Centro", "color": "#d9a13b", "sectores": ["El Sagrario", "Gil Ramírez Dávalos", "San Blas"] },
+      { "name": "Norte", "color": "#3f7da6", "sectores": ["Bellavista", "El Vecino", "Hermano Miguel", "Machángara"] },
+      { "name": "Este", "color": "#9468ad", "sectores": ["Totoracocha", "Cañaribamba", "Monay"] },
+      { "name": "Sur", "color": "#c75b3c", "sectores": ["Huayna Cápac", "Sucre", "Yanuncay"] },
+      { "name": "Oeste", "color": "#5f8f55", "sectores": ["San Sebastián", "El Batán"] }
+    ]
+  }
+}
