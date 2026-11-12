@@ -13,6 +13,11 @@
   const pct = (n) => U.num((n / GUIA.total) * 100, n / GUIA.total < 0.1 ? 1 : 0);
   const legendHTML = () => '<div class="map-legend" aria-hidden="true">' + REGION_ORDER.map((r) => `<span><i style="--c:${EC.REGIONS[r].color}"></i>${EC.REGIONS[r].name}</span>`).join('') + '</div>';
   const mes = (s) => { const [d, m, y] = s.split('-'); return ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][+m - 1] + ' de ' + y; };
+  // primera oración (o dos, si la primera es muy corta)
+  const short = (t) => { const s = t.match(/[^.]+\.(\s|$)/g) || [t]; return (s[0].length < 70 && s[1] ? s[0] + s[1] : s[0]).trim(); };
+  // ciudad de la lista → lugar de la sección Sector donde están sus clínicas
+  const SECTOR_DE = { duran: 'guayaquil', cayambe: 'quito' };
+  const placeFor = (id) => { const L = window.EC_CLINICAS.lugares; return L.find((l) => l.id === id) || L.find((l) => l.id === SECTOR_DE[id]) || null; };
   const periodo = () => `${mes(GUIA.desde)} a ${mes(GUIA.hasta)}`;
 
   /* ═════════════ Inicio ═════════════ */
@@ -52,7 +57,7 @@
           <dl class="fact-list">
             ${[
               ['Población', U.num(S.total.pop / 1e6, 1) + ' millones', 'Censo 2022, INEC'],
-              ['División', '24 provincias', 'Cada provincia se divide en cantones; cada cantón tiene una ciudad cabecera'],
+              ['División', '24 provincias', 'Provincia → cantón → parroquia. Ver «cantón» y «parroquia» más abajo'],
               ['Regiones', 'Cuatro', 'Costa, Sierra, Amazonía e Insular (Galápagos)'],
               ['Capital', 'Quito', 'En la Sierra, a 2 850 m de altura'],
               ['Ciudad más poblada', 'Guayaquil', 'En la Costa; es el puerto principal'],
@@ -73,6 +78,10 @@
             <li><span class="num">02</span><div><h3><a href="#/ciudades">Ciudad</a></h3><p>Las ${CITIES.length} ciudades más frecuentes, ordenadas por número de casos, con su provincia y su cantón.</p></div><div class="meta"><span>${CITIES.length}</span></div></li>
             <li><span class="num">03</span><div><h3><a href="#/sectores">Sector</a></h3><p>Las clínicas dentales de la red en el mapa, separadas por las zonas del listado de proveedores: norte, centro y sur de Quito y Guayaquil, los valles y las demás ciudades.</p></div><div class="meta"><span>${window.EC_CLINICAS.lugares.length} ciudades</span></div></li>
           </ol>
+          <div class="extras two" id="division">
+            <div class="extra"><h3>Además: el cantón</h3><p>Cada provincia se divide en cantones (223 en todo el país). Cada cantón tiene una ciudad principal, la <b>cabecera cantonal</b>, que casi siempre lleva su mismo nombre: cantón Cuenca, ciudad de Cuenca. A veces no: la cabecera del cantón Lago Agrio es Nueva Loja, y la de Francisco de Orellana es El Coca.</p></div>
+            <div class="extra"><h3>Además: la parroquia</h3><p>Cada cantón se divide en parroquias. Las <b>urbanas</b> son partes de la ciudad (en Quito, Iñaquito, Belisario Quevedo o Solanda); las <b>rurales</b> son pueblos fuera de ella pero dentro del mismo cantón (Cumbayá y Tumbaco pertenecen a Quito). Una parroquia no es otra ciudad: la ciudad es la del cantón y la parroquia sirve como sector.</p></div>
+          </div>
           <p class="foot-note" style="margin-top:var(--s5)">Las ciudades y su orden salen del reporte de asistencias de ${periodo()} (${U.num(GUIA.total)} casos). Es una ayuda de contexto: la dirección exacta se confirma siempre con el mapa de despacho o la ubicación que comparte el cliente.</p>
         </div>
       </section>
@@ -144,7 +153,7 @@
           <div><dt>Capital</dt><dd>${p.capital.replace(/ \(.*\)/, '')}<br><small>${U.num(p.capitalAlt)} m s. n. m.</small></dd></div>
           <div><dt>Casos reportados</dt><dd>${c ? U.num(c) : 'Ninguno'}<br><small>${c ? pct(c) + ' % del total' : 'en el período'}</small></dd></div>
         </dl>
-        <p style="margin-top:1.1rem">${U.tidy(p.resumen)}</p>
+        <p style="margin-top:1.1rem">${U.tidy(short(p.resumen))}</p>
         <h3>Ciudades más frecuentes</h3>
         ${cities.length ? `<ul class="reflist">${cities.map((x) => `<li><a class="rowlink" href="#/ciudades/${x.id}"><span>${esc(x.name)}</span><small>${U.num(x.n)} casos</small></a></li>`).join('')}</ul>` : '<p class="note-warn">Esta provincia no tiene ciudades entre las más frecuentes. Si llega un caso, se ubica con el mapa de despacho.</p>'}
         <h3>Limita con</h3>
@@ -197,6 +206,20 @@
     buildList();
     q.addEventListener('input', () => buildList(norm(q.value.trim())));
 
+    function clinicsHTML(c) {
+      const pl = placeFor(c.id);
+      if (pl) {
+        const z = pl.id !== c.id ? pl.zonas.find((x) => norm(x.name) === norm(c.name)) : null;
+        const n = z ? z.clinicas.length : pl.zonas.reduce((a, x) => a + x.clinicas.length, 0);
+        return `<a class="btn arrow" href="#/sectores/${pl.id}" style="margin-top:1.2rem">Ver ${n === 1 ? 'su clínica' : 'sus ' + n + ' clínicas'}${z ? ' (zona ' + esc(z.name) + ' de ' + esc(pl.name) + ')' : ''}</a>`;
+      }
+      // sin clínica propia: la más cercana de la red
+      let best = null;
+      window.EC_CLINICAS.lugares.forEach((l) => l.zonas.forEach((z) => z.clinicas.forEach((k) => { const d = Math.hypot(k.x - c.x, k.y - c.y); if (!best || d < best.d) best = { d, l, z, k }; })));
+      if (!best) return '';
+      const km = Math.round(best.d * 0.278);
+      return `<p class="note-plain">No hay clínica de la red en ${esc(c.name)}. La más cercana está en <a href="#/sectores/${best.l.id}">${esc(best.l.id === 'quito' || best.l.id === 'guayaquil' ? (/^(Norte|Sur|Centro)$/.test(best.z.name) ? best.z.name + ' de ' + best.l.name : best.z.name.startsWith('Valles') ? best.z.name + ' (' + best.l.name + ')' : best.z.name) : best.l.name)}</a>, a unos ${km} km en línea recta.</p>`;
+    }
     function render() {
       const c = city, p = P[c.prov], reg = EC.REGIONS[p.region];
       const alt = norm(p.capital).includes(norm(c.name)) ? p.capitalAlt : c.alt;
@@ -205,13 +228,14 @@
         <span class="chip region-chip"><i class="dot" style="--c:${reg.color}"></i>${reg.name}</span>
         <p class="eyebrow" style="margin:1rem 0 0">Provincia · <a href="#/provincias/${p.id}">${p.name}</a></p>
         <h2 tabindex="-1" style="margin-top:.2rem">${esc(c.name)}</h2>
+        ${c.aka ? `<p class="aka">También: ${esc(c.aka)}</p>` : ''}
         <dl class="grid">
           <div><dt>Provincia</dt><dd><a href="#/provincias/${p.id}">${p.name}</a></dd></div>
-          <div><dt>Cantón</dt><dd>${esc(c.canton)}</dd></div>
+          <div><dt>Cantón</dt><dd>${esc(c.canton)}<br><small>${norm(c.canton).includes(norm(c.name)) || norm(c.name).includes(norm(c.canton)) ? 'La ciudad es su cabecera' : 'Su cabecera es ' + esc(c.name)}</small></dd></div>
           <div><dt>Altitud</dt><dd>${alt != null ? '≈ ' + U.num(alt) + ' <small>m</small>' : '—'}</dd></div>
           <div><dt>Casos reportados</dt><dd>${U.num(c.n)}<br><small>${pct(c.n)} % del total</small></dd></div>
         </dl>
-        ${window.EC_CLINICAS.lugares.some((l) => l.id === c.id) ? `<a class="btn arrow" href="#/sectores/${c.id}" style="margin-top:1.2rem">Ver sus clínicas por zona</a>` : ''}
+        ${clinicsHTML(c)}
         ${same.length ? `<h3>Otras ciudades de ${p.name}</h3><div class="neigh">${same.map((x) => `<button class="chip" type="button" data-c="${x.id}">${esc(x.name)}</button>`).join('')}</div>` : ''}
         <p class="note-warn">El punto es la cabecera cantonal. Úselo para orientarse y confirme la dirección con el mapa de despacho.</p>`;
       detail.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => pick(b.dataset.c)));
@@ -245,8 +269,8 @@
       <div class="atlas sectors" id="sectors">
         <aside class="atlas-side" aria-label="Zonas y clínicas">
           <div class="side-block"><p class="step-tag">3 · Sector</p><label class="lbl" for="city">Ciudad</label>
-            <select class="search" id="city">${provOrder.map((pv) => `<optgroup label="${esc(P[pv] ? P[pv].name : pv)}">${byProv[pv].map((l) => `<option value="${l.id}">${esc(l.name)} · ${count(l)}</option>`).join('')}</optgroup>`).join('')}</select>
-            <p class="foot-note" style="margin-top:.7rem">Clínicas dentales de la red, separadas en las zonas del listado de proveedores y, dentro de cada zona, por barrio. En Quito, Guayaquil y Cuenca los barrios se dibujan con sus límites (parroquias urbanas y barrios de OpenStreetMap).</p></div>
+            <select class="search" id="city">${provOrder.map((pv) => `<optgroup label="${esc(P[pv] ? P[pv].name : pv)}">${byProv[pv].map((l) => `<option value="${l.id}">${esc(l.name)}${l.aka ? ' (' + esc(l.aka) + ')' : ''} · ${count(l)} ${count(l) === 1 ? 'clínica' : 'clínicas'}</option>`).join('')}</optgroup>`).join('')}</select>
+            <p class="foot-note" style="margin-top:.7rem">Clínicas dentales de la red, por zona y por barrio. En Quito, Guayaquil y Cuenca las áreas del mapa son parroquias urbanas o barrios.</p></div>
           <div class="side-block" style="border-bottom:none"><ul class="zones" id="zones"></ul><p class="foot-note" id="snote"></p></div>
         </aside>
         <div class="atlas-stage"><div class="stage-map"><div id="map" style="height:100%"></div></div></div>
@@ -257,16 +281,16 @@
     map.setScene({ ...SCENE, focus: 'all' }, { animate: false });
     let place = null;
     const clinicBtns = {};
-    const boxOf = (list) => {
+    const boxOf = (list, min = 40) => {
       const xs = list.map((s) => s.x), ys = list.map((s) => s.y);
       const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      const w = Math.max((x1 - x0) * 1.5, 40), h = Math.max((y1 - y0) * 1.5, 40);
+      const w = Math.max((x1 - x0) * 1.5, min), h = Math.max((y1 - y0) * 1.5, min);
       return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
     };
     function openZone(i, fly = true) {
       zones.querySelectorAll('.zone').forEach((li, k) => { const on = k === i; li.classList.toggle('is-open', on); li.querySelector('.zhead').setAttribute('aria-expanded', on); });
       map.markActive(null);
-      if (fly) map.flyTo(map.fit(boxOf(place.zonas[i].clinicas), 0), 700);
+      if (fly) map.flyTo(map.fit(boxOf(place.zonas[i].clinicas, place.areas ? 40 : 90), 0), 700);
     }
     function flyBarrio(list) {
       map.markActive(null);
@@ -307,16 +331,17 @@
             clinicBtns[c.id] = b; ul.append(el('li', null, b));
           });
         });
-        zones.append(el('li', { class: 'zone' }, [head, ul]));
+        zones.append(el('li', { class: 'zone' + (place.zonas.length === 1 && z.name === 'Todas las clínicas' ? ' solo' : '') }, [head, ul]));
       });
       const all = place.zonas.flatMap((z) => z.clinicas);
       map.setAreas(place.areas || []);
-      map.setSectors(conBarrios() ? place.barrios : []);
+      if (conBarrios()) map.setSectors(place.barrios);
+      else { const cl = place.zonas.flatMap((z) => z.clinicas); map.setSectors([{ name: place.name, x: cl.reduce((a, k) => a + k.x, 0) / cl.length, y: cl.reduce((a, k) => a + k.y, 0) / cl.length + 5 }]); }
       map.setMarkers(all.map((c) => ({ id: c.id, x: c.x, y: c.y, type: 'clinica', glyph: '+', typeName: 'Clínica', label: c.name, note: c.dir })));
       const prov = P[place.prov] ? P[place.prov].name : '';
       snote.textContent = `${place.name}${prov ? ', ' + prov : ''}. Ubicación aproximada: el punto indica el sector, no la puerta de la clínica. Confirme siempre con la dirección y el mapa de despacho.`;
-      map.setScene({ ...SCENE, focus: 'all' }, { animate: false });
-      { const f0 = map.fit(boxOf(place.zonas[0].clinicas), 0); if (animate) map.flyTo(f0, 700); else map.setView(map.clampView(f0)); }
+      map.setScene({ ...SCENE, labels: place.areas ? false : 'provinces', focus: 'all' }, { animate: false });
+      { const f0 = map.fit(place.areas ? boxOf(place.zonas[0].clinicas) : boxOf(place.zonas[0].clinicas, 90), 0); if (animate) map.flyTo(f0, 700); else map.setView(map.clampView(f0)); }
       openZone(0, false);
       history.replaceState(null, '', '#/sectores/' + place.id);
     }

@@ -14,7 +14,7 @@ const GEO = global.EC_GEO, CANT = window.EC_CANTONES, GUIA = window.EC_GUIA;
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const P = GEO.proj.main;
 const project = (lat, lon) => [Math.round((P.x0 + (lon - P.lonRef) * P.k) * 10) / 10, Math.round((P.y0 + (P.latRef - lat) * P.k) * 10) / 10];
-const SMALL = /^(De|Del|La|Las|Los|Y|E|En)$/;
+const SMALL = /^(De|Del|La|Las|Los|Y|E|En|A|Al|El)$/;
 const UP = /^(Rx|Ok|Bs|As|Go|G&o|St)$/i;
 const tc = (s) => s.toLowerCase().replace(/(^|[\s(\-\/´'])(\S+)/g, (m, a, b) => a + b.charAt(0).toUpperCase() + b.slice(1)).replace(/\S+/g, (w) => (SMALL.test(w) && true ? w.toLowerCase() : UP.test(w) ? w.toUpperCase() : w)).replace(/^./, (c) => c.toUpperCase());
 
@@ -64,6 +64,13 @@ const ZONA_NOMBRE = { 'VALLES DE  TUMBACO, CUMBAYA Y PUEMBO': 'Valles de Tumbaco
 const NAME_FIX = { 'prevedent by axxis': 'Prevedent by Axxis' };
 
 const POLYS = require('./lib/poligonos.js')(project, path.join(__dirname, 'cache'), { quito: 'Quito', guayaquil: 'Guayaquil', cuenca: 'Cuenca' });
+// Direcciones escritas todo en mayúsculas → mayúscula inicial por palabra; los códigos (S13-235, OE2-18, N24) se mantienen.
+const fmtDir = (d) => {
+  const letters = d.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '');
+  const up = letters.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').length;
+  if (!letters || up / letters.length < 0.6) return d;
+  return tc(d).replace(/\b([NSEO]{1,2})(\d)/gi, (m, a, b) => a.toUpperCase() + b).replace(/\b(Av|Mz|Pb|Upc|Cdla)\b/g, (m) => (m === 'Upc' || m === 'Pb' ? m.toUpperCase() : m));
+};
 const places = {};
 const used = {};
 const log = [];
@@ -72,7 +79,8 @@ for (const c of DATA) {
   const guayas = pid === 'guayas', quito = c.city === 'QUITO';
   const placeId = quito ? 'quito' : guayas ? 'guayaquil' : norm(CITY[c.city] || c.city).replace(/ /g, '-');
   const placeName = quito ? 'Quito' : guayas ? 'Guayaquil' : tc(CITY[c.city] || c.city);
-  const place = (places[placeId] = places[placeId] || { id: placeId, name: placeName, prov: pid, zonas: {} });
+  const AKA = { 'lago-agrio': 'Nueva Loja', 'el-coca': 'Puerto Francisco de Orellana' };
+  const place = (places[placeId] = places[placeId] || { id: placeId, name: placeName, aka: AKA[placeId], prov: pid, zonas: {} });
   let zona = c.zone ? ZONA_NOMBRE[c.zone] || tc(c.zone) : 'Todas las clínicas';
   const nname = norm(c.name.replace(/,$/, ''));
   if (placeId === 'cuenca') { const k = Object.keys(ZONA_CUENCA).find((z) => nname.startsWith(z)); zona = k ? ZONA_CUENCA[k] : 'Sin zona indicada'; }
@@ -107,11 +115,11 @@ for (const c of DATA) {
   }
   const z = (place.zonas[zona] = place.zonas[zona] || []);
   const name = NAME_FIX[nname] || tc(c.name.replace(/,$/, '').replace(/^\((.*)\)$/, '$1').replace(/\(bco /i, '(Banco ')).replace(/Pro-boca/, 'Pro-Boca').replace(/Estetica/, 'Estética').replace(/Odontologicas/, 'Odontológicas').replace(/Herrerias/, 'Herrerías');
-  z.push({ id: placeId + '-' + (z.length + Object.values(place.zonas).reduce((a, l) => a + l.length, 0)), name, barrio, pg, dir: c.dir.replace(/\s+\*+.*$/, ''), x: xy[0], y: xy[1] });
+  z.push({ id: placeId + '-' + (z.length + Object.values(place.zonas).reduce((a, l) => a + l.length, 0)), name, barrio, pg, dir: fmtDir(c.dir.replace(/\s+\*+.*$/, '')), x: xy[0], y: xy[1] });
 }
 const ORDER = ['Norte', 'Centro norte', 'Centro', 'Centro sur', 'Sur'];
 const lugares = Object.values(places).map((p) => ({
-  id: p.id, name: p.name, prov: p.prov,
+  id: p.id, name: p.name, aka: p.aka, prov: p.prov,
   areas: (() => {
     const polys = POLYS[p.id]; if (!polys) return undefined;
     const hot = new Set(Object.values(p.zonas).flat().map((c) => c.pg).filter(Boolean));

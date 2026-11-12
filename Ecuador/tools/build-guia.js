@@ -88,6 +88,9 @@ for (const c of Object.values(cities).sort((a, b) => b.n - a.n)) {
   const [x, y] = project(c.lon, c.lat);
   const d = (cfg && cfg.radius) || 0.04;
   if (sectors.length < 5) sectors.length = 0;
+  // nombre con que se pide la ciudad cuando difiere del cantón o de la cabecera oficial
+  const ALIAS = { 'francisco-de-orellana': { id: 'el-coca', name: 'El Coca', aka: 'Puerto Francisco de Orellana' }, 'duran': { aka: 'Eloy Alfaro, nombre oficial de la cabecera' } };
+  Object.assign(c, ALIAS[c.id] || {});
   out.push({ ...c, x, y, view: [+(c.lon - d * 1.05).toFixed(4), +(c.lat - d).toFixed(4), +(c.lon + d * 1.05).toFixed(4), +(c.lat + d).toFixed(4)], sectores: sectors });
 }
 const provincias = {};

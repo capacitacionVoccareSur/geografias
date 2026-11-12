@@ -29,6 +29,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(nCities >= 20, 'deben listarse las ciudades frecuentes');
   await go('#/ciudades/guayaquil');
   ok((await p.$eval('#detail h2', (e) => e.textContent)) === 'Guayaquil', 'debe abrir Guayaquil');
+  await go('#/ciudades/el-coca'); ok((await p.$eval('#detail h2', (e) => e.textContent)) === 'El Coca', 'El Coca debe existir con ese nombre');
+  await go('#/ciudades/la-troncal'); ok(/más cercana/.test(await p.$eval('#detail', (e) => e.textContent)), 'La Troncal debe sugerir la clínica más cercana');
+  await go('#/'); ok(!!(await p.$('#division')), 'el inicio debe explicar cantón y parroquia');
   console.log('ciudades:', nCities);
 
   await go('#/sectores/quito');
