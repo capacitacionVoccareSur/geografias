@@ -40,6 +40,10 @@ async function overpass(id, q) {
     await get('https://download.geonames.org/export/dump/cities15000.zip', zip, true);
     if (!fs.existsSync(path.join(OUT, 'cities15000.txt'))) execFileSync('unzip', ['-o', '-q', zip, '-d', OUT]);
     console.log('cities15000 listo');
+    const zip5 = path.join(OUT, 'cities5000.zip');
+    await get('https://download.geonames.org/export/dump/cities5000.zip', zip5, true);
+    if (!fs.existsSync(path.join(OUT, 'cities5000.txt'))) execFileSync('unzip', ['-o', '-q', zip5, '-d', OUT]);
+    console.log('cities5000 listo');
   } catch (e) { console.log('GeoNames falló:', e.message); }
   const rel = (lv, b) => `[out:json][timeout:160];(rel["boundary"="administrative"]["admin_level"~"^(${lv})$"](${b}););out geom;`;
   await overpass('caba', rel('8|9|10', '-34.71,-58.54,-34.52,-58.33'));
