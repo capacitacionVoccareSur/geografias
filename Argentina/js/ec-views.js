@@ -13,6 +13,11 @@
   // nombre de la división de segundo nivel según la jurisdicción
   const div2 = (prov) => (prov === 'buenos-aires' ? 'Partido' : prov === 'caba' ? 'Barrio' : 'Departamento');
   const FREQ = window.EC_FREQ;
+  // todas las listas se ordenan por número de casos (y luego por nombre o población)
+  const nProv = (id) => (FREQ.prov[id] ? FREQ.prov[id].n : 0);
+  const nPart = (id) => (FREQ.partido[id] ? FREQ.partido[id].n : 0);
+  const nLoc = (id) => (FREQ.localidad[id] ? FREQ.localidad[id].n : 0);
+  const PROV_ORDER = ['caba'].concat(EC.PROV_IDS.filter((x) => x !== 'caba').sort((a, b) => nProv(b) - nProv(a) || P[a].name.localeCompare(P[b].name, 'es')));
   // casos y servicios más repetidos (barras horizontales)
   const svcHTML = (o, top = 4) => {
     if (!o || !o.n) return '';
@@ -108,7 +113,7 @@
       <div class="atlas" id="atlas">
         <aside class="atlas-side" aria-label="Provincias">
           <div class="side-block"><p class="step-tag">1 · Provincias</p><input class="search" type="search" id="q" placeholder="Buscar provincia o capital…" aria-label="Buscar provincia o capital" autocomplete="off"></div>
-          <div class="side-block" style="border-bottom:none"><h2>Provincias <span id="count" class="mono" style="color:var(--muted)"></span></h2><ul class="plist" id="plist"></ul></div>
+          <div class="side-block" style="border-bottom:none"><h2>Por número de casos <span id="count" class="mono" style="color:var(--muted)"></span></h2><ul class="plist" id="plist"></ul></div>
         </aside>
         <div class="atlas-stage"><div class="stage-map"><div id="map" style="height:100%"></div></div></div>
         <aside class="detail" id="detail" aria-label="Ficha de la provincia" aria-live="polite"></aside>
@@ -119,10 +124,10 @@
     const buttons = {};
     function buildList(filter = '') {
       plist.innerHTML = ''; let n = 0;
-      for (const id of ['caba'].concat(EC.PROV_IDS.filter((x) => x !== 'caba'))) {
+      for (const id of PROV_ORDER) {
         if (filter && !norm(P[id].name + ' ' + P[id].capital).includes(filter)) continue;
         n++;
-        const b = el('button', { type: 'button', 'data-id': id, 'aria-current': map.selected === id ? 'true' : 'false' }, [P[id].name, el('small', null, P[id].capitalShort)]);
+        const b = el('button', { type: 'button', 'data-id': id, 'aria-current': map.selected === id ? 'true' : 'false' }, [P[id].name, el('small', null, nProv(id) ? U.num(nProv(id)) + ' casos' : P[id].capitalShort)]);
         b.addEventListener('click', () => map.select(id, { fly: true }));
         b.addEventListener('pointerenter', () => map.setHover(id));
         b.addEventListener('pointerleave', () => map.setHover(null));
@@ -139,7 +144,7 @@
       const p = P[id], reg = EC.REGIONS[p.region];
       const adj = (G.adjacency[id] || []).slice().sort((a, b) => P[a].name.localeCompare(P[b].name, 'es'));
       const ext = (G.borders[id] || []).concat(water(id));
-      const cities = window.EC_LOCALIDADES.filter((x) => x.prov === id).slice(0, 6);
+      const cities = window.EC_LOCALIDADES.filter((x) => x.prov === id).sort((a, b) => nLoc(b.id) - nLoc(a.id) || b.pop - a.pop).slice(0, 6);
       detail.innerHTML = `
         <button class="close" type="button" aria-label="Cerrar ficha">×</button>
         <span class="chip region-chip"><i class="dot" style="--c:${reg.color}"></i>${reg.name}</span>
@@ -183,7 +188,7 @@
         <div class="atlas has-detail cities" id="partidos">
           <aside class="atlas-side" aria-label="Partidos">
             <div class="side-block"><p class="step-tag">2 · Partido</p><label class="lbl" for="prov">Provincia</label>
-              <select class="search" id="prov">${EC.PROV_IDS.map((id) => `<option value="${id}">${P[id].name}</option>`).join('')}</select>
+              <select class="search" id="prov">${PROV_ORDER.map((id) => `<option value="${id}">${P[id].name}</option>`).join('')}</select>
               <input class="search" type="search" id="q" placeholder="Buscar partido o departamento…" aria-label="Buscar partido o departamento" autocomplete="off" style="margin-top:.6rem"></div>
             <div class="side-block" style="border-bottom:none"><h2 id="lhead"></h2><ul class="plist" id="dlist"></ul></div>
           </aside>
@@ -226,7 +231,7 @@
           return;
         }
         const d = cur;
-        const locs = window.EC_LOCALIDADES.filter((l) => l.partido === d.id);
+        const locs = window.EC_LOCALIDADES.filter((l) => l.partido === d.id).sort((a, b) => nLoc(b.id) - nLoc(a.id) || b.pop - a.pop);
         detail.innerHTML = `
           <button class="close" type="button" aria-label="Volver a la provincia">×</button>
           <p class="eyebrow" style="margin:0">${div2(prov)} · <a href="#/provincias/${prov}">${p.name}</a></p>
@@ -249,7 +254,7 @@
       function pickProv(id, animate = true) {
         prov = P[id] ? id : 'buenos-aires';
         sel.value = prov; q.value = '';
-        list = ALL.filter((d) => d.prov === prov).sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+        list = ALL.filter((d) => d.prov === prov).sort((a, b) => nPart(b.id) - nPart(a.id) || a.name.localeCompare(b.name, 'es', { numeric: true }));
         lhead.innerHTML = `${div2(prov) === 'Partido' ? 'Partidos' : div2(prov) === 'Barrio' ? 'Barrios' : 'Departamentos'} <span class="mono" style="color:var(--muted)">(${list.length})</span>`;
         Object.keys(buttons).forEach((k) => delete buttons[k]);
         map.setAreas(list.map((d) => ({ id: d.id, d: d.d })));
@@ -480,7 +485,7 @@
         const head = el('button', { type: 'button', class: 'zhead', 'aria-expanded': 'false' }, [el('span', { class: 'zsw', style: `--zc:${z.color}` }), z.name, el('small', null, z.sectores.length + (z.sectores.length === 1 ? ' barrio' : ' barrios'))]);
         head.addEventListener('click', () => openZone(i));
         const box = el('div', { class: 'secs' });
-        z.sectores.slice().sort((a, b) => a.name.localeCompare(b.name, 'es')).forEach((s) => {
+        z.sectores.slice().sort((a, b) => (city.id === 'buenos-aires' ? nPart('caba--' + norm(b.name).replace(/[^a-z0-9]+/g, '-')) - nPart('caba--' + norm(a.name).replace(/[^a-z0-9]+/g, '-')) : 0) || a.name.localeCompare(b.name, 'es')).forEach((s) => {
           const b = el('button', { type: 'button', class: 'chip sec', style: `--zc:${z.color}` }, s.name);
           b.addEventListener('click', () => focusSector(s.id));
           secBtns[s.id] = b; box.append(b);
