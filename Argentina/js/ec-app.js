@@ -10,7 +10,7 @@
     [/^\/provincias(?:\/([\w-]+))?$/, 'provincias', () => 'Provincia', (m) => EC.views.provincias(root, app, m[1])],
     [/^\/partidos(?:\/([\w-]+(?:\/[\w-]+)?))?$/, 'partidos', () => 'Partido', (m) => EC.views.partidos(root, app, m[1])],
     [/^\/localidades(?:\/([\w-]+))?$/, 'localidades', () => 'Localidad', (m) => EC.views.localidades(root, app, m[1])],
-    [/^\/buenos-aires$/, 'bsas', () => 'Buenos Aires', () => EC.views.bsas(root)],
+    [/^\/buenos-aires(?:\/([\w-]+))?$/, 'bsas', () => 'Buenos Aires', (m) => EC.views.bsas(root, app, m[1])],
     [/^\/barrios(?:\/([\w-]+))?$/, 'localidades', () => 'Barrios', (m) => EC.views.sectores(root, app, m[1])],
     [/^\/ciudades(?:\/.*)?$/, 'localidades', () => 'Localidad', () => { location.replace('#/localidades'); }],
     [/^\/sectores(?:\/([\w-]+))?$/, 'localidades', () => 'Barrios', (m) => { location.replace('#/barrios' + (m[1] ? '/' + m[1] : '')); }],

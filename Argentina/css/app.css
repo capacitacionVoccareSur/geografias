@@ -582,3 +582,14 @@ select.search { appearance: none; cursor: pointer; }
 .bhead2 { appearance: none; background: none; border: none; display: flex; align-items: center; gap: 0.1rem; padding: 0.5rem 0 0.25rem; font: 600 0.92rem var(--f-text); color: var(--ink); cursor: pointer; text-align: left; }
 .bhead2 small { margin-left: auto; font: 500 0.62rem var(--f-mono); color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.4rem; }
+
+/* Buenos Aires: botones siempre visibles e información abajo */
+.ba3 { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.5rem; }
+.ba3-btn { appearance: none; background: none; border: 1px solid transparent; border-radius: var(--radius); display: flex; align-items: center; gap: 0.1rem; padding: 0.4rem 0.45rem; cursor: pointer; text-align: left; color: var(--ink); font-size: 1rem; }
+.ba3-btn.sub { margin-left: 1.1rem; font-size: 0.94rem; padding: 0.28rem 0.45rem; }
+.ba3-btn small { margin-left: auto; font: 500 0.64rem var(--f-mono); color: var(--muted); }
+.ba3-btn:hover { background: var(--paper-2); }
+.ba3-btn[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.ba3-btn[aria-pressed='true'] small { color: var(--paper); opacity: 0.75; }
+.ba-title { display: flex; align-items: center; font-size: 1.7rem; margin: 0 0 0.5rem; }
+.bhead2:hover { color: var(--pencil-ink); }

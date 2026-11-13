@@ -350,7 +350,7 @@
   };
 
   /* ═════════════ 4 · Buenos Aires: Capital, GBA por zonas e interior ═════════════ */
-  V.bsas = function (root) {
+  V.bsas = function (root, app, param) {
     root.innerHTML = '<h1 class="sr-only page-title" tabindex="-1">Buenos Aires</h1><div class="wrap"><p class="empty" style="padding-top:3rem">Cargando…</p></div>';
     let map = null, destroyed = false;
     U.loadScript('js/partidos-data.js').then(() => {
@@ -358,80 +358,112 @@
       const PART = window.EC_PARTIDOS;
       const byName = (n) => PART.find((d) => d.prov === 'buenos-aires' && norm(d.name) === norm(n));
       const Z = [
-        { key: 'capital', name: 'Capital Federal (CABA)', color: '#8a5a2b', ids: PART.filter((d) => d.prov === 'caba').map((d) => d.id) },
-        { key: 'norte', name: 'GBA · Zona Norte', color: '#3f7da6', names: ['Vicente López', 'San Isidro', 'San Fernando', 'Tigre', 'General San Martín', 'San Miguel', 'Malvinas Argentinas', 'José C. Paz', 'Pilar', 'Escobar'] },
-        { key: 'oeste', name: 'GBA · Zona Oeste', color: '#5f8f55', names: ['La Matanza', 'Morón', 'Tres de Febrero', 'Hurlingham', 'Ituzaingó', 'Merlo', 'Moreno', 'General Rodríguez', 'Marcos Paz'] },
-        { key: 'sur', name: 'GBA · Zona Sur', color: '#c75b3c', names: ['Avellaneda', 'Lanús', 'Lomas de Zamora', 'Quilmes', 'Berazategui', 'Florencio Varela', 'Almirante Brown', 'Esteban Echeverría', 'Ezeiza', 'Presidente Perón', 'San Vicente', 'Cañuelas', 'La Plata'] },
+        { color: '#8a5a2b', ids: PART.filter((d) => d.prov === 'caba').map((d) => d.id) },
+        { color: '#3f7da6', names: ['Vicente López', 'San Isidro', 'San Fernando', 'Tigre', 'General San Martín', 'San Miguel', 'Malvinas Argentinas', 'José C. Paz', 'Pilar', 'Escobar'] },
+        { color: '#5f8f55', names: ['La Matanza', 'Morón', 'Tres de Febrero', 'Hurlingham', 'Ituzaingó', 'Merlo', 'Moreno', 'General Rodríguez', 'Marcos Paz'] },
+        { color: '#c75b3c', names: ['Avellaneda', 'Lanús', 'Lomas de Zamora', 'Quilmes', 'Berazategui', 'Florencio Varela', 'Almirante Brown', 'Esteban Echeverría', 'Ezeiza', 'Presidente Perón', 'San Vicente', 'Cañuelas', 'La Plata'] },
       ];
       Z.slice(1).forEach((z) => { z.ids = z.names.map(byName).filter(Boolean).map((d) => d.id); });
       const gbaIds = new Set(Z.slice(1).flatMap((z) => z.ids));
-      Z.push({ key: 'interior', name: 'Interior de la provincia', color: '#b9a774', ids: PART.filter((d) => d.prov === 'buenos-aires' && !gbaIds.has(d.id)).map((d) => d.id) });
+      Z.push({ color: '#b9a774', ids: PART.filter((d) => d.prov === 'buenos-aires' && !gbaIds.has(d.id)).map((d) => d.id) });
       const zOf = {}; Z.forEach((z, i) => z.ids.forEach((id) => (zOf[id] = i)));
       const cases = (id) => (FREQ.partido[id] ? FREQ.partido[id].n : 0);
       const nameOf = (id) => PART.find((d) => d.id === id).name;
-      const sum = (ids) => ids.reduce((a, id) => a + cases(id), 0);
+      // casos y servicios sumados de varios partidos
+      const agg = (ids) => { const o = { n: 0, s: {} }; ids.forEach((id) => { const f = FREQ.partido[id]; if (!f) return; o.n += f.n; Object.entries(f.s).forEach(([k, v]) => (o.s[k] = (o.s[k] || 0) + v)); }); return o; };
       const B = FREQ.ba || {};
-      const TXT = {
-        capital: `La <b>Ciudad Autónoma de Buenos Aires</b> (CABA, «Capital Federal») no es parte de la provincia: es una jurisdicción aparte. Se divide en <b>48 barrios</b>. Se pregunta el barrio.`,
-        gba: `El <b>Gran Buenos Aires</b> (GBA, «conurbano») son los partidos de la provincia que rodean a la Capital. Se dividen en <b>Zona Norte, Zona Oeste y Zona Sur</b>. Se pregunta el partido y la localidad.`,
-        interior: `El resto de la <b>provincia de Buenos Aires</b>, fuera del conurbano: La Costa, Mar del Plata (partido de General Pueyrredón), Bahía Blanca, Tandil, Junín… Se pregunta el partido y la localidad.`,
-      };
+      const ITEMS = [
+        { key: 'capital', title: 'Capital Federal (CABA)', short: 'Capital Federal', z: [0], color: Z[0].color, o: B.capital,
+          txt: 'La <b>Ciudad Autónoma de Buenos Aires</b> («Capital Federal») no es parte de la provincia: es una jurisdicción aparte. Se divide en <b>48 barrios</b>. Se pregunta el barrio.',
+          groups: [{ ids: Z[0].ids, color: Z[0].color }], link: ['#/barrios/buenos-aires', 'Ver barrios por zona'] },
+        { key: 'gba', title: 'Gran Buenos Aires (GBA)', short: 'Gran Buenos Aires', z: [1, 2, 3], color: Z[2].color, o: B.gba,
+          txt: 'El <b>Gran Buenos Aires</b> («conurbano») son los partidos de la provincia que rodean a la Capital. Se dividen en <b>Zona Norte, Zona Oeste y Zona Sur</b>. Se pregunta el partido y la localidad.',
+          groups: [1, 2, 3].map((i) => ({ label: ['', 'Zona Norte', 'Zona Oeste', 'Zona Sur'][i], key: ['', 'norte', 'oeste', 'sur'][i], ids: Z[i].ids, color: Z[i].color })) },
+        { key: 'norte', title: 'GBA · Zona Norte', short: 'Zona Norte', sub: true, z: [1], color: Z[1].color, o: agg(Z[1].ids),
+          txt: 'Al norte de la Capital, sobre el Río de la Plata y hacia Pilar y Escobar: Vicente López, San Isidro, San Fernando, Tigre, San Martín, San Miguel…',
+          groups: [{ ids: Z[1].ids, color: Z[1].color }] },
+        { key: 'oeste', title: 'GBA · Zona Oeste', short: 'Zona Oeste', sub: true, z: [2], color: Z[2].color, o: agg(Z[2].ids),
+          txt: 'Al oeste de la Capital: La Matanza (el partido más poblado del país), Morón, Tres de Febrero, Merlo, Moreno…',
+          groups: [{ ids: Z[2].ids, color: Z[2].color }] },
+        { key: 'sur', title: 'GBA · Zona Sur', short: 'Zona Sur', sub: true, z: [3], color: Z[3].color, o: agg(Z[3].ids),
+          txt: 'Al sur del Riachuelo: Avellaneda, Lanús, Lomas de Zamora, Quilmes, Almirante Brown… hasta La Plata.',
+          groups: [{ ids: Z[3].ids, color: Z[3].color }] },
+        { key: 'interior', title: 'Interior de la provincia', short: 'Interior', z: [4], color: Z[4].color, o: B.interior,
+          txt: 'El resto de la <b>provincia de Buenos Aires</b>, fuera del conurbano: La Costa, Mar del Plata (partido de General Pueyrredón), Bahía Blanca, Tandil, Junín… Se pregunta el partido y la localidad.',
+          groups: [{ ids: Z[4].ids.filter((id) => cases(id) >= 3), color: Z[4].color }] },
+      ];
       root.innerHTML = `
         <h1 class="sr-only page-title" tabindex="-1">Buenos Aires: Capital, Gran Buenos Aires e interior</h1>
         <div class="atlas sectors" id="bsas">
           <aside class="atlas-side" aria-label="Capital, GBA e interior">
             <div class="side-block"><p class="step-tag">Buenos Aires</p>
               <p class="resumen">«Buenos Aires» puede ser tres cosas distintas: la <b>Capital</b>, el <b>Gran Buenos Aires</b> que la rodea o el <b>interior</b> de la provincia. Hay que aclararlo siempre.</p>
-              <ul class="ba3">
-                <li><span class="zsw" style="--zc:${Z[0].color}"></span><b>Capital Federal</b><small>${U.num(B.capital ? B.capital.n : 0)} casos</small></li>
-                <li><span class="zsw" style="--zc:${Z[2].color}"></span><b>Gran Buenos Aires</b><small>${U.num(B.gba ? B.gba.n : 0)} casos</small></li>
-                <li><span class="zsw" style="--zc:${Z[4].color}"></span><b>Interior</b><small>${U.num(B.interior ? B.interior.n : 0)} casos</small></li>
-              </ul>
+              <div class="ba3" id="ba3" role="group" aria-label="Elegir zona"></div>
             </div>
-            <div class="side-block" style="border-bottom:none"><ul class="zones" id="zones"></ul>
+            <div class="side-block" style="border-bottom:none"><div id="info" aria-live="polite"></div>
               <p class="foot-note">Casos: reporte de asistencias de ${FREQ.desde.split('-').reverse().join('/')} a ${FREQ.hasta.split('-').reverse().join('/')}. En el sistema, «GBA» incluye ${Z.slice(1, 4).reduce((a, z) => a + z.ids.length, 0)} partidos: los 24 del conurbano y otros cercanos, como Pilar, Escobar y La Plata.</p></div>
           </aside>
           <div class="atlas-stage"><div class="stage-map"><div id="map" style="height:100%"></div></div></div>
         </div>`;
-      const zones = root.querySelector('#zones');
+      const ba3 = root.querySelector('#ba3'), info = root.querySelector('#info');
       map = new EC.AtlasMap(root.querySelector('#map'), { label: 'Mapa de Capital, Gran Buenos Aires e interior' });
       map.setScene({ tint: 0.25, labels: false, places: false, equator: false, cantones: false, regions: false, focus: 'all' }, { animate: false });
       map.setAreas(PART.filter((d) => zOf[d.id] != null).map((d) => ({ id: d.id, d: d.d, z: zOf[d.id], color: Z[zOf[d.id]].color })));
-      const labels = PART.filter((d) => zOf[d.id] != null && zOf[d.id] > 0 && zOf[d.id] < 4).map((d) => ({ name: d.name, x: d.x, y: d.y }));
+      const labels = PART.filter((d) => zOf[d.id] > 0 && zOf[d.id] < 4).map((d) => ({ name: d.name, x: d.x, y: d.y }));
       const cabaC = PART.filter((d) => d.prov === 'caba'); labels.push({ name: 'CAPITAL', x: cabaC.reduce((a, d) => a + d.x, 0) / cabaC.length, y: cabaC.reduce((a, d) => a + d.y, 0) / cabaC.length });
       map.setSectors(labels);
       const bbox = (ids) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; ids.forEach((id) => { const e = map.areaEl[id]; if (!e) return; const b = e.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; };
       const go = (ids, animate = true) => { const f = map.fit(bbox(ids), 0.06); if (animate) map.flyTo(f, 650); else map.setView(map.clampView(f)); };
       const markSet = (set) => { map.gAreas.classList.toggle('has-sel', !!set); Object.values(map.areaEl).forEach((p) => p.classList.toggle('in-sel', !!set && set.has(+p.dataset.z))); };
-      const chip = (id, color) => { const n = cases(id); const b = el('button', { type: 'button', class: 'chip sec', style: `--zc:${color}` }, nameOf(id) + (n ? ' · ' + n : '')); b.addEventListener('click', () => { map.markArea(id); go([id]); }); return b; };
-      const GROUPS = [
-        { title: 'Capital Federal (CABA)', z: [0], txt: TXT.capital, color: Z[0].color, n: B.capital, extra: () => [el('a', { class: 'btn ghost sm arrow', href: '#/barrios/buenos-aires', style: 'margin:.2rem 0 .7rem' }, 'Ver barrios por zona')], chips: [{ ids: Z[0].ids, color: Z[0].color }] },
-        { title: 'Gran Buenos Aires (GBA)', z: [1, 2, 3], txt: TXT.gba, color: Z[2].color, n: B.gba, chips: Z.slice(1, 4).map((z) => ({ label: z.name.replace('GBA · ', ''), ids: z.ids, color: z.color, z: Z.indexOf(z) })) },
-        { title: 'Interior de la provincia', z: [4], txt: TXT.interior, color: Z[4].color, n: B.interior, chips: [{ ids: Z[4].ids.filter((id) => cases(id) >= 3), color: Z[4].color }] },
-      ];
-      GROUPS.forEach((g, gi) => {
-        const head = el('button', { type: 'button', class: 'zhead', 'aria-expanded': 'false' }, [el('span', { class: 'zsw', style: `--zc:${g.color}` }), g.title, el('small', null, g.n ? U.num(g.n.n) + ' casos' : '')]);
-        const body = el('div', { class: 'secs ba-body' });
-        const p = el('p', { class: 'ba-txt' }); p.innerHTML = g.txt; body.append(p);
-        if (g.n) { const s = el('div'); s.innerHTML = svcHTML(g.n); body.append(s); }
-        (g.extra ? g.extra() : []).forEach((x) => body.append(x));
-        g.chips.forEach((c) => {
-          if (c.label) { const h = el('button', { type: 'button', class: 'bhead2' }, [el('span', { class: 'zsw', style: `--zc:${c.color}` }), c.label, el('small', null, U.num(sum(c.ids)) + ' casos')]); h.addEventListener('click', () => { markSet(new Set([c.z])); go(c.ids); }); body.append(h); }
-          const box = el('div', { class: 'chips' });
-          c.ids.slice().sort((a, b) => cases(b) - cases(a) || nameOf(a).localeCompare(nameOf(b), 'es')).forEach((id) => box.append(chip(id, c.color)));
-          body.append(box);
-        });
-        head.addEventListener('click', () => open(gi));
-        zones.append(el('li', { class: 'zone' }, [head, body]));
+
+      // botones de arriba: siempre visibles
+      const btns = {};
+      ITEMS.forEach((it) => {
+        const b = el('button', { type: 'button', class: 'ba3-btn' + (it.sub ? ' sub' : ''), 'aria-pressed': 'false' }, [el('span', { class: 'zsw', style: `--zc:${it.color}` }), el('b', null, it.short), el('small', null, it.o && it.o.n ? U.num(it.o.n) + ' casos' : '')]);
+        b.addEventListener('click', () => select(it.key));
+        btns[it.key] = b; ba3.append(b);
       });
-      function open(gi, animate = true) {
-        zones.querySelectorAll('.zone').forEach((li, k) => { li.classList.toggle('is-open', k === gi); li.querySelector('.zhead').setAttribute('aria-expanded', k === gi); });
-        map.markArea(null);
-        markSet(new Set(GROUPS[gi].z));
-        go(GROUPS[gi].z.flatMap((z) => Z[z].ids), animate);
+
+      // información de abajo: lo seleccionado
+      function render(it) {
+        info.textContent = '';
+        info.append(el('h2', { class: 'ba-title', tabindex: '-1' }, [el('span', { class: 'zsw', style: `--zc:${it.color}` }), it.title]));
+        const p = el('p', { class: 'ba-txt' }); p.innerHTML = it.txt; info.append(p);
+        if (it.o && it.o.n) { const s = el('div'); s.innerHTML = `<p class="casos"><b>${U.num(it.o.n)}</b> casos en el reporte</p>${svcHTML(it.o)}`; info.append(s); }
+        if (it.link) info.append(el('a', { class: 'btn ghost sm arrow', href: it.link[0], style: 'margin:.2rem 0 .8rem' }, it.link[1]));
+        it.groups.forEach((g) => {
+          if (g.label) { const h = el('button', { type: 'button', class: 'bhead2' }, [el('span', { class: 'zsw', style: `--zc:${g.color}` }), g.label, el('small', null, U.num(agg(g.ids).n) + ' casos')]); h.addEventListener('click', () => select(g.key)); info.append(h); }
+          const box = el('div', { class: 'chips' });
+          g.ids.slice().sort((a, b) => cases(b) - cases(a) || nameOf(a).localeCompare(nameOf(b), 'es')).forEach((id) => {
+            const n = cases(id);
+            const c = el('button', { type: 'button', class: 'chip sec', style: `--zc:${g.color}`, 'data-id': id }, nameOf(id) + (n ? ' · ' + n : ''));
+            c.addEventListener('click', () => focusPart(id));
+            box.append(c);
+          });
+          info.append(box);
+        });
       }
-      map.on('area', (id) => { map.markArea(id); const z = zOf[id]; const gi = z === 0 ? 0 : z === 4 ? 2 : 1; zones.querySelectorAll('.zone').forEach((li, k) => li.classList.toggle('is-open', k === gi)); });
-      open(1, false);
+      function select(key, animate = true) {
+        const it = ITEMS.find((x) => x.key === key) || ITEMS[1];
+        Object.entries(btns).forEach(([k, b]) => b.setAttribute('aria-pressed', k === it.key ? 'true' : 'false'));
+        map.markArea(null);
+        markSet(new Set(it.z));
+        go(it.z.flatMap((z) => Z[z].ids), animate);
+        render(it);
+        history.replaceState(null, '', '#/buenos-aires/' + it.key);
+      }
+      function focusPart(id) {
+        map.markArea(id);
+        info.querySelectorAll('.chip.sec').forEach((c) => c.classList.toggle('is-active', c.dataset.id === id));
+        go([id]);
+      }
+      map.on('area', (id) => {
+        const z = zOf[id];
+        const key = z === 0 ? 'capital' : z === 4 ? 'interior' : ['', 'norte', 'oeste', 'sur'][z];
+        if (!btns[key] || btns[key].getAttribute('aria-pressed') !== 'true') select(key, false);
+        focusPart(id);
+      });
+      select(param || 'gba', false);
     }).catch((e) => { console.error(e); root.innerHTML = '<div class="wrap"><p class="empty">No se pudo cargar el mapa de Buenos Aires.</p></div>'; });
     return { destroy: () => { destroyed = true; map && map.destroy(); } };
   };
