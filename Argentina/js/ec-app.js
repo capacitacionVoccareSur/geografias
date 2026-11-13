@@ -8,9 +8,11 @@
   const routes = [
     [/^\/?$|^\/inicio$/, 'inicio', () => 'Inicio', () => EC.views.home(root)],
     [/^\/provincias(?:\/([\w-]+))?$/, 'provincias', () => 'Provincia', (m) => EC.views.provincias(root, app, m[1])],
-    [/^\/ciudades(?:\/([\w-]+))?$/, 'ciudades', () => 'Ciudad', (m) => EC.views.ciudades(root, app, m[1])],
-    [/^\/sectores(?:\/([\w-]+))?$/, 'sectores', () => 'Sector', (m) => EC.views.sectores(root, app, m[1])],
-    [/^\/(?:atlas|cantones|leccion)(?:\/.*)?$/, 'inicio', () => 'Inicio', () => { location.replace('#/provincias'); }],
+    [/^\/partidos(?:\/([\w-]+(?:\/[\w-]+)?))?$/, 'partidos', () => 'Partido', (m) => EC.views.partidos(root, app, m[1])],
+    [/^\/localidades(?:\/([\w-]+))?$/, 'localidades', () => 'Localidad', (m) => EC.views.localidades(root, app, m[1])],
+    [/^\/barrios(?:\/([\w-]+))?$/, 'localidades', () => 'Barrios', (m) => EC.views.sectores(root, app, m[1])],
+    [/^\/ciudades(?:\/.*)?$/, 'localidades', () => 'Localidad', () => { location.replace('#/localidades'); }],
+    [/^\/sectores(?:\/([\w-]+))?$/, 'localidades', () => 'Barrios', (m) => { location.replace('#/barrios' + (m[1] ? '/' + m[1] : '')); }],
   ];
 
   let current = null;

@@ -562,3 +562,6 @@ select.search { appearance: none; cursor: pointer; }
 .fill[data-region='cuyo'] { --rc: var(--cuyo); }
 .fill[data-region='pampeana'] { --rc: var(--pampeana); }
 .fill[data-region='patagonia'] { --rc: var(--patagonia); }
+#partidos .area { stroke-opacity: 0.55; cursor: pointer; }
+#partidos .area:hover { fill: var(--pencil); fill-opacity: 0.12; }
+#partidos .area.is-sel { fill: var(--pencil); fill-opacity: 0.32; stroke: var(--pencil-ink); stroke-opacity: 1; stroke-width: 2; }

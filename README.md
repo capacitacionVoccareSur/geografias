@@ -7,7 +7,7 @@ Cada país vive en su propia carpeta y es independiente (se abre con su `index.h
 | País | Carpeta | Estado |
 |---|---|---|
 | Ecuador | `Ecuador/` | Provincia, ciudad y sector (3 secciones) |
-| Argentina | `Argentina/` | Provincia, ciudad y sector; barrios de Buenos Aires, Córdoba y Rosario |
+| Argentina | `Argentina/` | Provincia, partido y localidad; barrios de Buenos Aires, Córdoba y Rosario |
 
 ## Cómo añadir un país
 
