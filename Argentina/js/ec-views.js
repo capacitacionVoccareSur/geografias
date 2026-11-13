@@ -411,6 +411,9 @@
       map.setAreas(PART.filter((d) => zOf[d.id] != null).map((d) => ({ id: d.id, d: d.d, z: zOf[d.id], color: Z[zOf[d.id]].color })));
       const labels = PART.filter((d) => zOf[d.id] > 0 && zOf[d.id] < 4).map((d) => ({ name: d.name, x: d.x, y: d.y }));
       const cabaC = PART.filter((d) => d.prov === 'caba'); labels.push({ name: 'CAPITAL', x: cabaC.reduce((a, d) => a + d.x, 0) / cabaC.length, y: cabaC.reduce((a, d) => a + d.y, 0) / cabaC.length });
+      // interior: todos los partidos, los de más casos primero (si chocan, se ocultan los de menos casos)
+      PART.filter((d) => zOf[d.id] === 4).sort((a, b) => cases(b.id) - cases(a.id) || a.name.localeCompare(b.name, 'es'))
+        .forEach((d) => labels.push({ name: d.name, x: d.x, y: d.y }));
       map.setSectors(labels);
       const bbox = (ids) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; ids.forEach((id) => { const e = map.areaEl[id]; if (!e) return; const b = e.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; };
       const go = (ids, animate = true) => { const f = map.fit(bbox(ids), 0.06); if (animate) map.flyTo(f, 650); else map.setView(map.clampView(f)); };
