@@ -1,0 +1,134 @@
+[
+ {
+  "name": "Buenos Aires",
+  "pop": 17523996,
+  "area": 307571,
+  "capital": "La Plata"
+ },
+ {
+  "name": "Catamarca",
+  "pop": 429562,
+  "area": 102602,
+  "capital": "San Fernando del Valle de Catamarca"
+ },
+ {
+  "name": "Chaco",
+  "pop": 1129606,
+  "area": 99633,
+  "capital": "Resistencia"
+ },
+ {
+  "name": "Chubut",
+  "pop": 592621,
+  "area": 224686,
+  "capital": "Rawson"
+ },
+ {
+  "name": "Córdoba",
+  "pop": 3840905,
+  "area": 165321,
+  "capital": "Córdoba"
+ },
+ {
+  "name": "Corrientes",
+  "pop": 1212696,
+  "area": 88199,
+  "capital": "Corrientes"
+ },
+ {
+  "name": "Entre Ríos",
+  "pop": 1425578,
+  "area": 78781,
+  "capital": "Paraná"
+ },
+ {
+  "name": "Formosa",
+  "pop": 607419,
+  "area": 72066,
+  "capital": "Formosa"
+ },
+ {
+  "name": "Jujuy",
+  "pop": 811611,
+  "area": 53219,
+  "capital": "San Salvador de Jujuy"
+ },
+ {
+  "name": "La Pampa",
+  "pop": 361859,
+  "area": 143440,
+  "capital": "Santa Rosa"
+ },
+ {
+  "name": "La Rioja",
+  "pop": 383865,
+  "area": 89680,
+  "capital": "La Rioja"
+ },
+ {
+  "name": "Mendoza",
+  "pop": 2043540,
+  "area": 148827,
+  "capital": "Mendoza"
+ },
+ {
+  "name": "Misiones",
+  "pop": 1278873,
+  "area": 29801,
+  "capital": "Posadas"
+ },
+ {
+  "name": "Neuquén",
+  "pop": 710814,
+  "area": 94078,
+  "capital": "Neuquén"
+ },
+ {
+  "name": "Río Negro",
+  "pop": 750768,
+  "area": 203013,
+  "capital": "Viedma"
+ },
+ {
+  "name": "Salta",
+  "pop": 1441351,
+  "area": 155488,
+  "capital": "Salta"
+ },
+ {
+  "name": "San Juan",
+  "pop": 822853,
+  "area": 89651,
+  "capital": "San Juan"
+ },
+ {
+  "name": "San Luis",
+  "pop": 542069,
+  "area": 76748,
+  "capital": "San Luis"
+ },
+ {
+  "name": "Santa Cruz",
+  "pop": 337226,
+  "area": 243943,
+  "capital": "Río Gallegos"
+ },
+ {
+  "name": "Santa Fe",
+  "pop": 3544908,
+  "area": 133007,
+  "capital": "Santa Fe"
+ },
+ {
+  "name": "Santiago del Estero",
+  "pop": 1060906,
+  "area": 136351,
+  "capital": "Santiago del Estero"
+ },
+ {
+  "name": "Tucumán",
+  "pop": 1731820,
+  "area": 22524,
+  "capital": "San Miguel de Tucumán"
+ }
+]

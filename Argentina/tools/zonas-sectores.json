@@ -1,0 +1,232 @@
+{
+ "buenos-aires": {
+  "name": "Buenos Aires",
+  "prov": "caba",
+  "file": "caba",
+  "skip": "Buenos Aires",
+  "zonas": [
+   {
+    "name": "Centro",
+    "color": "#d9a13b",
+    "sectores": [
+     "San Nicolás",
+     "Monserrat",
+     "Retiro",
+     "Puerto Madero",
+     "San Telmo",
+     "Constitución",
+     "Balvanera",
+     "San Cristóbal"
+    ]
+   },
+   {
+    "name": "Norte",
+    "color": "#3f7da6",
+    "sectores": [
+     "Recoleta",
+     "Palermo",
+     "Belgrano",
+     "Colegiales",
+     "Núñez",
+     "Saavedra",
+     "Coghlan",
+     "Villa Urquiza"
+    ]
+   },
+   {
+    "name": "Oeste",
+    "color": "#5f8f55",
+    "sectores": [
+     "Almagro",
+     "Boedo",
+     "Caballito",
+     "Villa Crespo",
+     "Chacarita",
+     "Flores",
+     "Parque Chacabuco",
+     "Floresta",
+     "La Paternal",
+     "Villa Ortúzar",
+     "Agronomía",
+     "Parque Chas",
+     "Villa Pueyrredón",
+     "Villa Devoto",
+     "Villa del Parque",
+     "Villa Santa Rita",
+     "Villa General Mitre",
+     "Monte Castro",
+     "Versalles",
+     "Villa Real",
+     "Vélez Sarsfield",
+     "Villa Luro",
+     "Liniers",
+     "Mataderos"
+    ]
+   },
+   {
+    "name": "Sur",
+    "color": "#c75b3c",
+    "sectores": [
+     "La Boca",
+     "Barracas",
+     "Parque Patricios",
+     "Nueva Pompeya",
+     "Parque Avellaneda",
+     "Villa Soldati",
+     "Villa Lugano",
+     "Villa Riachuelo"
+    ]
+   }
+  ]
+ },
+ "cordoba": {
+  "name": "Córdoba",
+  "prov": "cordoba",
+  "file": "cordoba",
+  "skip": "Córdoba",
+  "geo": {
+   "center": [
+    -31.4166,
+    -64.1838
+   ],
+   "centroKm": 2.2
+  },
+  "zonas": [
+   {
+    "name": "Centro",
+    "color": "#d9a13b"
+   },
+   {
+    "name": "Norte",
+    "color": "#3f7da6"
+   },
+   {
+    "name": "Este",
+    "color": "#9468ad"
+   },
+   {
+    "name": "Sur",
+    "color": "#c75b3c"
+   },
+   {
+    "name": "Oeste",
+    "color": "#5f8f55"
+   }
+  ],
+  "sectores": [
+   "Centro",
+   "Nueva Córdoba",
+   "Güemes",
+   "Alberdi",
+   "Alto Alberdi",
+   "Observatorio",
+   "Cofico",
+   "Alta Córdoba",
+   "General Paz",
+   "Juniors",
+   "Pueyrredón",
+   "San Vicente",
+   "Providencia",
+   "Cerro de las Rosas",
+   "Villa Cabrera",
+   "Argüello",
+   "Villa Belgrano",
+   "Urca",
+   "Marqués de Sobremonte",
+   "Jardín",
+   "Los Plátanos",
+   "Ayacucho",
+   "General Bustos",
+   "Talleres Este",
+   "Talleres Oeste",
+   "Yofre Norte",
+   "Empalme",
+   "Bella Vista",
+   "San Martín",
+   "Alto Verde",
+   "Ampliación Los Plátanos",
+   "Las Palmas",
+   "Villa Revol",
+   "Parque Capital",
+   "Villa Azalais",
+   "Villa Libertador",
+   "Santa Isabel 1ª Sección",
+   "Parque Vélez Sarsfield",
+   "Iponá",
+   "Las Flores",
+   "Comercial",
+   "Inaudi",
+   "Jardín Espinosa",
+   "Villa Corina",
+   "Residencial San Carlos",
+   "Parque Liceo Primera Sección",
+   "Ituzaingó"
+  ]
+ },
+ "rosario": {
+  "name": "Rosario",
+  "prov": "santa-fe",
+  "file": "rosario",
+  "skip": "Rosario",
+  "porDistrito": true,
+  "zonas": [
+   {
+    "name": "Distrito Centro",
+    "color": "#d9a13b"
+   },
+   {
+    "name": "Distrito Norte",
+    "color": "#3f7da6"
+   },
+   {
+    "name": "Distrito Noroeste",
+    "color": "#3e9d93"
+   },
+   {
+    "name": "Distrito Oeste",
+    "color": "#5f8f55"
+   },
+   {
+    "name": "Distrito Suroeste",
+    "color": "#9468ad"
+   },
+   {
+    "name": "Distrito Sur",
+    "color": "#c75b3c"
+   }
+  ],
+  "sectores": [
+   "Rosario Centro",
+   "Abasto",
+   "España y Hospitales",
+   "Echesortu",
+   "Alberdi",
+   "Belgrano",
+   "Bella Vista",
+   "Fisherton",
+   "Parque Field",
+   "Lisandro de la Torre",
+   "Ludueña",
+   "Larrea y Empalme Graneros",
+   "Saladillo Sur",
+   "Parque Casado",
+   "Godoy",
+   "Domingo Matheu",
+   "Villa Manuelita",
+   "General Las Heras",
+   "Luis Agote",
+   "Alberto Olmedo",
+   "Las Flores",
+   "Tiro Suizo",
+   "Azcuénaga",
+   "Cinco Esquinas",
+   "Triángulo",
+   "Refinería",
+   "Lourdes",
+   "Remedios de Escalada",
+   "Nuestra Señora de Lourdes",
+   "Mercedes de San Martín",
+   "Saladillo"
+  ]
+ }
+}

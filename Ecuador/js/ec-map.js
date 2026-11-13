@@ -416,7 +416,7 @@
     clearOverrides() { this.layerOverride = {}; this.applyLayers(); }
 
     setScene(scene, { animate = true } = {}) {
-      const d = Object.assign({}, EC.SCENE_DEFAULT || {});
+      const d = Object.assign({ focus: 'all', hl: null, cantones: false, tint: 0.5, relief: true, regions: true, places: false, equator: false, labels: 'provinces', aux: null }, EC.SCENE_DEFAULT || {});
       const sc = Object.assign(d, scene, scene.layers || {});
       this.scene = sc;
       this.applyLayers();
