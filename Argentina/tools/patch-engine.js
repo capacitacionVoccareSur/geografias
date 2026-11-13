@@ -47,7 +47,7 @@ m = sub(m, "class: 'hit' + (p.inset ? ' hit-wide' : '')", "class: 'hit' + (p.wid
 m = sub(m, "      if (f === 'main') return this.fit(MAIN, 0);\n      if (f === 'gal') return this.fit(GAL, 0);\n", "      if (f === 'main') return this.fit(FULL, 0);\n");
 m = sub(m, "if (f.box) { const [lo0, la0, lo1, la1] = f.box;", "if (f.box) { const [lo0, la0, lo1, la1] = f.box;");
 // límites de la vista
-m = sub(m, "v.x = U.clamp(v.x, -420, Math.max(-420, G.w - v.w));\n      v.y = U.clamp(v.y, -60, Math.max(-60, G.h - v.h));", "v.x = U.clamp(v.x, -200, Math.max(-200, G.w - v.w + 200));\n      v.y = U.clamp(v.y, -150, Math.max(-150, G.h - v.h + 150));");
+m = sub(m, "v.x = U.clamp(v.x, -420, Math.max(-420, G.w - v.w));\n      v.y = U.clamp(v.y, -60, Math.max(-60, G.h - v.h));", "v.x = v.w > G.w + 400 ? (G.w - v.w) / 2 : U.clamp(v.x, -200, G.w - v.w + 200);\n      v.y = v.h > G.h + 300 ? (G.h - v.h) / 2 : U.clamp(v.y, -150, G.h - v.h + 150);");
 // marcas del marco
 m = cut(m, '    drawTicks() {', '    drawScale() {', `    drawTicks() {
       if (!this.ticks) return;

@@ -10,7 +10,7 @@
     relief: { href: 'assets/relief-main.webp', x: 0, y: 0, w: 2080, h: 4260 },
     // Vistas (en unidades del lienzo)
     views: { all: { x: 0, y: 0, w: 2080, h: 4260 } },
-    minW: 45, maxW: 4600,
+    minW: 10, maxW: 6800,
     // Línea de referencia (en Ecuador, el ecuador; aquí, el Trópico de Capricornio)
     refLine: { lat: -23.4378, lon: -73.8, label: 'TRÓPICO DE CAPRICORNIO · 23° 26′ S', anchor: 'start' },
     gratStep: 5,

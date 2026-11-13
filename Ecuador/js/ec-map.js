@@ -214,8 +214,11 @@
     }
 
     clampView(v) {
+      // al limitar el zoom se conserva el centro de la vista pedida
+      const cx = v.x + v.w / 2, cy = v.y + (v.h || v.w) / 2;
       v.w = U.clamp(v.w, MIN_W, MAX_W);
       v.h = v.w * ((this.ch || 800) / (this.cw || 1000));
+      v.x = cx - v.w / 2; v.y = cy - v.h / 2;
       v.x = U.clamp(v.x, -420, Math.max(-420, G.w - v.w));
       v.y = U.clamp(v.y, -60, Math.max(-60, G.h - v.h));
       return v;

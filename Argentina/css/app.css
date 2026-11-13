@@ -565,3 +565,20 @@ select.search { appearance: none; cursor: pointer; }
 #partidos .area { stroke-opacity: 0.55; cursor: pointer; }
 #partidos .area:hover { fill: var(--pencil); fill-opacity: 0.12; }
 #partidos .area.is-sel { fill: var(--pencil); fill-opacity: 0.32; stroke: var(--pencil-ink); stroke-opacity: 1; stroke-width: 2; }
+
+/* Servicios más repetidos y sección Buenos Aires (Argentina) */
+.casos { margin: 0.2rem 0 0.4rem; color: var(--ink-2); }
+.casos b { font-size: 1.4rem; color: var(--ink); }
+.svc { list-style: none; margin: 0.3rem 0 0.8rem; }
+.svc li { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; align-items: center; gap: 0.5rem; padding: 0.18rem 0; font-size: 0.9rem; }
+.svc i { height: 0.5rem; background: color-mix(in srgb, var(--pencil) 75%, transparent); width: var(--w); border-radius: 1px; }
+.svc b { font: 500 0.7rem var(--f-mono); text-align: right; color: var(--muted); }
+.ba3 { list-style: none; margin: 0.4rem 0 0; }
+.ba3 li { display: flex; align-items: center; gap: 0.1rem; padding: 0.25rem 0; }
+.ba3 small { margin-left: auto; font: 500 0.64rem var(--f-mono); color: var(--muted); }
+.ba-body { display: none; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.zone.is-open .ba-body { display: flex; }
+.ba-txt { margin: 0 0 0.6rem; color: var(--ink-2); font-size: 0.96rem; }
+.bhead2 { appearance: none; background: none; border: none; display: flex; align-items: center; gap: 0.1rem; padding: 0.5rem 0 0.25rem; font: 600 0.92rem var(--f-text); color: var(--ink); cursor: pointer; text-align: left; }
+.bhead2 small { margin-left: auto; font: 500 0.62rem var(--f-mono); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.4rem; }

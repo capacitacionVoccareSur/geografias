@@ -85,6 +85,21 @@ for (const f of rows) {
   locs.push({ id: slug(f[1]) + (locs.some((l) => slug(l.name) === slug(f[1])) ? '-' + prov : ''), name: f[1], prov, partido: par ? par.id : null, pop: +f[14], x: r1(x), y: r1(y) });
 }
 locs.sort((a, b) => b.pop - a.pop);
+
+// ── Ciudad de Buenos Aires: por barrios (48, OpenStreetMap) en lugar de comunas ──
+{
+  const POLY = require('./lib/poligonos.js')((lat, lon) => project(lon, lat).map(r1), path.join(__dirname, 'cache'), { caba: 'Buenos Aires' });
+  const nombres = require('./zonas-sectores.json')['buenos-aires'].zonas.flatMap((z) => z.sectores);
+  for (let i = partidos.length - 1; i >= 0; i--) if (partidos[i].prov === 'caba') partidos.splice(i, 1);
+  const barrios = [];
+  for (const n of nombres) {
+    const hit = (POLY.caba || []).filter((p) => norm(p.name) === norm(n) && p.level >= 9).sort((a, b) => a.level - b.level)[0];
+    if (!hit) { report.push('CABA sin límite: ' + n); continue; }
+    barrios.push({ id: 'caba--' + slug(n), name: n, prov: 'caba', x: hit.cx, y: hit.cy, d: hit.d, rings: hit.rings });
+  }
+  for (const l of locs.filter((x) => x.prov === 'caba')) { const b = barrios.find((q) => POLY.pip([l.x, l.y], q.rings)); l.partido = b ? b.id : null; }
+  barrios.forEach(({ rings, ...b }) => partidos.push({ ...b, _ps: [], _bb: [0, 0, 0, 0] }));
+}
 const counts = {};
 locs.forEach((l) => { if (l.partido) counts[l.partido] = (counts[l.partido] || 0) + 1; });
 

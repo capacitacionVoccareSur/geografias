@@ -187,10 +187,14 @@
     }
 
     clampView(v) {
+      // al limitar el zoom se conserva el centro de la vista pedida
+      const cx = v.x + v.w / 2, cy = v.y + (v.h || v.w) / 2;
       v.w = U.clamp(v.w, MIN_W, MAX_W);
       v.h = v.w * ((this.ch || 800) / (this.cw || 1000));
-      v.x = U.clamp(v.x, -200, Math.max(-200, G.w - v.w + 200));
-      v.y = U.clamp(v.y, -150, Math.max(-150, G.h - v.h + 150));
+      v.x = cx - v.w / 2; v.y = cy - v.h / 2;
+      // si la vista es más grande que el país, se centra; si no, se limita a sus bordes
+      v.x = v.w > G.w + 400 ? (G.w - v.w) / 2 : U.clamp(v.x, -200, G.w - v.w + 200);
+      v.y = v.h > G.h + 300 ? (G.h - v.h) / 2 : U.clamp(v.y, -150, G.h - v.h + 150);
       return v;
     }
 

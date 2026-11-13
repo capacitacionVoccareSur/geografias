@@ -11,7 +11,15 @@
   const short = (t) => { const s = t.match(/[^.]+\.(\s|$)/g) || [t]; return (s[0].length < 70 && s[1] ? s[0] + s[1] : s[0]).trim(); };
   const millones = (n) => (n >= 1e6 ? U.num(n / 1e6, 1) + ' M' : U.num(Math.round(n / 1000)) + ' mil');
   // nombre de la división de segundo nivel según la jurisdicción
-  const div2 = (prov) => (prov === 'buenos-aires' ? 'Partido' : prov === 'caba' ? 'Comuna' : 'Departamento');
+  const div2 = (prov) => (prov === 'buenos-aires' ? 'Partido' : prov === 'caba' ? 'Barrio' : 'Departamento');
+  const FREQ = window.EC_FREQ;
+  // casos y servicios más repetidos (barras horizontales)
+  const svcHTML = (o, top = 4) => {
+    if (!o || !o.n) return '';
+    const list = Object.entries(o.s).sort((a, b) => b[1] - a[1]).slice(0, top);
+    return `<ul class="svc">${list.map(([k, v]) => `<li><span>${k}</span><i style="--w:${Math.max(3, Math.round((v / o.n) * 100))}%"></i><b>${U.num(Math.round((v / o.n) * 100))} %</b></li>`).join('')}</ul>`;
+  };
+  const casosHTML = (o, label) => (o && o.n ? `<h3>Casos ${label}</h3><p class="casos"><b>${U.num(o.n)}</b> en el reporte de asistencias</p>${svcHTML(o)}` : '');
   // desplaza solo la lista lateral (scrollIntoView movía toda la página)
   const scrollSide = (b) => { const s = b && b.closest('.atlas-side'); if (s) s.scrollTop = b.offsetTop - s.clientHeight / 2; };
   const water = (id) => (id === 'caba' ? ['Río de la Plata'] : EC.CFG.atlanticCoast.includes(id) ? ['Océano Atlántico'] : []);
@@ -68,9 +76,10 @@
             <li><span class="num">01</span><div><h3><a href="#/provincias">Provincia</a></h3><p>Las 23 provincias y la Ciudad de Buenos Aires en el mapa, con su capital y sus localidades más pobladas.</p></div><div class="meta"><span>24</span></div></li>
             <li><span class="num">02</span><div><h3><a href="#/partidos">Partido</a></h3><p>Los partidos de la provincia de Buenos Aires, los departamentos del resto del país y las comunas de la Ciudad, con sus límites y sus localidades.</p></div><div class="meta"><span>525</span></div></li>
             <li><span class="num">03</span><div><h3><a href="#/localidades">Localidad / ciudad</a></h3><p>Las ${window.EC_LOCALIDADES.length} localidades de más de 5 000 habitantes, con su partido y su provincia. En Buenos Aires, Córdoba y Rosario, además, sus barrios por zona.</p></div><div class="meta"><span>${window.EC_LOCALIDADES.length}</span></div></li>
+            <li><span class="num">04</span><div><h3><a href="#/buenos-aires">Buenos Aires</a></h3><p>La diferencia entre la Capital Federal, el Gran Buenos Aires (zonas norte, oeste y sur) y el interior de la provincia, con los casos de cada uno.</p></div><div class="meta"><span>3</span></div></li>
           </ol>
           <div class="extras two" id="division">
-            <div class="extra"><h3>Además: partido, departamento, comuna</h3><p>Es lo mismo con distinto nombre: en la provincia de Buenos Aires se dice <b>partido</b>; en el resto del país, <b>departamento</b>; en la Ciudad de Buenos Aires, <b>comuna</b> (15). Un partido reúne varias localidades: «Quilmes» puede ser el partido o la localidad, por eso se pregunta en orden.</p></div>
+            <div class="extra"><h3>Además: partido, departamento, comuna</h3><p>Es lo mismo con distinto nombre: en la provincia de Buenos Aires se dice <b>partido</b>; en el resto del país, <b>departamento</b>; en la Ciudad de Buenos Aires, <b>comuna</b> (15), aunque en la Capital se pregunta el <b>barrio</b>. Un partido reúne varias localidades: «Quilmes» puede ser el partido o la localidad, por eso se pregunta en orden.</p></div>
             <div class="extra"><h3>Además: el barrio</h3><p>La <b>localidad</b> es el pueblo o la ciudad del domicilio. Dentro de una ciudad grande, el <b>barrio</b> ayuda a ubicarlo (en Buenos Aires, Palermo, Caballito o Flores), pero no reemplaza a la localidad: un barrio no es otra ciudad.</p></div>
           </div>
           <p class="foot-note" style="margin-top:var(--s5)">Es una ayuda de contexto: la dirección exacta se confirma siempre con el mapa de despacho o la ubicación que comparte el cliente. El mapa no incluye la Antártida ni las islas del Atlántico Sur.</p>
@@ -98,7 +107,7 @@
       <h1 class="sr-only page-title" tabindex="-1">Provincias de la Argentina</h1>
       <div class="atlas" id="atlas">
         <aside class="atlas-side" aria-label="Provincias">
-          <div class="side-block"><p class="step-tag">1 · Provincia</p><input class="search" type="search" id="q" placeholder="Buscar provincia o capital…" aria-label="Buscar provincia o capital" autocomplete="off"></div>
+          <div class="side-block"><p class="step-tag">1 · Provincias</p><input class="search" type="search" id="q" placeholder="Buscar provincia o capital…" aria-label="Buscar provincia o capital" autocomplete="off"></div>
           <div class="side-block" style="border-bottom:none"><h2>Provincias <span id="count" class="mono" style="color:var(--muted)"></span></h2><ul class="plist" id="plist"></ul></div>
         </aside>
         <div class="atlas-stage"><div class="stage-map"><div id="map" style="height:100%"></div></div></div>
@@ -106,11 +115,11 @@
       </div>`;
     const A = root.querySelector('#atlas'), detail = root.querySelector('#detail'), plist = root.querySelector('#plist'), q = root.querySelector('#q'), count = root.querySelector('#count');
     const map = new EC.AtlasMap(root.querySelector('#map'));
-    map.setScene({ focus: 'all', tint: 0.6, labels: 'provinces', places: 'capitals', equator: false, cantones: false, regions: 'provinces' }, { animate: false });
+    map.setScene({ focus: { box: [-75.5, -55.6, -52.5, -21.3] }, tint: 0.6, labels: 'provinces', places: 'capitals', equator: false, cantones: false, regions: 'provinces' }, { animate: false });
     const buttons = {};
     function buildList(filter = '') {
       plist.innerHTML = ''; let n = 0;
-      for (const id of EC.PROV_IDS) {
+      for (const id of ['caba'].concat(EC.PROV_IDS.filter((x) => x !== 'caba'))) {
         if (filter && !norm(P[id].name + ' ' + P[id].capital).includes(filter)) continue;
         n++;
         const b = el('button', { type: 'button', 'data-id': id, 'aria-current': map.selected === id ? 'true' : 'false' }, [P[id].name, el('small', null, P[id].capitalShort)]);
@@ -140,7 +149,9 @@
           <div><dt>Población</dt><dd>${millones(p.pop)}<br><small>Censo 2022</small></dd></div>
         </dl>
         <p style="margin-top:1.1rem">${U.tidy(short(p.resumen))}</p>
-        <a class="btn arrow" href="#/partidos/${id}" style="margin-top:1rem">Ver sus ${div2(id) === 'Partido' ? 'partidos' : div2(id) === 'Comuna' ? 'comunas' : 'departamentos'}</a>
+        ${id === 'buenos-aires' || id === 'caba' ? '<p class="note-plain">«Buenos Aires» puede ser la Capital, el Gran Buenos Aires o el interior de la provincia: <a href="#/buenos-aires">ver la diferencia</a>.</p>' : ''}
+        ${casosHTML(FREQ.prov[id], 'en la provincia')}
+        <a class="btn arrow" href="#/partidos/${id}" style="margin-top:1rem">Ver sus ${div2(id) === 'Partido' ? 'partidos' : div2(id) === 'Barrio' ? 'barrios' : 'departamentos'}</a>
         ${cities.length ? `<h3>Localidades más pobladas</h3><ul class="reflist">${cities.map((x) => `<li><a class="rowlink" href="#/localidades/${x.id}"><span>${esc(x.name)}</span><small>≈ ${millones(x.pop)}</small></a></li>`).join('')}</ul>` : ''}
         <h3>Limita con</h3>
         <div class="neigh">${adj.map((a) => `<button class="chip" type="button" data-go="${a}">${P[a].name}</button>`).join('')}${ext.map((e) => `<span class="chip ext">${e}</span>`).join('')}</div>`;
@@ -198,7 +209,7 @@
         for (const d of list) {
           if (f && !norm(d.name).includes(f)) continue;
           n++;
-          const b = el('button', { type: 'button', 'aria-current': cur && cur.id === d.id ? 'true' : 'false' }, [d.name, el('small', null, d.n ? d.n + (d.n === 1 ? ' localidad' : ' localidades') : '')]);
+          const b = el('button', { type: 'button', 'aria-current': cur && cur.id === d.id ? 'true' : 'false' }, [d.name, el('small', null, FREQ.partido[d.id] ? U.num(FREQ.partido[d.id].n) + ' casos' : '')]);
           b.addEventListener('click', () => pickDepto(d.id));
           buttons[d.id] = b; dlist.append(el('li', null, b));
         }
@@ -210,7 +221,7 @@
           detail.innerHTML = `
             <span class="chip region-chip"><i class="dot" style="--c:${EC.REGIONS[p.region].color}"></i>${EC.REGIONS[p.region].name}</span>
             <h2 tabindex="-1">${p.name}</h2>
-            <p>${div2(prov) === 'Partido' ? 'La provincia de Buenos Aires se divide en <b>partidos</b>' : div2(prov) === 'Comuna' ? 'La Ciudad de Buenos Aires se divide en <b>comunas</b>' : 'La provincia se divide en <b>departamentos</b>'}: ${list.length} en total. Elija uno en la lista o en el mapa para ver sus localidades.</p>
+            <p>${div2(prov) === 'Partido' ? 'La provincia de Buenos Aires se divide en <b>partidos</b>' : div2(prov) === 'Barrio' ? 'La Ciudad de Buenos Aires se divide en <b>barrios</b>' : 'La provincia se divide en <b>departamentos</b>'}: ${list.length} en total. Elija uno en la lista o en el mapa para ver sus localidades.</p>
             ${prov === 'buenos-aires' ? '<p class="note-plain">Los partidos que rodean a la Ciudad de Buenos Aires forman el <b>conurbano</b> (La Matanza, Quilmes, Lomas de Zamora, Morón…). El cliente suele decir el partido y la localidad: «Lanús, Remedios de Escalada».</p>' : ''}`;
           return;
         }
@@ -220,8 +231,9 @@
           <button class="close" type="button" aria-label="Volver a la provincia">×</button>
           <p class="eyebrow" style="margin:0">${div2(prov)} · <a href="#/provincias/${prov}">${p.name}</a></p>
           <h2 tabindex="-1" style="margin-top:.2rem">${esc(d.name)}</h2>
-          <h3>Localidades${locs.length ? '' : ''}</h3>
-          ${locs.length ? `<ul class="reflist">${locs.map((l) => `<li><a class="rowlink" href="#/localidades/${l.id}"><span>${esc(l.name)}</span><small>≈ ${millones(l.pop)}</small></a></li>`).join('')}</ul><p class="foot-note">Solo las localidades de más de 5 000 habitantes.</p>` : '<p class="note-plain">No tiene localidades de más de 5 000 habitantes en esta lista.</p>'}`;
+          ${casosHTML(FREQ.partido[d.id], 'en ' + (prov === 'caba' ? 'el barrio' : 'el ' + div2(prov).toLowerCase()))}
+          ${prov === 'caba' ? '' : '<h3>Localidades</h3>'}
+          ${locs.length ? `<ul class="reflist">${locs.map((l) => `<li><a class="rowlink" href="#/localidades/${l.id}"><span>${esc(l.name)}</span><small>≈ ${millones(l.pop)}</small></a></li>`).join('')}</ul><p class="foot-note">Solo las localidades de más de 5 000 habitantes.</p>` : (prov === 'caba' ? '' : '<p class="note-plain">No tiene localidades de más de 5 000 habitantes en esta lista.</p>')}`;
         detail.querySelector('.close').onclick = () => pickDepto(null);
         detail.scrollTop = 0;
       }
@@ -238,7 +250,7 @@
         prov = P[id] ? id : 'buenos-aires';
         sel.value = prov; q.value = '';
         list = ALL.filter((d) => d.prov === prov).sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
-        lhead.innerHTML = `${div2(prov) === 'Partido' ? 'Partidos' : div2(prov) === 'Comuna' ? 'Comunas' : 'Departamentos'} <span class="mono" style="color:var(--muted)">(${list.length})</span>`;
+        lhead.innerHTML = `${div2(prov) === 'Partido' ? 'Partidos' : div2(prov) === 'Barrio' ? 'Barrios' : 'Departamentos'} <span class="mono" style="color:var(--muted)">(${list.length})</span>`;
         Object.keys(buttons).forEach((k) => delete buttons[k]);
         map.setAreas(list.map((d) => ({ id: d.id, d: d.d })));
         map.setSectors(list.map((d) => ({ name: d.name, x: d.x, y: d.y })));
@@ -277,11 +289,13 @@
     function buildList() {
       const f = norm(q.value.trim());
       const hits = LOC.filter((l) => !f || norm(l.name + ' ' + P[l.prov].name + ' ' + (l.partido || '').replace(/-/g, ' ') + ' ' + (extra(l).aka || '')).includes(f));
+      const nc = (l) => (FREQ.localidad[l.id] ? FREQ.localidad[l.id].n : 0);
+      hits.sort((a, b) => nc(b) - nc(a) || b.pop - a.pop);
       shown = hits.slice(0, 80);
-      lhead.innerHTML = `${f ? 'Resultados' : 'De mayor a menor'} <span class="mono" style="color:var(--muted)">(${hits.length}${hits.length > shown.length ? ', se muestran ' + shown.length : ''})</span>`;
+      lhead.innerHTML = `${f ? 'Resultados' : 'Por número de casos'} <span class="mono" style="color:var(--muted)">(${hits.length}${hits.length > shown.length ? ', se muestran ' + shown.length : ''})</span>`;
       llist.innerHTML = '';
       for (const l of shown) {
-        const b = el('button', { type: 'button', 'aria-current': cur && cur.id === l.id ? 'true' : 'false' }, [el('span', null, [l.name, el('em', { class: 'sub' }, P[l.prov].name)]), el('small', null, '≈ ' + millones(l.pop))]);
+        const b = el('button', { type: 'button', 'aria-current': cur && cur.id === l.id ? 'true' : 'false' }, [el('span', null, [l.name, el('em', { class: 'sub' }, P[l.prov].name)]), el('small', null, FREQ.localidad[l.id] ? U.num(FREQ.localidad[l.id].n) + ' casos' : '≈ ' + millones(l.pop))]);
         b.addEventListener('click', () => pick(l.id));
         llist.append(el('li', null, b));
       }
@@ -304,6 +318,7 @@
           <div><dt>Capital</dt><dd>${norm(p.capital) === norm(l.name) || norm(p.capitalShort || '') === norm(l.name) ? 'Sí, de la provincia' : 'No'}</dd></div>
         </dl>
         ${x.nota ? `<p class="note-plain">${esc(x.nota)}</p>` : ''}
+        ${FREQ.localidad[l.id] ? casosHTML(FREQ.localidad[l.id], 'en la localidad') : casosHTML(FREQ.partido[l.partido], 'en ' + (l.prov === 'caba' ? 'el barrio' : 'el ' + div2(l.prov).toLowerCase()))}
         ${barrios ? `<a class="btn arrow" href="#/barrios/${barrios.id}" style="margin-top:1.2rem">Ver sus barrios por zona</a>` : ''}`;
       detail.scrollTop = 0;
     }
@@ -325,8 +340,95 @@
     // los nombres de partido se muestran mejor con los datos de partidos cargados
     U.loadScript('js/partidos-data.js').then(() => { if (cur) render(); }).catch(() => {});
     buildList();
-    pick(param && LOC.some((l) => l.id === param) ? param : LOC[0].id, false);
+    pick(param && LOC.some((l) => l.id === param) ? param : shown[0].id, false);
     return { destroy: () => map.destroy() };
+  };
+
+  /* ═════════════ 4 · Buenos Aires: Capital, GBA por zonas e interior ═════════════ */
+  V.bsas = function (root) {
+    root.innerHTML = '<h1 class="sr-only page-title" tabindex="-1">Buenos Aires</h1><div class="wrap"><p class="empty" style="padding-top:3rem">Cargando…</p></div>';
+    let map = null, destroyed = false;
+    U.loadScript('js/partidos-data.js').then(() => {
+      if (destroyed) return;
+      const PART = window.EC_PARTIDOS;
+      const byName = (n) => PART.find((d) => d.prov === 'buenos-aires' && norm(d.name) === norm(n));
+      const Z = [
+        { key: 'capital', name: 'Capital Federal (CABA)', color: '#8a5a2b', ids: PART.filter((d) => d.prov === 'caba').map((d) => d.id) },
+        { key: 'norte', name: 'GBA · Zona Norte', color: '#3f7da6', names: ['Vicente López', 'San Isidro', 'San Fernando', 'Tigre', 'General San Martín', 'San Miguel', 'Malvinas Argentinas', 'José C. Paz', 'Pilar', 'Escobar'] },
+        { key: 'oeste', name: 'GBA · Zona Oeste', color: '#5f8f55', names: ['La Matanza', 'Morón', 'Tres de Febrero', 'Hurlingham', 'Ituzaingó', 'Merlo', 'Moreno', 'General Rodríguez', 'Marcos Paz'] },
+        { key: 'sur', name: 'GBA · Zona Sur', color: '#c75b3c', names: ['Avellaneda', 'Lanús', 'Lomas de Zamora', 'Quilmes', 'Berazategui', 'Florencio Varela', 'Almirante Brown', 'Esteban Echeverría', 'Ezeiza', 'Presidente Perón', 'San Vicente', 'Cañuelas', 'La Plata'] },
+      ];
+      Z.slice(1).forEach((z) => { z.ids = z.names.map(byName).filter(Boolean).map((d) => d.id); });
+      const gbaIds = new Set(Z.slice(1).flatMap((z) => z.ids));
+      Z.push({ key: 'interior', name: 'Interior de la provincia', color: '#b9a774', ids: PART.filter((d) => d.prov === 'buenos-aires' && !gbaIds.has(d.id)).map((d) => d.id) });
+      const zOf = {}; Z.forEach((z, i) => z.ids.forEach((id) => (zOf[id] = i)));
+      const cases = (id) => (FREQ.partido[id] ? FREQ.partido[id].n : 0);
+      const nameOf = (id) => PART.find((d) => d.id === id).name;
+      const sum = (ids) => ids.reduce((a, id) => a + cases(id), 0);
+      const B = FREQ.ba || {};
+      const TXT = {
+        capital: `La <b>Ciudad Autónoma de Buenos Aires</b> (CABA, «Capital Federal») no es parte de la provincia: es una jurisdicción aparte. Se divide en <b>48 barrios</b>. Se pregunta el barrio.`,
+        gba: `El <b>Gran Buenos Aires</b> (GBA, «conurbano») son los partidos de la provincia que rodean a la Capital. Se dividen en <b>Zona Norte, Zona Oeste y Zona Sur</b>. Se pregunta el partido y la localidad.`,
+        interior: `El resto de la <b>provincia de Buenos Aires</b>, fuera del conurbano: La Costa, Mar del Plata (partido de General Pueyrredón), Bahía Blanca, Tandil, Junín… Se pregunta el partido y la localidad.`,
+      };
+      root.innerHTML = `
+        <h1 class="sr-only page-title" tabindex="-1">Buenos Aires: Capital, Gran Buenos Aires e interior</h1>
+        <div class="atlas sectors" id="bsas">
+          <aside class="atlas-side" aria-label="Capital, GBA e interior">
+            <div class="side-block"><p class="step-tag">Buenos Aires</p>
+              <p class="resumen">«Buenos Aires» puede ser tres cosas distintas: la <b>Capital</b>, el <b>Gran Buenos Aires</b> que la rodea o el <b>interior</b> de la provincia. Hay que aclararlo siempre.</p>
+              <ul class="ba3">
+                <li><span class="zsw" style="--zc:${Z[0].color}"></span><b>Capital Federal</b><small>${U.num(B.capital ? B.capital.n : 0)} casos</small></li>
+                <li><span class="zsw" style="--zc:${Z[2].color}"></span><b>Gran Buenos Aires</b><small>${U.num(B.gba ? B.gba.n : 0)} casos</small></li>
+                <li><span class="zsw" style="--zc:${Z[4].color}"></span><b>Interior</b><small>${U.num(B.interior ? B.interior.n : 0)} casos</small></li>
+              </ul>
+            </div>
+            <div class="side-block" style="border-bottom:none"><ul class="zones" id="zones"></ul>
+              <p class="foot-note">Casos: reporte de asistencias de ${FREQ.desde.split('-').reverse().join('/')} a ${FREQ.hasta.split('-').reverse().join('/')}. En el sistema, «GBA» incluye ${Z.slice(1, 4).reduce((a, z) => a + z.ids.length, 0)} partidos: los 24 del conurbano y otros cercanos, como Pilar, Escobar y La Plata.</p></div>
+          </aside>
+          <div class="atlas-stage"><div class="stage-map"><div id="map" style="height:100%"></div></div></div>
+        </div>`;
+      const zones = root.querySelector('#zones');
+      map = new EC.AtlasMap(root.querySelector('#map'), { label: 'Mapa de Capital, Gran Buenos Aires e interior' });
+      map.setScene({ tint: 0.25, labels: false, places: false, equator: false, cantones: false, regions: false, focus: 'all' }, { animate: false });
+      map.setAreas(PART.filter((d) => zOf[d.id] != null).map((d) => ({ id: d.id, d: d.d, z: zOf[d.id], color: Z[zOf[d.id]].color })));
+      const labels = PART.filter((d) => zOf[d.id] != null && zOf[d.id] > 0 && zOf[d.id] < 4).map((d) => ({ name: d.name, x: d.x, y: d.y }));
+      const cabaC = PART.filter((d) => d.prov === 'caba'); labels.push({ name: 'CAPITAL', x: cabaC.reduce((a, d) => a + d.x, 0) / cabaC.length, y: cabaC.reduce((a, d) => a + d.y, 0) / cabaC.length });
+      map.setSectors(labels);
+      const bbox = (ids) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; ids.forEach((id) => { const e = map.areaEl[id]; if (!e) return; const b = e.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; };
+      const go = (ids, animate = true) => { const f = map.fit(bbox(ids), 0.06); if (animate) map.flyTo(f, 650); else map.setView(map.clampView(f)); };
+      const markSet = (set) => { map.gAreas.classList.toggle('has-sel', !!set); Object.values(map.areaEl).forEach((p) => p.classList.toggle('in-sel', !!set && set.has(+p.dataset.z))); };
+      const chip = (id, color) => { const n = cases(id); const b = el('button', { type: 'button', class: 'chip sec', style: `--zc:${color}` }, nameOf(id) + (n ? ' · ' + n : '')); b.addEventListener('click', () => { map.markArea(id); go([id]); }); return b; };
+      const GROUPS = [
+        { title: 'Capital Federal (CABA)', z: [0], txt: TXT.capital, color: Z[0].color, n: B.capital, extra: () => [el('a', { class: 'btn ghost sm arrow', href: '#/barrios/buenos-aires', style: 'margin:.2rem 0 .7rem' }, 'Ver barrios por zona')], chips: [{ ids: Z[0].ids, color: Z[0].color }] },
+        { title: 'Gran Buenos Aires (GBA)', z: [1, 2, 3], txt: TXT.gba, color: Z[2].color, n: B.gba, chips: Z.slice(1, 4).map((z) => ({ label: z.name.replace('GBA · ', ''), ids: z.ids, color: z.color, z: Z.indexOf(z) })) },
+        { title: 'Interior de la provincia', z: [4], txt: TXT.interior, color: Z[4].color, n: B.interior, chips: [{ ids: Z[4].ids.filter((id) => cases(id) >= 3), color: Z[4].color }] },
+      ];
+      GROUPS.forEach((g, gi) => {
+        const head = el('button', { type: 'button', class: 'zhead', 'aria-expanded': 'false' }, [el('span', { class: 'zsw', style: `--zc:${g.color}` }), g.title, el('small', null, g.n ? U.num(g.n.n) + ' casos' : '')]);
+        const body = el('div', { class: 'secs ba-body' });
+        const p = el('p', { class: 'ba-txt' }); p.innerHTML = g.txt; body.append(p);
+        if (g.n) { const s = el('div'); s.innerHTML = svcHTML(g.n); body.append(s); }
+        (g.extra ? g.extra() : []).forEach((x) => body.append(x));
+        g.chips.forEach((c) => {
+          if (c.label) { const h = el('button', { type: 'button', class: 'bhead2' }, [el('span', { class: 'zsw', style: `--zc:${c.color}` }), c.label, el('small', null, U.num(sum(c.ids)) + ' casos')]); h.addEventListener('click', () => { markSet(new Set([c.z])); go(c.ids); }); body.append(h); }
+          const box = el('div', { class: 'chips' });
+          c.ids.slice().sort((a, b) => cases(b) - cases(a) || nameOf(a).localeCompare(nameOf(b), 'es')).forEach((id) => box.append(chip(id, c.color)));
+          body.append(box);
+        });
+        head.addEventListener('click', () => open(gi));
+        zones.append(el('li', { class: 'zone' }, [head, body]));
+      });
+      function open(gi, animate = true) {
+        zones.querySelectorAll('.zone').forEach((li, k) => { li.classList.toggle('is-open', k === gi); li.querySelector('.zhead').setAttribute('aria-expanded', k === gi); });
+        map.markArea(null);
+        markSet(new Set(GROUPS[gi].z));
+        go(GROUPS[gi].z.flatMap((z) => Z[z].ids), animate);
+      }
+      map.on('area', (id) => { map.markArea(id); const z = zOf[id]; const gi = z === 0 ? 0 : z === 4 ? 2 : 1; zones.querySelectorAll('.zone').forEach((li, k) => li.classList.toggle('is-open', k === gi)); });
+      open(1, false);
+    }).catch((e) => { console.error(e); root.innerHTML = '<div class="wrap"><p class="empty">No se pudo cargar el mapa de Buenos Aires.</p></div>'; });
+    return { destroy: () => { destroyed = true; map && map.destroy(); } };
   };
 
   /* ═════════════ 3 · Sector (zonas de color con sus sectores) ═════════════ */

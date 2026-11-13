@@ -1,0 +1,5048 @@
+{
+ "total": 8198,
+ "servicios": {
+  "Remolque": 5521,
+  "Referencia telefónica": 1284,
+  "Mecánica ligera": 869,
+  "Hogar": 44,
+  "Carros y patines": 131,
+  "Otros": 107,
+  "Ambulancia": 54,
+  "Auxilio vial": 117,
+  "Extracción": 71
+ },
+ "e1": {
+  "BS. AS. CAPITAL FEDERAL": {
+   "n": 1837,
+   "s": {
+    "Remolque": 975,
+    "Referencia telefónica": 512,
+    "Mecánica ligera": 259,
+    "Hogar": 19,
+    "Carros y patines": 21,
+    "Extracción": 15,
+    "Ambulancia": 4,
+    "Auxilio vial": 9,
+    "Otros": 23
+   }
+  },
+  "BS. AS. GBA": {
+   "n": 2615,
+   "s": {
+    "Referencia telefónica": 380,
+    "Remolque": 1862,
+    "Mecánica ligera": 236,
+    "Otros": 40,
+    "Hogar": 7,
+    "Carros y patines": 22,
+    "Extracción": 19,
+    "Ambulancia": 15,
+    "Auxilio vial": 34
+   }
+  },
+  "CORDOBA": {
+   "n": 485,
+   "s": {
+    "Referencia telefónica": 48,
+    "Remolque": 336,
+    "Mecánica ligera": 55,
+    "Ambulancia": 12,
+    "Otros": 4,
+    "Auxilio vial": 8,
+    "Carros y patines": 8,
+    "Extracción": 4,
+    "Hogar": 10
+   }
+  },
+  "SANTA FE": {
+   "n": 1091,
+   "s": {
+    "Remolque": 807,
+    "Carros y patines": 38,
+    "Mecánica ligera": 98,
+    "Referencia telefónica": 122,
+    "Auxilio vial": 17,
+    "Hogar": 1,
+    "Otros": 4,
+    "Extracción": 2,
+    "Ambulancia": 2
+   }
+  },
+  "TUCUMAN": {
+   "n": 232,
+   "s": {
+    "Remolque": 175,
+    "Carros y patines": 8,
+    "Referencia telefónica": 15,
+    "Mecánica ligera": 25,
+    "Auxilio vial": 6,
+    "Extracción": 2,
+    "Hogar": 1
+   }
+  },
+  "BS. AS. INTERIOR": {
+   "n": 460,
+   "s": {
+    "Remolque": 302,
+    "Otros": 13,
+    "Mecánica ligera": 47,
+    "Referencia telefónica": 68,
+    "Auxilio vial": 10,
+    "Ambulancia": 11,
+    "Extracción": 9
+   }
+  },
+  "MENDOZA": {
+   "n": 263,
+   "s": {
+    "Remolque": 197,
+    "Mecánica ligera": 26,
+    "Extracción": 5,
+    "Referencia telefónica": 20,
+    "Hogar": 2,
+    "Ambulancia": 4,
+    "Auxilio vial": 5,
+    "Carros y patines": 4
+   }
+  },
+  "SALTA": {
+   "n": 99,
+   "s": {
+    "Remolque": 67,
+    "Carros y patines": 4,
+    "Referencia telefónica": 16,
+    "Auxilio vial": 3,
+    "Mecánica ligera": 8,
+    "Extracción": 1
+   }
+  },
+  "LA RIOJA": {
+   "n": 24,
+   "s": {
+    "Remolque": 15,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 4,
+    "Auxilio vial": 1,
+    "Otros": 1
+   }
+  },
+  "SAN LUIS": {
+   "n": 22,
+   "s": {
+    "Referencia telefónica": 3,
+    "Remolque": 17,
+    "Auxilio vial": 1,
+    "Extracción": 1
+   }
+  },
+  "ENTRE RIOS": {
+   "n": 206,
+   "s": {
+    "Remolque": 155,
+    "Referencia telefónica": 19,
+    "Carros y patines": 7,
+    "Mecánica ligera": 15,
+    "Auxilio vial": 4,
+    "Otros": 5,
+    "Extracción": 1
+   }
+  },
+  "NEUQUEN": {
+   "n": 123,
+   "s": {
+    "Remolque": 89,
+    "Referencia telefónica": 12,
+    "Carros y patines": 5,
+    "Mecánica ligera": 9,
+    "Extracción": 3,
+    "Hogar": 1,
+    "Otros": 2,
+    "Auxilio vial": 2
+   }
+  },
+  "LA PAMPA": {
+   "n": 55,
+   "s": {
+    "Remolque": 43,
+    "Mecánica ligera": 5,
+    "Auxilio vial": 2,
+    "Carros y patines": 2,
+    "Referencia telefónica": 3
+   }
+  },
+  "FORMOSA": {
+   "n": 40,
+   "s": {
+    "Remolque": 28,
+    "Otros": 2,
+    "Referencia telefónica": 4,
+    "Mecánica ligera": 3,
+    "Auxilio vial": 1,
+    "Extracción": 1,
+    "Carros y patines": 1
+   }
+  },
+  "CHUBUT": {
+   "n": 71,
+   "s": {
+    "Remolque": 50,
+    "Auxilio vial": 5,
+    "Referencia telefónica": 6,
+    "Mecánica ligera": 7,
+    "Otros": 2,
+    "Extracción": 1
+   }
+  },
+  "MISIONES": {
+   "n": 137,
+   "s": {
+    "Remolque": 101,
+    "Mecánica ligera": 11,
+    "Auxilio vial": 1,
+    "Carros y patines": 5,
+    "Referencia telefónica": 18,
+    "Extracción": 1
+   }
+  },
+  "CHACO": {
+   "n": 96,
+   "s": {
+    "Remolque": 69,
+    "Extracción": 2,
+    "Mecánica ligera": 15,
+    "Otros": 2,
+    "Referencia telefónica": 6,
+    "Carros y patines": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA CRUZ": {
+   "n": 38,
+   "s": {
+    "Remolque": 25,
+    "Mecánica ligera": 5,
+    "Extracción": 3,
+    "Otros": 3,
+    "Referencia telefónica": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "RIO NEGRO": {
+   "n": 79,
+   "s": {
+    "Remolque": 52,
+    "Ambulancia": 3,
+    "Mecánica ligera": 10,
+    "Auxilio vial": 3,
+    "Hogar": 2,
+    "Carros y patines": 2,
+    "Referencia telefónica": 6,
+    "Extracción": 1
+   }
+  },
+  "TIERRA DEL FUEGO": {
+   "n": 31,
+   "s": {
+    "Remolque": 24,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 4,
+    "Otros": 1,
+    "Ambulancia": 1
+   }
+  },
+  "CORRIENTES": {
+   "n": 79,
+   "s": {
+    "Remolque": 51,
+    "Otros": 3,
+    "Referencia telefónica": 10,
+    "Mecánica ligera": 12,
+    "Hogar": 1,
+    "Carros y patines": 2
+   }
+  },
+  "JUJUY": {
+   "n": 44,
+   "s": {
+    "Remolque": 30,
+    "Referencia telefónica": 4,
+    "Mecánica ligera": 9,
+    "Auxilio vial": 1
+   }
+  },
+  "SAN JUAN": {
+   "n": 24,
+   "s": {
+    "Referencia telefónica": 3,
+    "Remolque": 17,
+    "Mecánica ligera": 2,
+    "Ambulancia": 1,
+    "Otros": 1
+   }
+  },
+  "CATAMARCA": {
+   "n": 11,
+   "s": {
+    "Remolque": 8,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 2
+   }
+  },
+  "SANTIAGO DEL ESTERO": {
+   "n": 36,
+   "s": {
+    "Remolque": 26,
+    "Carros y patines": 1,
+    "Mecánica ligera": 3,
+    "Ambulancia": 1,
+    "Auxilio vial": 2,
+    "Referencia telefónica": 2,
+    "Otros": 1
+   }
+  }
+ },
+ "pares": {
+  "BS. AS. CAPITAL FEDERAL|VILLA PUYRREDON": {
+   "n": 9,
+   "s": {
+    "Remolque": 8,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. GBA|LA MATANZA": {
+   "n": 213,
+   "s": {
+    "Referencia telefónica": 26,
+    "Remolque": 167,
+    "Otros": 5,
+    "Ambulancia": 2,
+    "Mecánica ligera": 11,
+    "Carros y patines": 1,
+    "Hogar": 1
+   }
+  },
+  "CORDOBA|CORDOBA": {
+   "n": 261,
+   "s": {
+    "Referencia telefónica": 14,
+    "Remolque": 182,
+    "Mecánica ligera": 32,
+    "Ambulancia": 12,
+    "Auxilio vial": 6,
+    "Carros y patines": 4,
+    "Hogar": 7,
+    "Otros": 2,
+    "Extracción": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|PALERMO": {
+   "n": 135,
+   "s": {
+    "Referencia telefónica": 27,
+    "Remolque": 78,
+    "Mecánica ligera": 27,
+    "Extracción": 1,
+    "Otros": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA LURO": {
+   "n": 16,
+   "s": {
+    "Remolque": 15,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. GBA|SAN VICENTE": {
+   "n": 9,
+   "s": {
+    "Remolque": 6,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA ORTUZAR": {
+   "n": 10,
+   "s": {
+    "Remolque": 6,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|ALMAGRO": {
+   "n": 65,
+   "s": {
+    "Mecánica ligera": 13,
+    "Referencia telefónica": 13,
+    "Remolque": 33,
+    "Extracción": 1,
+    "Otros": 3,
+    "Auxilio vial": 1,
+    "Carros y patines": 1
+   }
+  },
+  "SANTA FE|VILLA CONSTITUCION": {
+   "n": 40,
+   "s": {
+    "Remolque": 31,
+    "Referencia telefónica": 5,
+    "Mecánica ligera": 3,
+    "Auxilio vial": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|RECOLETA": {
+   "n": 54,
+   "s": {
+    "Remolque": 41,
+    "Referencia telefónica": 4,
+    "Mecánica ligera": 9
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|AGRONOMIA": {
+   "n": 539,
+   "s": {
+    "Remolque": 55,
+    "Referencia telefónica": 381,
+    "Hogar": 14,
+    "Carros y patines": 11,
+    "Extracción": 7,
+    "Otros": 12,
+    "Auxilio vial": 5,
+    "Ambulancia": 2,
+    "Mecánica ligera": 52
+   }
+  },
+  "BS. AS. GBA|FLORENCIO VARELA": {
+   "n": 40,
+   "s": {
+    "Remolque": 28,
+    "Referencia telefónica": 5,
+    "Mecánica ligera": 2,
+    "Ambulancia": 2,
+    "Otros": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "BS. AS. GBA|TRES DE FEBRERO": {
+   "n": 112,
+   "s": {
+    "Mecánica ligera": 8,
+    "Remolque": 88,
+    "Referencia telefónica": 10,
+    "Otros": 4,
+    "Auxilio vial": 1,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. GBA|ALMIRANTE BROWN": {
+   "n": 192,
+   "s": {
+    "Referencia telefónica": 116,
+    "Remolque": 64,
+    "Mecánica ligera": 5,
+    "Hogar": 1,
+    "Extracción": 1,
+    "Carros y patines": 2,
+    "Auxilio vial": 2,
+    "Otros": 1
+   }
+  },
+  "BS. AS. GBA|VICENTE LOPEZ": {
+   "n": 140,
+   "s": {
+    "Remolque": 107,
+    "Mecánica ligera": 26,
+    "Referencia telefónica": 7
+   }
+  },
+  "BS. AS. GBA|LOMAS DE ZAMORA": {
+   "n": 103,
+   "s": {
+    "Remolque": 81,
+    "Referencia telefónica": 12,
+    "Auxilio vial": 4,
+    "Mecánica ligera": 5,
+    "Otros": 1
+   }
+  },
+  "SANTA FE|CAPITAN BERMUDEZ": {
+   "n": 12,
+   "s": {
+    "Remolque": 10,
+    "Carros y patines": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "TUCUMAN|SAN MIGUEL DE TUCUMAN": {
+   "n": 131,
+   "s": {
+    "Remolque": 98,
+    "Referencia telefónica": 9,
+    "Mecánica ligera": 18,
+    "Carros y patines": 3,
+    "Hogar": 1,
+    "Auxilio vial": 2
+   }
+  },
+  "BS. AS. GBA|ESTEBAN ECHEVERRIA": {
+   "n": 50,
+   "s": {
+    "Mecánica ligera": 5,
+    "Remolque": 41,
+    "Referencia telefónica": 3,
+    "Ambulancia": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|CABALLITO": {
+   "n": 73,
+   "s": {
+    "Remolque": 44,
+    "Referencia telefónica": 11,
+    "Mecánica ligera": 15,
+    "Carros y patines": 1,
+    "Extracción": 1,
+    "Otros": 1
+   }
+  },
+  "SANTA FE|SOLDINI": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|SAN NICOLAS DE LOS ARROYOS": {
+   "n": 26,
+   "s": {
+    "Remolque": 20,
+    "Extracción": 2,
+    "Ambulancia": 1,
+    "Referencia telefónica": 3
+   }
+  },
+  "BS. AS. GBA|BERAZATEGUI": {
+   "n": 51,
+   "s": {
+    "Mecánica ligera": 5,
+    "Remolque": 40,
+    "Otros": 1,
+    "Referencia telefónica": 3,
+    "Carros y patines": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "TUCUMAN|YERBA BUENA": {
+   "n": 33,
+   "s": {
+    "Remolque": 24,
+    "Carros y patines": 3,
+    "Auxilio vial": 1,
+    "Mecánica ligera": 4,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|ROSARIO": {
+   "n": 449,
+   "s": {
+    "Remolque": 304,
+    "Mecánica ligera": 59,
+    "Carros y patines": 18,
+    "Referencia telefónica": 54,
+    "Auxilio vial": 8,
+    "Hogar": 1,
+    "Otros": 3,
+    "Extracción": 1,
+    "Ambulancia": 1
+   }
+  },
+  "MENDOZA|MENDOZA": {
+   "n": 90,
+   "s": {
+    "Remolque": 64,
+    "Mecánica ligera": 10,
+    "Extracción": 2,
+    "Referencia telefónica": 8,
+    "Ambulancia": 3,
+    "Carros y patines": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|SAN CRISTOBAL": {
+   "n": 12,
+   "s": {
+    "Remolque": 7,
+    "Mecánica ligera": 5
+   }
+  },
+  "SALTA|SALTA": {
+   "n": 76,
+   "s": {
+    "Remolque": 51,
+    "Carros y patines": 4,
+    "Referencia telefónica": 13,
+    "Mecánica ligera": 5,
+    "Auxilio vial": 2,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. GBA|MORENO": {
+   "n": 85,
+   "s": {
+    "Remolque": 62,
+    "Referencia telefónica": 8,
+    "Carros y patines": 2,
+    "Mecánica ligera": 8,
+    "Otros": 4,
+    "Extracción": 1
+   }
+  },
+  "LA RIOJA|LA RIOJA": {
+   "n": 21,
+   "s": {
+    "Remolque": 13,
+    "Referencia telefónica": 2,
+    "Mecánica ligera": 4,
+    "Auxilio vial": 1,
+    "Otros": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|CHACARITA": {
+   "n": 15,
+   "s": {
+    "Remolque": 10,
+    "Mecánica ligera": 4,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. GBA|SAN FERNANDO": {
+   "n": 45,
+   "s": {
+    "Remolque": 38,
+    "Mecánica ligera": 5,
+    "Referencia telefónica": 2
+   }
+  },
+  "CORDOBA|PASCO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ACHIRAS": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 3
+   }
+  },
+  "SAN LUIS|EL TRAPICHE": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "BS. AS. GBA|GENERAL RODRIGUEZ": {
+   "n": 21,
+   "s": {
+    "Remolque": 15,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 3,
+    "Extracción": 1,
+    "Ambulancia": 1
+   }
+  },
+  "BS. AS. GBA|GENERAL SAN MARTIN": {
+   "n": 101,
+   "s": {
+    "Remolque": 76,
+    "Mecánica ligera": 14,
+    "Referencia telefónica": 6,
+    "Carros y patines": 1,
+    "Auxilio vial": 1,
+    "Ambulancia": 1,
+    "Otros": 1,
+    "Extracción": 1
+   }
+  },
+  "ENTRE RIOS|PARANA": {
+   "n": 56,
+   "s": {
+    "Remolque": 44,
+    "Carros y patines": 1,
+    "Mecánica ligera": 8,
+    "Auxilio vial": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL PUYRREDON": {
+   "n": 92,
+   "s": {
+    "Remolque": 55,
+    "Mecánica ligera": 14,
+    "Referencia telefónica": 10,
+    "Ambulancia": 6,
+    "Otros": 4,
+    "Auxilio vial": 1,
+    "Extracción": 2
+   }
+  },
+  "BS. AS. GBA|SAN MIGUEL": {
+   "n": 53,
+   "s": {
+    "Remolque": 43,
+    "Auxilio vial": 1,
+    "Mecánica ligera": 5,
+    "Referencia telefónica": 3,
+    "Otros": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA LUGANO": {
+   "n": 44,
+   "s": {
+    "Remolque": 38,
+    "Referencia telefónica": 4,
+    "Hogar": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "ENTRE RIOS|CONCORDIA": {
+   "n": 28,
+   "s": {
+    "Referencia telefónica": 5,
+    "Remolque": 21,
+    "Auxilio vial": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|MONTE CASTRO": {
+   "n": 10,
+   "s": {
+    "Remolque": 9,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. GBA|CAÑUELAS": {
+   "n": 22,
+   "s": {
+    "Remolque": 16,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA FE|LAS TOSCAS": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|SAN TELMO": {
+   "n": 16,
+   "s": {
+    "Remolque": 9,
+    "Mecánica ligera": 5,
+    "Carros y patines": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. GBA|MALVINAS ARGENTINAS": {
+   "n": 97,
+   "s": {
+    "Remolque": 72,
+    "Mecánica ligera": 5,
+    "Auxilio vial": 13,
+    "Otros": 3,
+    "Referencia telefónica": 2,
+    "Ambulancia": 1,
+    "Carros y patines": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|BALVANERA": {
+   "n": 36,
+   "s": {
+    "Remolque": 30,
+    "Referencia telefónica": 2,
+    "Mecánica ligera": 4
+   }
+  },
+  "BS. AS. GBA|PRESIDENTE PERÓN": {
+   "n": 8,
+   "s": {
+    "Remolque": 6,
+    "Referencia telefónica": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA DEVOTO": {
+   "n": 35,
+   "s": {
+    "Remolque": 28,
+    "Mecánica ligera": 6,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|PUERTO GENERAL SAN MARTIN": {
+   "n": 9,
+   "s": {
+    "Remolque": 8,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|FLORESTA": {
+   "n": 26,
+   "s": {
+    "Mecánica ligera": 4,
+    "Remolque": 20,
+    "Referencia telefónica": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|NUEVA POMPEYA": {
+   "n": 27,
+   "s": {
+    "Remolque": 20,
+    "Mecánica ligera": 4,
+    "Referencia telefónica": 3
+   }
+  },
+  "TUCUMAN|RUMI PUNCO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|NEUQUEN": {
+   "n": 67,
+   "s": {
+    "Remolque": 46,
+    "Referencia telefónica": 6,
+    "Carros y patines": 3,
+    "Mecánica ligera": 7,
+    "Extracción": 3,
+    "Hogar": 1,
+    "Otros": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|BELGRANO": {
+   "n": 64,
+   "s": {
+    "Referencia telefónica": 7,
+    "Remolque": 43,
+    "Mecánica ligera": 11,
+    "Hogar": 1,
+    "Auxilio vial": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|COLEGIALES": {
+   "n": 22,
+   "s": {
+    "Remolque": 17,
+    "Mecánica ligera": 4,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|MONSERRAT": {
+   "n": 58,
+   "s": {
+    "Remolque": 42,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 7,
+    "Carros y patines": 1,
+    "Extracción": 1,
+    "Otros": 4
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|CONSTITUCION": {
+   "n": 37,
+   "s": {
+    "Remolque": 26,
+    "Referencia telefónica": 4,
+    "Mecánica ligera": 6,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. GBA|LA PLATA": {
+   "n": 118,
+   "s": {
+    "Remolque": 57,
+    "Mecánica ligera": 32,
+    "Referencia telefónica": 20,
+    "Otros": 4,
+    "Carros y patines": 1,
+    "Extracción": 1,
+    "Ambulancia": 2,
+    "Hogar": 1
+   }
+  },
+  "SANTA FE|SANTA FE": {
+   "n": 149,
+   "s": {
+    "Remolque": 109,
+    "Referencia telefónica": 16,
+    "Mecánica ligera": 15,
+    "Auxilio vial": 1,
+    "Carros y patines": 8
+   }
+  },
+  "LA PAMPA|SANTA ROSA": {
+   "n": 19,
+   "s": {
+    "Remolque": 14,
+    "Mecánica ligera": 4,
+    "Carros y patines": 1
+   }
+  },
+  "BS. AS. GBA|EZEIZA": {
+   "n": 55,
+   "s": {
+    "Remolque": 40,
+    "Otros": 2,
+    "Referencia telefónica": 9,
+    "Extracción": 2,
+    "Mecánica ligera": 2
+   }
+  },
+  "CORDOBA|BRINKMANN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "FORMOSA|FORMOSA": {
+   "n": 32,
+   "s": {
+    "Remolque": 22,
+    "Otros": 2,
+    "Referencia telefónica": 2,
+    "Mecánica ligera": 3,
+    "Auxilio vial": 1,
+    "Extracción": 1,
+    "Carros y patines": 1
+   }
+  },
+  "BS. AS. GBA|SAN ISIDRO": {
+   "n": 167,
+   "s": {
+    "Remolque": 123,
+    "Mecánica ligera": 15,
+    "Carros y patines": 3,
+    "Extracción": 2,
+    "Referencia telefónica": 20,
+    "Auxilio vial": 3,
+    "Otros": 1
+   }
+  },
+  "BS. AS. GBA|AVELLANEDA": {
+   "n": 131,
+   "s": {
+    "Remolque": 78,
+    "Referencia telefónica": 40,
+    "Hogar": 1,
+    "Mecánica ligera": 11,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA FE|RAFAELA": {
+   "n": 28,
+   "s": {
+    "Referencia telefónica": 2,
+    "Remolque": 21,
+    "Carros y patines": 2,
+    "Auxilio vial": 2,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. INTERIOR|BERISSO": {
+   "n": 12,
+   "s": {
+    "Otros": 1,
+    "Remolque": 5,
+    "Extracción": 1,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA FE|FIRMAT": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CHUBUT|COMODORO RIVADAVIA": {
+   "n": 33,
+   "s": {
+    "Remolque": 22,
+    "Auxilio vial": 3,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 3,
+    "Otros": 2
+   }
+  },
+  "MISIONES|COLONIA VICTORIA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. GBA|PILAR": {
+   "n": 123,
+   "s": {
+    "Remolque": 92,
+    "Mecánica ligera": 11,
+    "Referencia telefónica": 12,
+    "Otros": 2,
+    "Carros y patines": 3,
+    "Extracción": 2,
+    "Ambulancia": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|BOEDO": {
+   "n": 21,
+   "s": {
+    "Remolque": 17,
+    "Mecánica ligera": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. GBA|ESCOBAR": {
+   "n": 102,
+   "s": {
+    "Remolque": 75,
+    "Referencia telefónica": 18,
+    "Mecánica ligera": 7,
+    "Auxilio vial": 2
+   }
+  },
+  "SANTA FE|SUNCHALES": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. GBA|TIGRE": {
+   "n": 160,
+   "s": {
+    "Remolque": 130,
+    "Referencia telefónica": 13,
+    "Mecánica ligera": 8,
+    "Carros y patines": 3,
+    "Otros": 2,
+    "Auxilio vial": 2,
+    "Extracción": 1,
+    "Ambulancia": 1
+   }
+  },
+  "BS. AS. GBA|ITUZAINGÓ": {
+   "n": 43,
+   "s": {
+    "Remolque": 36,
+    "Ambulancia": 1,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 3
+   }
+  },
+  "CORDOBA|SANTIAGO TEMPLE": {
+   "n": 5,
+   "s": {
+    "Remolque": 3,
+    "Otros": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|RIO PRIMERO": {
+   "n": 2,
+   "s": {
+    "Auxilio vial": 1,
+    "Remolque": 1
+   }
+  },
+  "MENDOZA|LAS HERAS": {
+   "n": 21,
+   "s": {
+    "Remolque": 18,
+    "Extracción": 1,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA DEL PARQUE": {
+   "n": 24,
+   "s": {
+    "Remolque": 18,
+    "Mecánica ligera": 6
+   }
+  },
+  "BS. AS. INTERIOR|LUJAN": {
+   "n": 12,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 10,
+    "Referencia telefónica": 1
+   }
+  },
+  "MISIONES|POSADAS": {
+   "n": 62,
+   "s": {
+    "Remolque": 48,
+    "Mecánica ligera": 6,
+    "Referencia telefónica": 5,
+    "Carros y patines": 3
+   }
+  },
+  "BS. AS. INTERIOR|CAMPANA": {
+   "n": 21,
+   "s": {
+    "Remolque": 19,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|PARQUE AVELLANEDA": {
+   "n": 16,
+   "s": {
+    "Remolque": 14,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. GBA|JOSÉ C. PAZ": {
+   "n": 46,
+   "s": {
+    "Remolque": 38,
+    "Hogar": 1,
+    "Mecánica ligera": 4,
+    "Referencia telefónica": 3
+   }
+  },
+  "SANTA FE|OLIVEROS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|CHOVET": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. GBA|QUILMES": {
+   "n": 108,
+   "s": {
+    "Remolque": 76,
+    "Mecánica ligera": 14,
+    "Referencia telefónica": 11,
+    "Carros y patines": 3,
+    "Auxilio vial": 1,
+    "Extracción": 1,
+    "Otros": 1,
+    "Hogar": 1
+   }
+  },
+  "CHACO|FONTANA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|FLORES": {
+   "n": 49,
+   "s": {
+    "Remolque": 39,
+    "Mecánica ligera": 6,
+    "Referencia telefónica": 4
+   }
+  },
+  "SANTA FE|RUFINO": {
+   "n": 5,
+   "s": {
+    "Remolque": 4,
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|VILLA MINETTI": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CHUBUT|TRELEW": {
+   "n": 5,
+   "s": {
+    "Remolque": 4,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|SAN NICOLAS": {
+   "n": 12,
+   "s": {
+    "Mecánica ligera": 2,
+    "Remolque": 6,
+    "Ambulancia": 1,
+    "Referencia telefónica": 3
+   }
+  },
+  "MISIONES|CANDELARIA": {
+   "n": 6,
+   "s": {
+    "Remolque": 4,
+    "Referencia telefónica": 1,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. GBA|MORÓN": {
+   "n": 73,
+   "s": {
+    "Remolque": 57,
+    "Mecánica ligera": 8,
+    "Extracción": 1,
+    "Carros y patines": 1,
+    "Referencia telefónica": 4,
+    "Otros": 1,
+    "Hogar": 1
+   }
+  },
+  "SANTA CRUZ|CALETA OLIVIA": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "SANTA FE|SAN VICENTE": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CHACO|GENERAL SAN MARTÍN": {
+   "n": 4,
+   "s": {
+    "Remolque": 2,
+    "Mecánica ligera": 1,
+    "Carros y patines": 1
+   }
+  },
+  "CHACO|BASAIL": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. INTERIOR|PERGAMINO": {
+   "n": 14,
+   "s": {
+    "Remolque": 9,
+    "Mecánica ligera": 5
+   }
+  },
+  "SALTA|CORONEL MOLDES": {
+   "n": 5,
+   "s": {
+    "Remolque": 4,
+    "Auxilio vial": 1
+   }
+  },
+  "ENTRE RIOS|GUALEGUAYCHU": {
+   "n": 14,
+   "s": {
+    "Remolque": 11,
+    "Carros y patines": 1,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA CRUZ|PERITO MORENO": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|BALCARCE": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|SAN PEDRO": {
+   "n": 6,
+   "s": {
+    "Remolque": 6
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|PARQUE CHACABUCO": {
+   "n": 19,
+   "s": {
+    "Remolque": 19
+   }
+  },
+  "CORDOBA|RIO CUARTO": {
+   "n": 16,
+   "s": {
+    "Remolque": 10,
+    "Mecánica ligera": 4,
+    "Referencia telefónica": 2
+   }
+  },
+  "SANTA FE|FUNES": {
+   "n": 22,
+   "s": {
+    "Remolque": 18,
+    "Referencia telefónica": 2,
+    "Auxilio vial": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|RETIRO": {
+   "n": 46,
+   "s": {
+    "Remolque": 37,
+    "Mecánica ligera": 5,
+    "Hogar": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "MISIONES|SAN PEDRO": {
+   "n": 7,
+   "s": {
+    "Remolque": 5,
+    "Referencia telefónica": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|PARQUE PATRICIOS": {
+   "n": 20,
+   "s": {
+    "Mecánica ligera": 4,
+    "Remolque": 15,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|ROLDAN": {
+   "n": 21,
+   "s": {
+    "Remolque": 17,
+    "Referencia telefónica": 3,
+    "Carros y patines": 1
+   }
+  },
+  "MISIONES|OBERA": {
+   "n": 6,
+   "s": {
+    "Remolque": 4,
+    "Auxilio vial": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|GENERAL ROCA": {
+   "n": 6,
+   "s": {
+    "Remolque": 5,
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|AARON CASTELLANOS": {
+   "n": 3,
+   "s": {
+    "Remolque": 1,
+    "Referencia telefónica": 2
+   }
+  },
+  "MISIONES|ELDORADO": {
+   "n": 16,
+   "s": {
+    "Carros y patines": 2,
+    "Remolque": 11,
+    "Referencia telefónica": 3
+   }
+  },
+  "SANTA FE|TOSTADO": {
+   "n": 7,
+   "s": {
+    "Remolque": 6,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. GBA|MERLO": {
+   "n": 60,
+   "s": {
+    "Mecánica ligera": 8,
+    "Remolque": 39,
+    "Ambulancia": 2,
+    "Otros": 4,
+    "Referencia telefónica": 5,
+    "Extracción": 2
+   }
+  },
+  "ENTRE RIOS|CONCEPCION DEL URUGUAY": {
+   "n": 19,
+   "s": {
+    "Remolque": 15,
+    "Carros y patines": 2,
+    "Otros": 1,
+    "Extracción": 1
+   }
+  },
+  "CHUBUT|CAMARONES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|BALLESTEROS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "RIO NEGRO|CHOELE CHOEL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|SANTO TOME": {
+   "n": 20,
+   "s": {
+    "Remolque": 15,
+    "Extracción": 1,
+    "Mecánica ligera": 3,
+    "Carros y patines": 1
+   }
+  },
+  "BS. AS. INTERIOR|MONTE HERMOSO": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "TIERRA DEL FUEGO|RÍO GRANDE": {
+   "n": 10,
+   "s": {
+    "Remolque": 7,
+    "Referencia telefónica": 1,
+    "Otros": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "CORDOBA|MARULL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|FRAY LUIS BELTRAN": {
+   "n": 6,
+   "s": {
+    "Remolque": 5,
+    "Referencia telefónica": 1
+   }
+  },
+  "RIO NEGRO|VIEDMA": {
+   "n": 8,
+   "s": {
+    "Ambulancia": 2,
+    "Auxilio vial": 1,
+    "Remolque": 3,
+    "Mecánica ligera": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA URQUIZA": {
+   "n": 49,
+   "s": {
+    "Remolque": 26,
+    "Mecánica ligera": 13,
+    "Referencia telefónica": 5,
+    "Auxilio vial": 1,
+    "Carros y patines": 3,
+    "Extracción": 1
+   }
+  },
+  "SANTA FE|SAN FRANCISCO DE SANTA FE": {
+   "n": 3,
+   "s": {
+    "Carros y patines": 1,
+    "Remolque": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "LA PAMPA|ANGUIL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|NUÑEZ": {
+   "n": 53,
+   "s": {
+    "Referencia telefónica": 6,
+    "Mecánica ligera": 3,
+    "Remolque": 41,
+    "Carros y patines": 2,
+    "Otros": 1
+   }
+  },
+  "RIO NEGRO|SAN ANTONIO OESTE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA SANTA RITA": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. GBA|HURLINGHAM": {
+   "n": 25,
+   "s": {
+    "Remolque": 22,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 2
+   }
+  },
+  "CORDOBA|ARROYO CABRAL": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "MENDOZA|GENERAL ALVEAR": {
+   "n": 3,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|BARRACAS": {
+   "n": 42,
+   "s": {
+    "Remolque": 31,
+    "Mecánica ligera": 5,
+    "Ambulancia": 1,
+    "Referencia telefónica": 5
+   }
+  },
+  "CORDOBA|SALDAN": {
+   "n": 6,
+   "s": {
+    "Remolque": 2,
+    "Carros y patines": 1,
+    "Extracción": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "CORRIENTES|CORRIENTES": {
+   "n": 44,
+   "s": {
+    "Remolque": 31,
+    "Mecánica ligera": 6,
+    "Referencia telefónica": 5,
+    "Hogar": 1,
+    "Otros": 1
+   }
+  },
+  "BS. AS. INTERIOR|TANDIL": {
+   "n": 22,
+   "s": {
+    "Remolque": 13,
+    "Mecánica ligera": 4,
+    "Auxilio vial": 1,
+    "Referencia telefónica": 3,
+    "Extracción": 1
+   }
+  },
+  "TIERRA DEL FUEGO|USHUAIA": {
+   "n": 18,
+   "s": {
+    "Remolque": 14,
+    "Mecánica ligera": 3,
+    "Ambulancia": 1
+   }
+  },
+  "CORDOBA|MORTEROS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA SOLDATI": {
+   "n": 19,
+   "s": {
+    "Remolque": 14,
+    "Carros y patines": 1,
+    "Referencia telefónica": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|PUEBLO ESTHER": {
+   "n": 9,
+   "s": {
+    "Remolque": 8,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|MERCEDES": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VERSALLES": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "TUCUMAN|SIMOCA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|SAN LORENZO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|LA BOCA": {
+   "n": 11,
+   "s": {
+    "Referencia telefónica": 4,
+    "Remolque": 5,
+    "Mecánica ligera": 2
+   }
+  },
+  "SANTA FE|SAN LORENZO": {
+   "n": 24,
+   "s": {
+    "Remolque": 21,
+    "Referencia telefónica": 3
+   }
+  },
+  "TUCUMAN|SANTA ROSA DE LEALES": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|GENERAL CABRERA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "TUCUMAN|TAFI VIEJO": {
+   "n": 12,
+   "s": {
+    "Remolque": 9,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "BS. AS. INTERIOR|NECOCHEA": {
+   "n": 7,
+   "s": {
+    "Remolque": 6,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|ARROYO SECO": {
+   "n": 11,
+   "s": {
+    "Remolque": 9,
+    "Otros": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "CHACO|RESISTENCIA": {
+   "n": 54,
+   "s": {
+    "Remolque": 39,
+    "Mecánica ligera": 11,
+    "Otros": 1,
+    "Referencia telefónica": 1,
+    "Extracción": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA CRUZ|RIO GALLEGOS": {
+   "n": 21,
+   "s": {
+    "Remolque": 12,
+    "Mecánica ligera": 3,
+    "Extracción": 3,
+    "Otros": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA FE|GRANADERO BAIGORRIA": {
+   "n": 15,
+   "s": {
+    "Remolque": 10,
+    "Referencia telefónica": 2,
+    "Mecánica ligera": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "BS. AS. GBA|LANÚS": {
+   "n": 53,
+   "s": {
+    "Remolque": 43,
+    "Referencia telefónica": 6,
+    "Mecánica ligera": 4
+   }
+  },
+  "CHACO|BARRANQUERAS": {
+   "n": 5,
+   "s": {
+    "Remolque": 5
+   }
+  },
+  "ENTRE RIOS|MARIA GRANDE": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|PUERTO MADERO": {
+   "n": 19,
+   "s": {
+    "Remolque": 13,
+    "Extracción": 1,
+    "Mecánica ligera": 4,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|ESTACION GENERAL PAZ": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|MONTE CASEROS": {
+   "n": 1,
+   "s": {
+    "Otros": 1
+   }
+  },
+  "JUJUY|EL AGUILAR": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|ENSENADA": {
+   "n": 6,
+   "s": {
+    "Remolque": 6
+   }
+  },
+  "ENTRE RIOS|PERDICES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|DIAMANTE": {
+   "n": 8,
+   "s": {
+    "Remolque": 4,
+    "Referencia telefónica": 1,
+    "Otros": 3
+   }
+  },
+  "SAN JUAN|SAN JUAN": {
+   "n": 15,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 12,
+    "Otros": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "SAN JUAN|CHIMBAS": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Ambulancia": 1
+   }
+  },
+  "SANTA FE|CORREA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|BRANDSEN": {
+   "n": 4,
+   "s": {
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1,
+    "Remolque": 2
+   }
+  },
+  "CHUBUT|PUERTO MADRYN": {
+   "n": 14,
+   "s": {
+    "Remolque": 9,
+    "Auxilio vial": 2,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "CORDOBA|ALTA GRACIA": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. INTERIOR|VEINTICINCO DE MAYO": {
+   "n": 21,
+   "s": {
+    "Remolque": 3,
+    "Referencia telefónica": 18
+   }
+  },
+  "CORDOBA|STA ROSA DE CALAMUCHITA": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ZENON PEREYRA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ESPERANZA": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|ARRECIFES": {
+   "n": 3,
+   "s": {
+    "Mecánica ligera": 2,
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|LOS AMORES": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "BS. AS. INTERIOR|ADOLFO ALSINA": {
+   "n": 6,
+   "s": {
+    "Auxilio vial": 1,
+    "Referencia telefónica": 2,
+    "Remolque": 2,
+    "Mecánica ligera": 1
+   }
+  },
+  "CHACO|PAMPA DEL INDIO": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Mecánica ligera": 1
+   }
+  },
+  "CHACO|ISLA DEL CERRITO": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA CRESPO": {
+   "n": 41,
+   "s": {
+    "Remolque": 24,
+    "Mecánica ligera": 12,
+    "Referencia telefónica": 5
+   }
+  },
+  "SANTA FE|GENERAL LAGOS": {
+   "n": 4,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 3
+   }
+  },
+  "MENDOZA|GODOY CRUZ": {
+   "n": 39,
+   "s": {
+    "Remolque": 33,
+    "Mecánica ligera": 2,
+    "Referencia telefónica": 3,
+    "Auxilio vial": 1
+   }
+  },
+  "CORDOBA|LA LAGUNA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|LA PAZ": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SANTA FE|MURPHY": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "SALTA|JOAQUIN V. GONZALEZ": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|VILLA CARLOS PAZ": {
+   "n": 6,
+   "s": {
+    "Remolque": 6
+   }
+  },
+  "BS. AS. INTERIOR|MAIPU": {
+   "n": 10,
+   "s": {
+    "Remolque": 7,
+    "Ambulancia": 1,
+    "Auxilio vial": 1,
+    "Otros": 1
+   }
+  },
+  "CORDOBA|LAS BAJADAS": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "RIO NEGRO|SAN CARLOS DE BARILOCHE": {
+   "n": 18,
+   "s": {
+    "Remolque": 11,
+    "Mecánica ligera": 3,
+    "Hogar": 2,
+    "Referencia telefónica": 2
+   }
+  },
+  "CORRIENTES|ITUZAINGO": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|EMPALME SAN CARLOS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "LA RIOJA|INDEPENDENCIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|VICTORIA": {
+   "n": 8,
+   "s": {
+    "Remolque": 6,
+    "Referencia telefónica": 2
+   }
+  },
+  "BS. AS. INTERIOR|JUNÍN": {
+   "n": 10,
+   "s": {
+    "Remolque": 6,
+    "Referencia telefónica": 1,
+    "Auxilio vial": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "LA PAMPA|GENERAL PICO": {
+   "n": 16,
+   "s": {
+    "Remolque": 11,
+    "Auxilio vial": 2,
+    "Carros y patines": 1,
+    "Referencia telefónica": 2
+   }
+  },
+  "MISIONES|GARUPA": {
+   "n": 7,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 5,
+    "Referencia telefónica": 1
+   }
+  },
+  "SAN LUIS|SAN LUIS": {
+   "n": 12,
+   "s": {
+    "Remolque": 9,
+    "Auxilio vial": 1,
+    "Extracción": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "LA PAMPA|LA MARUJA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|LA COSTA": {
+   "n": 13,
+   "s": {
+    "Remolque": 11,
+    "Mecánica ligera": 1,
+    "Ambulancia": 1
+   }
+  },
+  "SAN LUIS|LUJAN": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "CATAMARCA|SAN FERNANDO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|SUSQUES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|LA ACEQUIAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|PASO DEL DURAZNO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|RAWSON": {
+   "n": 6,
+   "s": {
+    "Remolque": 4,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "CORDOBA|LEONES": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CORDOBA|HUINCA RENANCO": {
+   "n": 8,
+   "s": {
+    "Referencia telefónica": 2,
+    "Remolque": 6
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|LINIERS": {
+   "n": 21,
+   "s": {
+    "Remolque": 19,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|EMPALME VILLA CONSTITUCION": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|MATADEROS": {
+   "n": 17,
+   "s": {
+    "Remolque": 17
+   }
+  },
+  "NEUQUEN|PLOTTIER": {
+   "n": 8,
+   "s": {
+    "Remolque": 5,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "SANTIAGO DEL ESTERO|AÑATUYA": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Otros": 1
+   }
+  },
+  "TUCUMAN|LULES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|DOLAVON": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL VILLEGAS": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "BS. AS. INTERIOR|SALLIQUELO": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Otros": 1
+   }
+  },
+  "SANTA FE|LAGUNA PAIVA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|VILLA DOLORES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|PINAMAR": {
+   "n": 4,
+   "s": {
+    "Otros": 1,
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|PROGRESO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|LA PATERNAL": {
+   "n": 13,
+   "s": {
+    "Remolque": 12,
+    "Mecánica ligera": 1
+   }
+  },
+  "TUCUMAN|BANDA DEL RIO SALI": {
+   "n": 11,
+   "s": {
+    "Remolque": 6,
+    "Mecánica ligera": 1,
+    "Auxilio vial": 1,
+    "Carros y patines": 2,
+    "Extracción": 1
+   }
+  },
+  "MISIONES|JARDIN AMERICA": {
+   "n": 5,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|SAUCE VIEJO": {
+   "n": 6,
+   "s": {
+    "Remolque": 6
+   }
+  },
+  "SANTA FE|SAN JORGE": {
+   "n": 9,
+   "s": {
+    "Remolque": 4,
+    "Referencia telefónica": 5
+   }
+  },
+  "SALTA|CERRILLOS": {
+   "n": 4,
+   "s": {
+    "Remolque": 2,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "ENTRE RIOS|COLON": {
+   "n": 9,
+   "s": {
+    "Remolque": 8,
+    "Referencia telefónica": 1
+   }
+  },
+  "MENDOZA|TUNUYAN": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Hogar": 1
+   }
+  },
+  "CORDOBA|LOZADA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ALDAO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA GENERAL MITRE": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "CORDOBA|VILLA HUIDOBRO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SALTA|GENERAL GUEMES": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "RIO NEGRO|CIPOLLETTI": {
+   "n": 15,
+   "s": {
+    "Remolque": 9,
+    "Carros y patines": 1,
+    "Referencia telefónica": 2,
+    "Mecánica ligera": 2,
+    "Extracción": 1
+   }
+  },
+  "CORDOBA|CALCHIN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MENDOZA|GUAYMALLEN": {
+   "n": 30,
+   "s": {
+    "Remolque": 22,
+    "Mecánica ligera": 5,
+    "Auxilio vial": 2,
+    "Hogar": 1
+   }
+  },
+  "CORDOBA|JESUS MARIA": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CHACO|VILLA ÁNGELA": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "ENTRE RIOS|ROSARIO DEL TALA": {
+   "n": 6,
+   "s": {
+    "Referencia telefónica": 3,
+    "Remolque": 3
+   }
+  },
+  "CORDOBA|VILLA NUEVA": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|CORONEL MOLDES": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "SANTA FE|PUJATO": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "LA PAMPA|LA ADELA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|CUTRAL-CO": {
+   "n": 5,
+   "s": {
+    "Remolque": 4,
+    "Referencia telefónica": 1
+   }
+  },
+  "TUCUMAN|LOS PUESTOS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|DURAZNO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|LAS PERDICES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "NEUQUEN|VISTA ALEGRE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|FIGHIERA": {
+   "n": 8,
+   "s": {
+    "Remolque": 7,
+    "Referencia telefónica": 1
+   }
+  },
+  "ENTRE RIOS|ORO VERDE": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "TUCUMAN|RIO CHICO Y NUEVA TRINIDAD": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|MELINCUE": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CORDOBA|CHARRAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|RECREO": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "BS. AS. INTERIOR|BARADERO": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Extracción": 1
+   }
+  },
+  "MENDOZA|MAIPU": {
+   "n": 21,
+   "s": {
+    "Remolque": 15,
+    "Extracción": 1,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 1,
+    "Ambulancia": 1,
+    "Carros y patines": 2
+   }
+  },
+  "BS. AS. INTERIOR|CARMEN DE ARECO": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|NUEVE DE JULIO": {
+   "n": 7,
+   "s": {
+    "Remolque": 6,
+    "Mecánica ligera": 1
+   }
+  },
+  "JUJUY|CALILEGUA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|OBISPO TREJO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|EL TREBOL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ESTACION JUAREZ CELMAN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ALEJANDRO ROCA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|SAAVEDRA": {
+   "n": 5,
+   "s": {
+    "Remolque": 3,
+    "Referencia telefónica": 2
+   }
+  },
+  "BS. AS. INTERIOR|ZARATE": {
+   "n": 18,
+   "s": {
+    "Remolque": 14,
+    "Auxilio vial": 2,
+    "Mecánica ligera": 2
+   }
+  },
+  "SANTIAGO DEL ESTERO|GUARDIA ESCOLTA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|AÑELO": {
+   "n": 8,
+   "s": {
+    "Remolque": 4,
+    "Referencia telefónica": 2,
+    "Carros y patines": 2
+   }
+  },
+  "SANTA FE|CASILDA": {
+   "n": 7,
+   "s": {
+    "Remolque": 6,
+    "Carros y patines": 1
+   }
+  },
+  "MISIONES|PUERTO IGUAZU": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|SAN JOSE": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|VILLA GOBERNADOR GALVEZ": {
+   "n": 11,
+   "s": {
+    "Remolque": 9,
+    "Referencia telefónica": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "CORRIENTES|GOBERNADOR AGRONOMO VALENTIN VIRASORO": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Carros y patines": 1
+   }
+  },
+  "CHACO|COTE-LAI": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|CAIMANCITO": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|SALTO": {
+   "n": 1,
+   "s": {
+    "Otros": 1
+   }
+  },
+  "SANTA FE|SASTRE": {
+   "n": 4,
+   "s": {
+    "Remolque": 2,
+    "Carros y patines": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "CORDOBA|VILLA DEL ROSARIO": {
+   "n": 8,
+   "s": {
+    "Referencia telefónica": 7,
+    "Remolque": 1
+   }
+  },
+  "RIO NEGRO|GENERAL ROCA": {
+   "n": 14,
+   "s": {
+    "Remolque": 8,
+    "Auxilio vial": 2,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 1,
+    "Ambulancia": 1,
+    "Carros y patines": 1
+   }
+  },
+  "MENDOZA|LUJAN DE CUYO": {
+   "n": 30,
+   "s": {
+    "Remolque": 23,
+    "Mecánica ligera": 4,
+    "Referencia telefónica": 2,
+    "Extracción": 1
+   }
+  },
+  "NEUQUEN|CENTENARIO": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|SAAVEDRA": {
+   "n": 28,
+   "s": {
+    "Remolque": 20,
+    "Mecánica ligera": 6,
+    "Referencia telefónica": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|COGHLAN": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|LA SARITA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "ENTRE RIOS|CHAJARI": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "LA PAMPA|FALUCHO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LAS JUNTURAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MENDOZA|SAN MARTIN": {
+   "n": 7,
+   "s": {
+    "Mecánica ligera": 2,
+    "Remolque": 4,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. GBA|MARCOS PAZ": {
+   "n": 9,
+   "s": {
+    "Remolque": 6,
+    "Extracción": 1,
+    "Referencia telefónica": 2
+   }
+  },
+  "SANTA FE|LA BRAVA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|SAN SALVADOR DE JUJUY": {
+   "n": 20,
+   "s": {
+    "Mecánica ligera": 4,
+    "Remolque": 15,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|LA CESIRA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|CARAGUATAY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VELEZ SARSFIELD": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|DEAN FUNES": {
+   "n": 6,
+   "s": {
+    "Remolque": 5,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA FE|ELISA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|FRAILE PINTADO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|UNQUILLO": {
+   "n": 3,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|LABOULAYE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|LOBOS": {
+   "n": 4,
+   "s": {
+    "Referencia telefónica": 2,
+    "Remolque": 2
+   }
+  },
+  "JUJUY|SAN PEDRO DE JUJUY": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Mecánica ligera": 1
+   }
+  },
+  "CHUBUT|ESQUEL": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "TUCUMAN|LOS NOGALES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|LA FALDA": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 2
+   }
+  },
+  "SANTA FE|RAMONA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|TIMBUES": {
+   "n": 3,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 2
+   }
+  },
+  "ENTRE RIOS|BOVRIL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|PALPALA": {
+   "n": 4,
+   "s": {
+    "Mecánica ligera": 3,
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ALICIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|PUNTA DEL AGUA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA CRUZ|EL CALAFATE": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Otros": 1
+   }
+  },
+  "LA PAMPA|BERNARDO LARROUDE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|PAVON": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 2
+   }
+  },
+  "TUCUMAN|CEVIL REDONDO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|SAN ROQUE": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|CAPITAN SARMIENTO": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. INTERIOR|OLAVARRIA": {
+   "n": 7,
+   "s": {
+    "Remolque": 5,
+    "Referencia telefónica": 2
+   }
+  },
+  "SANTA FE|VILLA MUGUETA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CHACO|LAS GARCITAS": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|BELLA VISTA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SANTA FE|SAN JOSE DEL RINCON": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Mecánica ligera": 1
+   }
+  },
+  "TUCUMAN|AGUILARES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "NEUQUEN|HUINGANCO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTIAGO DEL ESTERO|SANTIAGO DEL ESTERO": {
+   "n": 20,
+   "s": {
+    "Carros y patines": 1,
+    "Remolque": 13,
+    "Mecánica ligera": 3,
+    "Referencia telefónica": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA FE|CAÑADA DE GOMEZ": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|ESTACION ALVEAR": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CHACO|PRESIDENCIA ROQUE SÁENZ PEÑA": {
+   "n": 7,
+   "s": {
+    "Remolque": 4,
+    "Referencia telefónica": 1,
+    "Mecánica ligera": 1,
+    "Otros": 1
+   }
+  },
+  "SAN LUIS|BUENA ESPERANZA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|BAHÍA BLANCA": {
+   "n": 20,
+   "s": {
+    "Remolque": 12,
+    "Referencia telefónica": 5,
+    "Mecánica ligera": 1,
+    "Otros": 1,
+    "Ambulancia": 1
+   }
+  },
+  "SAN LUIS|CANDELARIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|FRANCK": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "ENTRE RIOS|CRESPO": {
+   "n": 6,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|TACURAL": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 2,
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|CORONEL PRINGLES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|VENADO TUERTO": {
+   "n": 13,
+   "s": {
+    "Remolque": 11,
+    "Mecánica ligera": 2
+   }
+  },
+  "NEUQUEN|SAN PATRICIO DEL CHAÑAR": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|ROSARIO DEL SALADILLO": {
+   "n": 6,
+   "s": {
+    "Referencia telefónica": 6
+   }
+  },
+  "SANTA FE|SAN JUSTO": {
+   "n": 4,
+   "s": {
+    "Referencia telefónica": 2,
+    "Remolque": 2
+   }
+  },
+  "CATAMARCA|SAN FDO DEL VALLE DE CATAMARCA": {
+   "n": 8,
+   "s": {
+    "Remolque": 5,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 2
+   }
+  },
+  "SANTA FE|VERA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|JUNIN DE LOS ANDES": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 2
+   }
+  },
+  "SANTA FE|LUCIO V. LOPEZ": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "FORMOSA|CLORINDA": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|TRENQUE LAUQUEN": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "LA PAMPA|TRENEL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|GENERAL DEHEZA": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|VILLA MARIA": {
+   "n": 9,
+   "s": {
+    "Remolque": 8,
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|ONCATIVO": {
+   "n": 4,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 3
+   }
+  },
+  "SANTA FE|CARLOS PELLEGRINI": {
+   "n": 5,
+   "s": {
+    "Remolque": 5
+   }
+  },
+  "NEUQUEN|ZAPALA": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "BS. AS. INTERIOR|GUAMINÍ": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|BIGAND": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Carros y patines": 1
+   }
+  },
+  "CORRIENTES|SAN COSME": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "RIO NEGRO|CINCO SALTOS": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "RIO NEGRO|ALLEN": {
+   "n": 5,
+   "s": {
+    "Remolque": 5
+   }
+  },
+  "BS. AS. INTERIOR|CHACABUCO": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "CORDOBA|CUESTA BLANCA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|RINCON DE LOS SAUCES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "RIO NEGRO|VALCHETA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "TUCUMAN|RIO SECO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA RIACHUELO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORRIENTES|ITA IBATE": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|GOBERNADOR CRESPO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|RAMALLO": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "SANTA FE|PEREZ": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|EL SOMBRERITO": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|EMPEDRADO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ARMSTRONG": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "LA PAMPA|CATRILÒ": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|VILLA GIARDINO": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Otros": 1
+   }
+  },
+  "MISIONES|SANTA ANA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "RIO NEGRO|CATRIEL": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "TUCUMAN|TRANCAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHACO|AVIÁ TERAÍ": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "ENTRE RIOS|FEDERACION": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Otros": 1
+   }
+  },
+  "NEUQUEN|PICUN LEUFU": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL ALVARADO": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Otros": 1
+   }
+  },
+  "NEUQUEN|VILLA EL CHOCON": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "ENTRE RIOS|EL PALENQUE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTIAGO DEL ESTERO|TABOADA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|LOS CISNES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|ALBERTI": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|MENDIOLAZA": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "CORDOBA|HUANCHILLAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|LAS GARZAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|DIQUE CHICO": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|OLIVA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|ALUMINE": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "BS. AS. INTERIOR|SAN ANDRES DE GILES": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Otros": 1
+   }
+  },
+  "BS. AS. INTERIOR|RIVADAVIA": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "ENTRE RIOS|VILLAGUAY": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "MISIONES|SAN JOSE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SAN JUAN|RIVADAVIA": {
+   "n": 4,
+   "s": {
+    "Remolque": 2,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|PIÑERO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SANTA CRUZ|LAS HERAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|BENITO JUAREZ": {
+   "n": 5,
+   "s": {
+    "Remolque": 5
+   }
+  },
+  "TUCUMAN|EL NARANJO Y EL SUNCHAL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|QUILINO": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ALPA CORRAL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|MARTIRE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LA CELERA": {
+   "n": 4,
+   "s": {
+    "Hogar": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "NEUQUEN|PIEDRA DEL AGUILA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|MAR CHIQUITA": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Ambulancia": 1
+   }
+  },
+  "CORDOBA|CAÑADA DE LUQUE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "RIO NEGRO|RIO COLORADO": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Referencia telefónica": 1
+   }
+  },
+  "MISIONES|BONPLAND": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|VILLA GENERAL BELGRANO": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "CORRIENTES|ITATI": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "MENDOZA|TUPUNGATO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "RIO NEGRO|EL CUY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "TUCUMAN|SAN ANDRES": {
+   "n": 4,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 3
+   }
+  },
+  "CHACO|LA EDUVIGIS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTIAGO DEL ESTERO|LA BANDA": {
+   "n": 3,
+   "s": {
+    "Ambulancia": 1,
+    "Remolque": 2
+   }
+  },
+  "TUCUMAN|ARCADIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|GAIMAN": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "MISIONES|DOS DE MAYO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|CRUZ DEL EJE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|PERICO": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|THEOBALD": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|GALVEZ": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "BS. AS. INTERIOR|SAN ANTONIO DE ARECO": {
+   "n": 1,
+   "s": {
+    "Extracción": 1
+   }
+  },
+  "SANTA FE|IBARLUCEA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "TUCUMAN|DELFIN GALLO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SAN LUIS|MERLO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|VALLE HERMOSO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|RECONQUISTA": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "SANTA CRUZ|PUERTO SANTA CRUZ": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 2
+   }
+  },
+  "TUCUMAN|BELLA VISTA": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Extracción": 1
+   }
+  },
+  "BS. AS. INTERIOR|CHASCOMUS": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "SANTA FE|COLONIA BOSSI": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "TUCUMAN|JUAN BAUTISTA ALBERDI": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ALVAREZ": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|RICARDONE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|TANTI": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "SALTA|ROSARIO DE LERMA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "RIO NEGRO|VILLA REGINA": {
+   "n": 3,
+   "s": {
+    "Mecánica ligera": 2,
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|ROJAS": {
+   "n": 4,
+   "s": {
+    "Remolque": 3,
+    "Mecánica ligera": 1
+   }
+  },
+  "MISIONES|EL SOBERBIO": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|CRISPI": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|ABRA PAMPA": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ANGELICA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|VILLA LOS AROMOS": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "ENTRE RIOS|HOCKER": {
+   "n": 3,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "CORRIENTES|PASO DE LA PATRIA": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. INTERIOR|PATAGONES": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|CEIBAS": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "TUCUMAN|CONCEPCION": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SANTA FE|AVELLANEDA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|NUEVE DE JULIO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|MERCEDES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORRIENTES|SANTO TOME": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SAN JUAN|RAWSON": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|WENCESLAO ESCALANTE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ARROYITO": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTIAGO DEL ESTERO|TERMAS DE RIO HONDO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "TUCUMAN|RACO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CHUBUT|SARMIENTO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|SALADAS": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 2
+   }
+  },
+  "SALTA|APOLINARIO SARAVIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|GENERAL RAMIREZ": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "MENDOZA|JUNIN": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "SAN LUIS|NASCHEL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ELORTONDO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. INTERIOR|TORDILLO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|SAN SALVADOR": {
+   "n": 6,
+   "s": {
+    "Remolque": 2,
+    "Carros y patines": 2,
+    "Mecánica ligera": 2
+   }
+  },
+  "BS. AS. INTERIOR|SAN MIGUEL DEL MONTE": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 2
+   }
+  },
+  "SANTA FE|HUMBERTO PRIMO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SALTA|SAN JOSE DE METAN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "TIERRA DEL FUEGO|TOLHUIN": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "MENDOZA|SANTA ROSA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "FORMOSA|EL COLORADO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "TUCUMAN|VILLA BENJAMIN ARAOZ": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "FORMOSA|MAYIOR VICENTE VILLAFAÑE": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|BASAVILBASO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ALMA FUERTE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|PEHUAJÓ": {
+   "n": 6,
+   "s": {
+    "Referencia telefónica": 2,
+    "Remolque": 4
+   }
+  },
+  "SANTA FE|SARGENTO CABRAL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|PUERTO PIRAMIDE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|RIO SEGUNDO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "MISIONES|ALBA POSSE": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Referencia telefónica": 1
+   }
+  },
+  "LA PAMPA|INTENDENTE ALVEAR": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|MACIEL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|HUMBOLDT": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Carros y patines": 1
+   }
+  },
+  "SANTA FE|SANTA TERESA": {
+   "n": 8,
+   "s": {
+    "Remolque": 4,
+    "Carros y patines": 1,
+    "Mecánica ligera": 1,
+    "Referencia telefónica": 2
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL LAMADRID": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "ENTRE RIOS|VILLA ELISA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "ENTRE RIOS|GUALEGUAY": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. INTERIOR|SUIPACHA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SALTA|EMBARCACION": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|ESPERANZA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MENDOZA|USPALLATA": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|COLONIA SANTA ROSA": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTIAGO DEL ESTERO|LAVALLE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|DALMACIO VELEZ SARSFIELD": {
+   "n": 5,
+   "s": {
+    "Remolque": 3,
+    "Carros y patines": 2
+   }
+  },
+  "CORDOBA|RIO TERCERO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|CORONDA": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "MENDOZA|SAN RAFAEL": {
+   "n": 6,
+   "s": {
+    "Remolque": 5,
+    "Auxilio vial": 1
+   }
+  },
+  "MISIONES|COLONIA DELICIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|TUMBAYA": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "CORRIENTES|CURUZU CUATIA": {
+   "n": 3,
+   "s": {
+    "Remolque": 1,
+    "Carros y patines": 1,
+    "Mecánica ligera": 1
+   }
+  },
+  "CORRIENTES|ESQUINA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|SALADILLO": {
+   "n": 4,
+   "s": {
+    "Remolque": 1,
+    "Auxilio vial": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "CORDOBA|ELENA": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|BERROTARAN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "LA PAMPA|VICTORICA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SALTA|PROFESOR SALVADOR MAZZA": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "CHACO|TRES ISLETAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "LA RIOJA|CHILECITO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|VILA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|PARQUE CHAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|CAMPO VIERA": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|SUSANA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "LA PAMPA|QUEMÙ QUEMÙ": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|TRES LOMAS": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SANTA FE|BARRANCAS": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|ACEBAL": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "TUCUMAN|TACO RALO": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "LA PAMPA|COLONIA BARÒN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL JUAN MADARIAGA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|POZO DEL MOLLE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|LLAMBI CAMPBELL": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "TUCUMAN|RANCHILLOS Y SAN MIGUEL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|NAVARRO": {
+   "n": 1,
+   "s": {
+    "Otros": 1
+   }
+  },
+  "BS. AS. INTERIOR|CASTELLI": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 2
+   }
+  },
+  "LA PAMPA|ABRAMO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|EL CONDOR": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "TUCUMAN|EL BRACHO Y EL CEVILAR": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|VILLA ALLENDE": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LAS VARILLAS": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|AVELLANEDA": {
+   "n": 3,
+   "s": {
+    "Remolque": 1,
+    "Carros y patines": 1,
+    "Extracción": 1
+   }
+  },
+  "NEUQUEN|MARIANO MORENO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA CRUZ|RIO TURBIO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTIAGO DEL ESTERO|VILLA RIO HONDO": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "CORDOBA|LOS ZORROS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|TORNQUIST": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|TICINO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|CHIVILCOY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MENDOZA|LA PAZ": {
+   "n": 3,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 2
+   }
+  },
+  "CHACO|PUERTO TIROL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|COLONIA BELGRANO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|VILLA OCAMPO": {
+   "n": 6,
+   "s": {
+    "Remolque": 5,
+    "Mecánica ligera": 1
+   }
+  },
+  "BS. AS. INTERIOR|COLON": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|SAN JOSE DE LA DORMIDA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|UBAJAY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LA GRANJA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|SANTO PIPO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORRIENTES|GOYA": {
+   "n": 3,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 1,
+    "Otros": 1
+   }
+  },
+  "SANTA FE|LAS PAREJAS": {
+   "n": 7,
+   "s": {
+    "Remolque": 6,
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA FE|SANTA ISABEL": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "TUCUMAN|LA RAMADA Y LA CRUZ": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|GOBERNADOR ECHAGUE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|LAS BANDURRIAS": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "SANTA FE|MALABRIGO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|JAMS CRAIK": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "LA PAMPA|VEINTICINCO DE MAYO": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "SAN JUAN|ZONDA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|HERSILIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|PACHECO DE MELO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. INTERIOR|CARLOS CASARES": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 1
+   }
+  },
+  "BS. AS. INTERIOR|BRAGADO": {
+   "n": 5,
+   "s": {
+    "Referencia telefónica": 2,
+    "Remolque": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "MISIONES|SAN IGNACIO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SANTA FE|SALADERO MARIANO CABAL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|GENERAL LAVALLE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|VILLA GUILLERMINA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "SANTA FE|GUADALUPE NORTE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MENDOZA|RIVADAVIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|PUERTO IBICUY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHACO|COLONIAS UNIDAS": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|CARCARAÑA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "TUCUMAN|FAMAILLA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "ENTRE RIOS|COLONIA AVELLANEDA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|CHOLILA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|TREVELIN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|BARRANCA": {
+   "n": 4,
+   "s": {
+    "Otros": 1,
+    "Remolque": 2,
+    "Auxilio vial": 1
+   }
+  },
+  "NEUQUEN|LAS LAJAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|PUNTA INDIO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|CORONEL DORREGO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|HERNANDO": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "TUCUMAN|ALDERETES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|ARROYO LEYES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTIAGO DEL ESTERO|VILLA OJO DE AGUA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA CRUZ|PICO TRUNCADO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|VILLADA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|LAS ROSAS": {
+   "n": 3,
+   "s": {
+    "Remolque": 2,
+    "Ambulancia": 1
+   }
+  },
+  "SANTA FE|SAN FABIAN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL BELGRANO": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. INTERIOR|VILLA GESELL": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|CALCHAQUI": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|GODOY": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "TUCUMAN|TAFI DEL VALLE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CATAMARCA|ACONQUIJA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LA CARLOTA": {
+   "n": 3,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 2
+   }
+  },
+  "LA PAMPA|MIGUEL RIGLOS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SALTA|VILLA SAN LORENZO": {
+   "n": 3,
+   "s": {
+    "Remolque": 1,
+    "Mecánica ligera": 2
+   }
+  },
+  "BS. AS. CAPITAL FEDERAL|VILLA REAL": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "TUCUMAN|LOS PEREYRAS": {
+   "n": 2,
+   "s": {
+    "Remolque": 1,
+    "Auxilio vial": 1
+   }
+  },
+  "SALTA|AGUARAY": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "SANTA CRUZ|COMANDANTE LUIS PIEDRABUENA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. INTERIOR|LINCOLN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|UCACHA": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "NEUQUEN|SENILLOSA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|CAÑADA ROSQUIN": {
+   "n": 3,
+   "s": {
+    "Remolque": 3
+   }
+  },
+  "CORDOBA|BOUWER": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|SAN FRANCISCO": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|PLAZA HUINCUL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|CASTELAR": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|ALDEA APELEG": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "MISIONES|MONTECARLO": {
+   "n": 1,
+   "s": {
+    "Mecánica ligera": 1
+   }
+  },
+  "MISIONES|PUERTO LIBERTAD": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|COLONIA DURAN": {
+   "n": 1,
+   "s": {
+    "Carros y patines": 1
+   }
+  },
+  "ENTRE RIOS|NOGOYA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "LA PAMPA|GENERAL ACHA": {
+   "n": 4,
+   "s": {
+    "Remolque": 4
+   }
+  },
+  "NEUQUEN|SAN MARTIN DE LOS ANDES": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "JUJUY|LA QUIACA": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "ENTRE RIOS|GENERAL CAMPOS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "FORMOSA|BUENA VISTA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA CRUZ|PUERTO SAN JULIAN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|MALAGUEÑO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "JUJUY|HUMAHUACA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|PANAMBI": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHUBUT|RADA TILLY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|PUERTO PIRAY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SAN LUIS|VILLA DEL CARMEN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SAN JUAN|ALBARDON": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "CORDOBA|NOETINGER": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "BS. AS. INTERIOR|CARLOS TEJEDOR": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|MONTES DE OCA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|MIGUEL TORRES": {
+   "n": 5,
+   "s": {
+    "Remolque": 2,
+    "Referencia telefónica": 3
+   }
+  },
+  "CHACO|CAMPO LARGO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "RIO NEGRO|CHELFORO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|BOUQUET": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|JUAN BERNABE MOLINA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SAN LUIS|VILLA LARCA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHACO|MISIÓN NUEVA POMPEYA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|AZUL": {
+   "n": 2,
+   "s": {
+    "Extracción": 1,
+    "Remolque": 1
+   }
+  },
+  "NEUQUEN|VILLA PEHUENIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|SAN AGUSTIN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|MINA CLAVERO": {
+   "n": 2,
+   "s": {
+    "Mecánica ligera": 1,
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|REDUCCION": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|SA PEREIRA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL GUIDO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|ALTOS DE CHIPION": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|LAS TUNAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|SAN JAVIER": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CATAMARCA|RECREO": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|MONTE BUEY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|DIAZ": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LOS MISTOLES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|CRUZ ALTA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|URDINARRAIN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "MISIONES|MOJON GRANDE": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "MISIONES|ALMAFUERTE": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "ENTRE RIOS|SAN JOSE": {
+   "n": 2,
+   "s": {
+    "Remolque": 2
+   }
+  },
+  "CORDOBA|COLONIA VALTELINA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "BS. AS. INTERIOR|GENERAL VIAMONTE": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "FORMOSA|IBARRETA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "LA PAMPA|EDUARDO CASTEX": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "CORRIENTES|COLONIA LIBERTAD": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "CHACO|MAKALLÉ": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|MONTE CRISTO": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "LA PAMPA|LONQUIMAY": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "SANTA FE|SAN ANTONIO DE OBLIGADO": {
+   "n": 2,
+   "s": {
+    "Referencia telefónica": 1,
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|VILLA DEL ROSARIO": {
+   "n": 4,
+   "s": {
+    "Referencia telefónica": 3,
+    "Carros y patines": 1
+   }
+  },
+  "CORDOBA|LAS CALERAS": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|COSQUIN": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|ALDEA VALLE MARIA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LOS CONDORES": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "ENTRE RIOS|MOLINO DOLL": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CORDOBA|LA PAMPA": {
+   "n": 1,
+   "s": {
+    "Remolque": 1
+   }
+  },
+  "CHACO|CORONEL DU GRATY": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  },
+  "LA RIOJA|ROSARIO VERA PEÑALOZA": {
+   "n": 1,
+   "s": {
+    "Referencia telefónica": 1
+   }
+  }
+ },
+ "desde": "2026-08-08",
+ "hasta": "2026-10-31"
+}
