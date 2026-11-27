@@ -1,15 +1,16 @@
 # Argentina · Provincias, partido, localidad y Buenos Aires
 
-Guía de consulta para ubicar direcciones. En Argentina la dirección se pregunta así: **provincia, partido y localidad/ciudad**, y esas son las tres secciones.
+Guía de consulta para ubicar direcciones. En Argentina la dirección se pregunta así: **provincia, partido y localidad/ciudad**, y los tres niveles están en **un solo mapa** que se acerca al hacer clic, sin cambiar de página.
 
-1. **Provincias**: las 23 provincias y la Ciudad Autónoma de Buenos Aires (primera en la lista), cada una con su color, con capital, región, población (Censo 2022), casos del reporte con sus servicios más repetidos, localidades más pobladas y limítrofes.
-2. **Partido**: los 135 partidos de la provincia de Buenos Aires, los departamentos del resto del país y los 48 barrios de la Capital (en la Capital se pregunta el barrio, no la comuna), con sus límites y sus localidades. Se elige la provincia y luego el partido en la lista o en el mapa.
-3. **Localidad / ciudad**: 619 localidades de más de 5 000 habitantes con su partido y su provincia, ordenadas por número de casos, con búsqueda y los servicios más repetidos. Buenos Aires, Córdoba y Rosario tienen además sus **barrios por zona** (`#/barrios/…`):
-   - Buenos Aires: centro, norte, oeste y sur, por lista de barrios.
-   - Rosario: los seis distritos municipales.
-   - Córdoba: zona según la posición del barrio respecto de la plaza San Martín.
+1. **Mapa** (`#/mapa/provincia/partido/localidad`):
+   - **País**: las 23 provincias y la Ciudad Autónoma de Buenos Aires, cada una con su color, ordenadas por número de casos, y las localidades con más casos.
+   - **Provincia**: el mapa se acerca y dibuja sus partidos (Buenos Aires), departamentos (resto del país) o sus 48 barrios (Capital, pintados por zona: centro, norte, oeste y sur). La ficha trae capital, región, población (Censo 2022), casos con sus servicios más repetidos, localidades más pobladas y limítrofes.
+   - **Partido**: se resalta, aparecen sus localidades de más de 5 000 habitantes (619 en total) y su ficha de casos.
+   - **Localidad**: su ficha con partido y provincia. Córdoba y Rosario muestran además sus **barrios por zona** (Rosario: los seis distritos municipales; Córdoba: zona según la posición del barrio respecto de la plaza San Martín).
 
-4. **Buenos Aires**: la diferencia entre la Capital Federal, el Gran Buenos Aires (zonas norte, oeste y sur, los mismos 32 partidos que el sistema llama «GBA») y el interior de la provincia, con los casos de cada uno.
+   Arriba hay una ruta (Argentina › provincia › partido › localidad) para volver a cualquier nivel; «atrás» del navegador sube un nivel. Un buscador encuentra provincias, partidos y localidades. Las direcciones de las secciones anteriores (`#/provincias`, `#/partidos`, `#/localidades`, `#/barrios`) llevan al mismo lugar del mapa.
+
+2. **Buenos Aires** (sección aparte): la diferencia entre la Capital Federal, el Gran Buenos Aires (zonas norte, oeste y sur, los mismos 32 partidos que el sistema llama «GBA») y el interior de la provincia, con los casos de cada uno.
 
 La portada explica, como agregado, que partido, departamento y comuna son lo mismo con distinto nombre, y qué es un barrio.
 

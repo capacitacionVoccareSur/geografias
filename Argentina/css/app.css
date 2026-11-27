@@ -562,9 +562,9 @@ select.search { appearance: none; cursor: pointer; }
 .fill[data-region='cuyo'] { --rc: var(--cuyo); }
 .fill[data-region='pampeana'] { --rc: var(--pampeana); }
 .fill[data-region='patagonia'] { --rc: var(--patagonia); }
-#partidos .area { stroke-opacity: 0.55; cursor: pointer; }
-#partidos .area:hover { fill: var(--pencil); fill-opacity: 0.12; }
-#partidos .area.is-sel { fill: var(--pencil); fill-opacity: 0.32; stroke: var(--pencil-ink); stroke-opacity: 1; stroke-width: 2; }
+#mapa .area:not(.zarea) { stroke-opacity: 0.55; cursor: pointer; }
+#mapa .area:not(.zarea):hover { fill: var(--pencil); fill-opacity: 0.12; }
+#mapa .area:not(.zarea).is-sel { fill: var(--pencil); fill-opacity: 0.32; stroke: var(--pencil-ink); stroke-opacity: 1; stroke-width: 2; }
 
 /* Servicios más repetidos y sección Buenos Aires (Argentina) */
 .casos { margin: 0.2rem 0 0.4rem; color: var(--ink-2); }
@@ -593,3 +593,18 @@ select.search { appearance: none; cursor: pointer; }
 .ba3-btn[aria-pressed='true'] small { color: var(--paper); opacity: 0.75; }
 .ba-title { display: flex; align-items: center; font-size: 1.7rem; margin: 0 0 0.5rem; }
 .bhead2:hover { color: var(--pencil-ink); }
+
+/* Mapa único: ruta de niveles (Argentina › provincia › partido › localidad) */
+.crumbs-map { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.45rem; font: 500 0.7rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.75rem; line-height: 1.5; }
+.crumbs-map a { color: var(--pencil-ink); text-decoration: none; }
+.crumbs-map a:hover { text-decoration: underline; }
+.crumbs-map span[aria-current] { color: var(--ink); }
+.crumbs-map i { color: var(--muted); font-style: normal; }
+.plist .lh { font: 500 0.66rem var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 1.1rem 0 0.35rem; }
+.zleg { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.zleg li { display: flex; align-items: center; font-size: 0.95rem; }
+.detail .zname { display: flex; align-items: center; font-weight: 600; margin: 0.8rem 0 0.35rem; }
+.detail .neigh a.chip { text-decoration: none; color: var(--ink); }
+.detail .neigh a.chip:hover { background: var(--ink); color: var(--paper); }
+/* en la Capital, el contorno de Natural Earth es mucho más grande que la ciudad: mandan los barrios */
+#mapa.in-caba .fill[data-id='caba'], #mapa.in-caba .line[data-id='caba'] { opacity: 0; }
