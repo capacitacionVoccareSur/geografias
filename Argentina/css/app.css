@@ -606,5 +606,11 @@ select.search { appearance: none; cursor: pointer; }
 .detail .zname { display: flex; align-items: center; font-weight: 600; margin: 0.8rem 0 0.35rem; }
 .detail .neigh a.chip { text-decoration: none; color: var(--ink); }
 .detail .neigh a.chip:hover { background: var(--ink); color: var(--paper); }
-/* en la Capital, el contorno de Natural Earth es mucho más grande que la ciudad: mandan los barrios */
+/* en la Capital y en el conurbano, el contorno de la Capital de Natural Earth es mucho más grande que la ciudad: mandan los barrios y partidos */
 #mapa.in-caba .fill[data-id='caba'], #mapa.in-caba .line[data-id='caba'] { opacity: 0; }
+/* al acercarse a una provincia, el color lo llevan sus partidos (límites del IGN), no el contorno simplificado */
+#mapa.zoom .fill.is-sel { fill-opacity: 0; }
+#mapa.zoom .area:not(.zarea) { fill: var(--pfill); fill-opacity: 0.5; mix-blend-mode: multiply; }
+#mapa.zoom .area:not(.zarea):hover { fill: var(--pencil); fill-opacity: 0.22; }
+#mapa.zoom .area:not(.zarea).is-sel { fill: var(--pencil); fill-opacity: 0.42; }
+#mapa.zoom .areas:has(.is-sel) .area:not(.zarea):not(.is-sel):not(:hover) { fill-opacity: 0.2; }

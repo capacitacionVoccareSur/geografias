@@ -79,7 +79,7 @@
           </div>
           <ol class="route">
             <li><span class="num">01</span><div><h3><a href="#/mapa">Provincia</a></h3><p>Las 23 provincias y la Ciudad de Buenos Aires, con su capital, sus casos y sus localidades más pobladas. Es el primer nivel del mapa.</p></div><div class="meta"><span>24</span></div></li>
-            <li><span class="num">02</span><div><h3><a href="#/mapa/buenos-aires">Partido</a></h3><p>Al tocar una provincia aparecen sus partidos (en Buenos Aires), sus departamentos (en el resto del país) o sus 48 barrios (en la Capital), con sus límites y sus localidades.</p></div><div class="meta"><span>558</span></div></li>
+            <li><span class="num">02</span><div><h3><a href="#/mapa/buenos-aires">Partido</a></h3><p>Al tocar una provincia aparecen sus partidos (en Buenos Aires), sus departamentos (en el resto del país) o sus 48 barrios (en la Capital), con sus límites y sus localidades.</p></div><div class="meta"><span>560</span></div></li>
             <li><span class="num">03</span><div><h3><a href="#/mapa">Localidad / ciudad</a></h3><p>Al tocar un partido aparecen sus localidades de más de 5 000 habitantes; el buscador del mapa las encuentra por nombre. En Córdoba y Rosario, además, sus barrios por zona.</p></div><div class="meta"><span>${window.EC_LOCALIDADES.length}</span></div></li>
             <li><span class="num">04</span><div><h3><a href="#/buenos-aires">Buenos Aires</a></h3><p>Sección aparte: la diferencia entre la Capital Federal, el Gran Buenos Aires (zonas norte, oeste y sur) y el interior de la provincia, con los casos de cada uno.</p></div><div class="meta"><span>3</span></div></li>
           </ol>
@@ -94,7 +94,7 @@
       <section class="credits">
         <div class="wrap cols">
           <div><h4>Mapas</h4><p>Límites de provincias: Natural Earth (dominio público), referenciales; no sustituyen la cartografía oficial del IGN. Relieve calculado con teselas Terrarium (SRTM y GEBCO, vía AWS Open Data).</p></div>
-          <div><h4>Partidos, localidades y barrios</h4><p>Localidades: GeoNames (CC BY 4.0). Partidos, departamentos y comunas: geoBoundaries. Barrios: © colaboradores de OpenStreetMap (ODbL). Pueden tener posiciones aproximadas.</p></div>
+          <div><h4>Partidos, localidades y barrios</h4><p>Partidos y departamentos: Instituto Geográfico Nacional (IGN), con los nombres oficiales de Georef (datos.gob.ar). Localidades: GeoNames (CC BY 4.0), con los nombres corregidos según el INDEC. Barrios: © colaboradores de OpenStreetMap (ODbL). Pueden tener posiciones aproximadas.</p></div>
           <div><h4>Cifras</h4><p>Población y superficie por provincia: INDEC, Censo 2022. La población de cada localidad es aproximada (GeoNames) y solo sirve para ordenarlas.</p></div>
         </div>
       </section>`;
@@ -125,7 +125,8 @@
   };
 
   V.mapa = function (root, app, param) {
-    const extra = (l) => GUIA.ciudades.find((c) => c.prov === l.prov && norm(c.name) === norm(l.name)) || {};
+    // notas de la guía y nombre de uso común (el nombre principal es el oficial del INDEC)
+    const extra = (l) => { const g = GUIA.ciudades.find((c) => c.prov === l.prov && norm(c.name) === norm(l.name)) || {}; return l.aka && !g.aka ? { ...g, aka: l.aka } : g; };
     root.innerHTML = `
       <h1 class="sr-only page-title" tabindex="-1">Mapa de la Argentina: provincia, partido y localidad</h1>
       <div class="atlas cities" id="mapa">
@@ -331,11 +332,13 @@
       const canon = mapaHref(prov, part && part.id, loc && loc.id);
       if (location.hash !== canon) history.replaceState(null, '', canon);
       st = { prov, part, loc };
-      A.classList.toggle('in-caba', prov === 'caba');
+      // el contorno de la Capital de Natural Earth es mucho más grande que la ciudad y tapa partidos del conurbano
+      A.classList.toggle('in-caba', prov === 'caba' || prov === 'buenos-aires');
       city = cityOf(loc);
       const animate = !first; first = false;
       if (!prov) {
         areasNone(); map.setMarkers([]);
+        A.classList.remove('zoom');
         map.select(null, { announce: false });
         layers(false);
         map.flyTo(BOX_PAIS, animate ? 900 : 0);
@@ -345,6 +348,8 @@
         // con los partidos (Capital y conurbano), mandan los límites de los partidos
         if (part || prov === 'caba' || prov === 'buenos-aires') map.selPath.setAttribute('d', '');
         if (city) areasCity(city); else areasProv(prov);
+        // al acercarse, el color de la provincia lo llevan los partidos del IGN (el relleno de Natural Earth no coincide con sus límites)
+        A.classList.toggle('zoom', !city); A.style.setProperty('--pfill', getComputedStyle(map.fillEl[prov]).getPropertyValue('--rc') || 'var(--paper)');
         layers(true);
         map.markZone(null);
         map.markArea(part && !city ? part.id : null);

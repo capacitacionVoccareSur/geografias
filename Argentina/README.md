@@ -26,7 +26,7 @@ La portada explica, como agregado, que partido, departamento y comuna son lo mis
 `tools/cache/` no se publica.
 
 ```bash
-node tools/fetch-fuentes.js     # geoBoundaries ADM2, GeoNames (cities15000 y cities5000) y barrios de OpenStreetMap
+node tools/fetch-fuentes.js     # IGN (departamentos), Georef (nombres oficiales), GeoNames (cities15000 y cities5000) y barrios de OpenStreetMap
 node tools/parse-provincias.js  # tabla de provincias → tools/data/provincias.json
 node tools/build-partidos.js    # partidos (límites) y localidades con su partido
 node tools/build-guia.js        # nombres alternativos y notas de las ciudades principales
@@ -38,7 +38,8 @@ node tools/build-relief.js      # relieve (solo si cambia)
 
 ## Fuentes
 - Límites de provincias: Natural Earth (dominio público), referenciales; no sustituyen la cartografía oficial del IGN.
-- Partidos, departamentos y comunas: geoBoundaries ADM2 (límites simplificados; en Tierra del Fuego la fuente trae solo 2 departamentos). Localidades: GeoNames cities5000 (CC BY 4.0); población aproximada.
+- Partidos y departamentos: IGN, capa «departamento» (límites oficiales, simplificados para la web), con nombre y provincia de Georef (datos.gob.ar). Son los 512 del país sin la Antártida ni las islas del Atlántico Sur: coinciden uno a uno con el IGN.
+- Localidades: GeoNames cities5000 (CC BY 4.0; población aproximada), revisadas contra el INDEC (BAHRA): `tools/correcciones-localidades.json` corrige nombres, posiciones y duplicados; el nombre de uso común queda como «también». La provincia y el partido de cada localidad salen del polígono del IGN.
 - Barrios: © colaboradores de OpenStreetMap (ODbL).
 - Población y superficie por provincia: INDEC, Censo 2022 (vía Wikipedia).
 - Relieve: teselas Terrarium (SRTM/GEBCO) vía AWS Open Data.

@@ -1,7 +1,8 @@
 // Construye js/partidos-data.js (partidos, departamentos y comunas con su provincia y su límite simplificado)
 // y js/localidades-data.js (localidades de más de 5 000 habitantes con su provincia y su partido).
-// Fuentes: geoBoundaries ADM2 (tools/cache/ARG-ADM2.geojson), Natural Earth ADM1 (provincias, para asignar cada partido),
-//          GeoNames cities5000 (CC BY 4.0).
+// Fuentes: IGN, capa «departamento» en resolución completa (tools/cache/ign-departamentos.json): límites oficiales;
+//          Georef (datos.gob.ar, tools/cache/georef/departamentos.json): nombre oficial y provincia de cada código del IGN;
+//          GeoNames cities5000 (CC BY 4.0), corregido contra el INDEC con tools/correcciones-localidades.json.
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -29,61 +30,78 @@ function simplify(pts, tol) {
   return pts.filter((_, i) => keep[i]);
 }
 
-// ── provincias (Natural Earth) ──
-const NE = JSON.parse(fs.readFileSync(path.join(__dirname, 'cache', 'ARG-NE-ADM1.geojson'), 'utf8')).features;
-const provIdOf = (name) => { const n = norm(name); if (/capital federal|ciudad de buenos aires|ciudad autonoma/.test(n)) return 'caba'; const g = G.provinces.find((p) => norm(p.name) === n) || G.provinces.find((p) => p.id !== 'caba' && (n.includes(norm(p.name)) || norm(p.name).includes(n))); return g ? g.id : (/capital federal|ciudad de buenos aires|ciudad autonoma/.test(n) ? 'caba' : null); };
-const provs = NE.map((f) => ({ id: provIdOf(f.properties.name), polys: polysOf(f.geometry), bb: bboxOf(polysOf(f.geometry)) }));
-const missing = NE.filter((f) => !provIdOf(f.properties.name)).map((f) => f.properties.name);
-if (missing.length) console.log('provincias sin id:', missing);
-const provAt = (pt) => { const p = provs.find((q) => q.id && pt[0] >= q.bb[0] && pt[0] <= q.bb[2] && pt[1] >= q.bb[1] && pt[1] <= q.bb[3] && inPolys(pt, q.polys)); return p ? p.id : null; };
+// ── provincias: código del INDEC → id del módulo ──
+const provIdOf = (name) => { const n = norm(name); if (n.includes('autonoma')) return 'caba'; if (n.startsWith('tierra del fuego')) return 'tierra-del-fuego'; const g = G.provinces.find((p) => norm(p.name) === n); return g ? g.id : null; };
 
-// ── partidos ──
-const ADM2 = JSON.parse(fs.readFileSync(path.join(__dirname, 'cache', 'ARG-ADM2.geojson'), 'utf8')).features;
+// ── partidos y departamentos (IGN) ──
+// El mapa no incluye la Antártida ni las islas del Atlántico Sur; la Capital va por barrios (más abajo), no por comunas.
+const FUERA = new Set(['94028', '94021']); // Antártida Argentina, Islas del Atlántico Sur
+const OFICIAL = {};
+JSON.parse(fs.readFileSync(path.join(__dirname, 'cache', 'georef', 'departamentos.json'), 'utf8')).departamentos.forEach((d) => (OFICIAL[d.id] = d));
+const IGN = JSON.parse(fs.readFileSync(path.join(__dirname, 'cache', 'ign-departamentos.json'), 'utf8')).features;
 const partidos = [];
 const report = [];
-for (const f of ADM2) {
+for (const f of IGN) {
+  const cod = f.properties.in1, of = OFICIAL[cod];
+  if (!of) { report.push('código del IGN sin nombre oficial: ' + cod + ' ' + f.properties.nam); continue; }
+  const prov = provIdOf(of.provincia.nombre);
+  if (!prov) { report.push('provincia desconocida: ' + of.provincia.nombre); continue; }
+  if (prov === 'caba' || FUERA.has(cod)) continue;
   const ps = polysOf(f.geometry);
   const main = ps.map((p) => p[0]).sort((a, b) => Math.abs(area(b)) - Math.abs(area(a)))[0];
-  let c = centroid(main);
-  if (!inRing(c, main)) c = main[Math.floor(main.length / 2)]; // centroide fuera (forma cóncava): un vértice
-  let prov = provAt(c);
-  if (!prov) { // en la costa el centroide puede caer fuera del polígono de Natural Earth: probar con vértices
-    for (const v of main.filter((_, i) => i % 25 === 0)) { prov = provAt(v); if (prov) break; }
-  }
-  if (!prov) { report.push('sin provincia: ' + f.properties.shapeName); continue; }
-  // el polígono de CABA de Natural Earth es grueso: solo las comunas son de la Ciudad
-  if (/^Comuna /.test(f.properties.shapeName)) prov = 'caba'; else if (prov === 'caba') prov = 'buenos-aires';
+  // punto para el nombre: el centroide oficial si cae dentro; si no (forma cóncava), el del polígono mayor o un vértice
+  let c = [of.centroide.lon, of.centroide.lat];
+  if (!inPolys(c, ps)) { c = centroid(main); if (!inRing(c, main)) c = main[Math.floor(main.length / 2)]; }
   const rings = [];
   ps.forEach((p) => p.forEach((r) => { const s = simplify(r.map(([x, y]) => project(x, y)), 0.3); if (s.length >= 4 && Math.abs(area(s)) > 0.02) rings.push(s); }));
-  if (!rings.length) { report.push('sin forma: ' + f.properties.shapeName); continue; }
+  if (!rings.length) { report.push('sin forma: ' + of.nombre); continue; }
   const pc = project(c[0], c[1]);
   partidos.push({
-    id: prov + '--' + slug(f.properties.shapeName), name: f.properties.shapeName, prov,
+    id: prov + '--' + slug(of.nombre), name: of.nombre, prov, cod,
     x: r1(pc[0]), y: r1(pc[1]),
     d: rings.map((r) => 'M' + r.map(([x, y]) => r1(x) + ' ' + r1(y)).join('L') + 'Z').join(''),
     _ps: ps, _bb: bboxOf(ps),
   });
 }
-// ids únicos (hay nombres repetidos dentro de una provincia: p. ej. «Capital» no, pero sí homónimos entre provincias)
+// ids únicos (por si dos departamentos de una provincia normalizan igual)
 const seen = {};
 partidos.forEach((p) => { if (seen[p.id]) p.id += '-' + ++seen[p.id]; else seen[p.id] = 1; });
 
-// ── localidades ──
+// ── localidades: GeoNames, corregidas contra el INDEC; provincia y partido según el polígono del IGN ──
 const ADM1 = { '01': 'buenos-aires', '02': 'catamarca', '03': 'chaco', '04': 'chubut', '05': 'cordoba', '06': 'corrientes', '07': 'caba', '08': 'entre-rios', '09': 'formosa', '10': 'jujuy', '11': 'la-pampa', '12': 'la-rioja', '13': 'mendoza', '14': 'misiones', '15': 'neuquen', '16': 'rio-negro', '17': 'salta', '18': 'san-juan', '19': 'san-luis', '20': 'santa-cruz', '21': 'santa-fe', '22': 'santiago-del-estero', '23': 'tierra-del-fuego', '24': 'tucuman' };
+const FIX = require('./correcciones-localidades.json');
 const rows = fs.readFileSync(path.join(__dirname, 'cache', 'cities5000.txt'), 'utf8').split('\n').map((l) => l.split('\t')).filter((f) => f[8] === 'AR' && f[7] !== 'PPLX'); // PPLX = barrio de una ciudad (Palermo, Belgrano…), no localidad
+// punto sobre la costa o un río, apenas fuera de todo polígono: el partido con el borde más cercano (hasta ≈ 3 km)
+const near = (pt) => {
+  let best = null, bd = Infinity;
+  for (const p of partidos) {
+    if (pt[0] < p._bb[0] - 0.05 || pt[0] > p._bb[2] + 0.05 || pt[1] < p._bb[1] - 0.05 || pt[1] > p._bb[3] + 0.05) continue;
+    for (const poly of p._ps) for (const [x, y] of poly[0]) { const d = (x - pt[0]) ** 2 + (y - pt[1]) ** 2; if (d < bd) { bd = d; best = p; } }
+  }
+  return bd < 0.0009 ? best : null;
+};
 const locs = [];
 const lseen = new Set();
+const usados = new Set();
 for (const f of rows) {
-  const pt = [+f[5], +f[4]];
-  const par = partidos.find((p) => pt[0] >= p._bb[0] && pt[0] <= p._bb[2] && pt[1] >= p._bb[1] && pt[1] <= p._bb[3] && inPolys(pt, p._ps));
+  const fx = FIX[f[0]] || {};
+  if (FIX[f[0]]) usados.add(f[0]);
+  if (fx.drop) continue;
+  const name = fx.name || f[1];
+  const pt = fx.lon != null ? [fx.lon, fx.lat] : [+f[5], +f[4]];
+  const par = partidos.find((p) => pt[0] >= p._bb[0] && pt[0] <= p._bb[2] && pt[1] >= p._bb[1] && pt[1] <= p._bb[3] && inPolys(pt, p._ps)) || (ADM1[f[10]] === 'caba' ? null : near(pt));
   const prov = par ? par.prov : ADM1[f[10]];
   if (!prov) continue;
-  const key = prov + '|' + norm(f[1]);
-  if (lseen.has(key)) continue;
+  if (!par && prov !== 'caba') report.push('localidad fuera de los partidos del IGN: ' + name);
+  const key = prov + '|' + norm(name);
+  if (lseen.has(key)) { report.push('localidad repetida (se deja la primera): ' + name + ' ' + f[0]); continue; }
   lseen.add(key);
   const [x, y] = project(pt[0], pt[1]);
-  locs.push({ id: slug(f[1]) + (locs.some((l) => slug(l.name) === slug(f[1])) ? '-' + prov : ''), name: f[1], prov, partido: par ? par.id : null, pop: +f[14], x: r1(x), y: r1(y) });
+  const l = { id: slug(name) + (locs.some((q) => slug(q.name) === slug(name)) ? '-' + prov : ''), name, prov, partido: par && prov !== 'caba' ? par.id : null, pop: +f[14], x: r1(x), y: r1(y) };
+  if (fx.aka) l.aka = fx.aka;
+  locs.push(l);
 }
+Object.keys(FIX).filter((k) => /^\d+$/.test(k) && !usados.has(k)).forEach((k) => report.push('corrección sin localidad en GeoNames: ' + k));
 locs.sort((a, b) => b.pop - a.pop);
 
 // ── Ciudad de Buenos Aires: por barrios (48, OpenStreetMap) en lugar de comunas ──
@@ -105,7 +123,8 @@ locs.forEach((l) => { if (l.partido) counts[l.partido] = (counts[l.partido] || 0
 
 const outP = partidos.map(({ _ps, _bb, ...p }) => ({ ...p, n: counts[p.id] || 0 }));
 const js1 = `/* Generado por tools/build-partidos.js — no editar a mano.
-   Partidos (Buenos Aires), departamentos y comunas (CABA): geoBoundaries ADM2; límites simplificados y referenciales. */
+   Partidos (Buenos Aires) y departamentos: IGN (límites oficiales, simplificados), nombres de Georef (datos.gob.ar).
+   Barrios de la Ciudad de Buenos Aires: OpenStreetMap. */
 window.EC_PARTIDOS = ${JSON.stringify(outP)};
 `;
 const js2 = `/* Generado por tools/build-partidos.js — no editar a mano.

@@ -1,5 +1,5 @@
 // Descarga las fuentes que faltan para Argentina a tools/cache/:
-//  - geoBoundaries ADM2 (departamentos y partidos), CC BY / CC0 según la fuente
+//  - IGN: departamentos y partidos (WFS) y Georef (datos.gob.ar): nombres oficiales y localidades del INDEC
 //  - GeoNames cities15000 (ciudades de más de 15 000 habitantes), CC BY 4.0
 //  - OpenStreetMap: barrios de CABA, Córdoba y Rosario (límites administrativos)
 // Uso: node tools/fetch-fuentes.js
@@ -31,10 +31,15 @@ async function overpass(id, q) {
   }
 }
 (async () => {
+  // partidos y departamentos oficiales: IGN (límites, resolución completa, ≈ 140 MB) y Georef (nombre y provincia de cada código)
   try {
-    const meta = await (await fetch('https://www.geoboundaries.org/api/current/gbOpen/ARG/ADM2/', { headers: UA })).json();
-    await get(meta.gjDownloadURL, path.join(OUT, 'ARG-ADM2.geojson'));
-  } catch (e) { console.log('ADM2 falló:', e.message); }
+    const wfs = 'https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ign:departamento&outputFormat=application/json';
+    await get(wfs, path.join(OUT, 'ign-departamentos.json'));
+  } catch (e) { console.log('IGN falló:', e.message); }
+  try {
+    fs.mkdirSync(path.join(OUT, 'georef'), { recursive: true });
+    for (const f of ['departamentos', 'localidades']) await get(`https://infra.datos.gob.ar/georef/${f}.json`, path.join(OUT, 'georef', f + '.json'));
+  } catch (e) { console.log('Georef falló:', e.message); }
   try {
     const zip = path.join(OUT, 'cities15000.zip');
     await get('https://download.geonames.org/export/dump/cities15000.zip', zip, true);

@@ -31,7 +31,8 @@ for (const [k, v] of Object.entries(F.pares)) {
   if (e1 === 'BS. AS. GBA') out.gbaSistema.push(e2);
   const n2 = norm(e2);
   const par = PART.find((d) => d.prov === p && close(norm(d.name), n2));
-  const loc = LOC.find((l) => l.prov === p && close(norm(l.name), n2));
+  // el sistema puede usar el nombre de uso común («Laferrere», «Veinticinco de Mayo») en lugar del oficial
+  const loc = LOC.find((l) => l.prov === p && close(norm(l.name), n2)) || LOC.find((l) => l.prov === p && l.aka && close(norm(l.aka), n2));
   if (loc) add(out.localidad, loc.id, v);
   if (par) add(out.partido, par.id, v);
   else if (loc && loc.partido) add(out.partido, loc.partido, v);

@@ -24,7 +24,18 @@ const PORT = process.env.PORT || 5192;
   await p.evaluate(() => (window.__mismaPagina = true));
   await clickMap('.hit[data-id="cordoba"]'); await sleep(1500);
   ok((await h2()) === 'Córdoba', 'clic en Córdoba: ficha de Córdoba');
-  const nd = (await p.$$('.area')).length; ok(nd === 27, 'Córdoba dibuja sus 27 departamentos (hay ' + nd + ')');
+  const nd = (await p.$$('.area')).length; ok(nd === 26, 'Córdoba dibuja sus 26 departamentos (IGN; hay ' + nd + ')');
+  // datos contra el IGN/INDEC: departamentos por provincia y casos que antes estaban mal asignados
+  const chk = await p.evaluate(() => {
+    const c = {}; window.EC_PARTIDOS.forEach((d) => (c[d.prov] = (c[d.prov] || 0) + 1));
+    const L = (n) => window.EC_LOCALIDADES.find((l) => l.name === n) || {};
+    return { c, taco: L('Taco Pozo').partido, patagones: L('Carmen de Patagones').partido, totoral: L('Villa del Totoral').partido };
+  });
+  const IGN = { 'buenos-aires': 135, caba: 48, catamarca: 16, chaco: 25, chubut: 15, cordoba: 26, corrientes: 25, 'entre-rios': 17, formosa: 9, jujuy: 16, 'la-pampa': 22, 'la-rioja': 18, mendoza: 18, misiones: 17, neuquen: 16, 'rio-negro': 13, salta: 23, 'san-juan': 19, 'san-luis': 9, 'santa-cruz': 7, 'santa-fe': 19, 'santiago-del-estero': 27, 'tierra-del-fuego': 3, tucuman: 17 };
+  Object.entries(IGN).forEach(([k, v]) => ok(chk.c[k] === v, k + ': ' + v + ' según el IGN (hay ' + chk.c[k] + ')'));
+  ok(chk.taco === 'chaco--almirante-brown', 'Taco Pozo está en Almirante Brown, Chaco');
+  ok(chk.patagones === 'buenos-aires--patagones', 'Carmen de Patagones está en Patagones, Buenos Aires');
+  ok(chk.totoral === 'cordoba--totoral', 'Villa del Totoral está en Totoral');
   await clickMap('.area[data-id="cordoba--punilla"]'); await sleep(1000);
   ok((await h2()) === 'Punilla', 'clic en Punilla: ficha del departamento');
   ok((await p.$$('.ref')).length >= 1, 'Punilla muestra sus localidades');
