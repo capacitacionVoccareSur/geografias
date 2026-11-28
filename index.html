@@ -11,29 +11,31 @@
   <style>
     :root { --paper: #f3ecdc; --ink: #1c2824; --muted: #566159; --rule: rgba(28,40,36,.22); --pencil: #b0301c; --pencil-ink: #8f2412; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 'Newsreader', Georgia, serif; min-height: 100vh; display: flex; flex-direction: column; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 'Newsreader', Georgia, serif; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
     .wrap { width: min(1100px, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
-    header { border-bottom: 1px solid var(--ink); padding-block: 1rem; }
+    header { border-bottom: 1px solid var(--ink); padding-block: clamp(.7rem, 2vh, 1rem); }
     .brand { font: 1.45rem/1 'Instrument Serif', serif; }
     .brand em { color: var(--pencil); }
-    main { flex: 1; padding-block: clamp(2.5rem, 8vw, 6rem); }
-    .eyebrow { font: 500 .72rem 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-    h1 { font: 400 clamp(3.4rem, 10vw, 8rem)/.9 'Instrument Serif', serif; letter-spacing: -.02em; margin: 0 0 1.5rem; }
+    /* portada tipo hero: todo entra en una pantalla; el título y los espacios se ajustan al alto de la ventana */
+    main { flex: 1; display: flex; align-items: center; padding-block: clamp(1.25rem, 5vh, 4rem); }
+    main .wrap { width: min(1100px, 100% - 2 * clamp(1rem, 4vw, 3rem)); }
+    .eyebrow { font: 500 .72rem 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 clamp(.6rem, 1.6vh, 1rem); }
+    h1 { font: 400 clamp(2.5rem, min(8vw, 9.5vh), 5.5rem)/.92 'Instrument Serif', serif; letter-spacing: -.02em; margin: 0 0 clamp(.75rem, 2.2vh, 1.25rem); }
     h1 em { color: var(--pencil); display: block; }
-    .lede { font-size: 1.25rem; color: #3b4842; max-width: 34rem; margin: 0 0 3rem; }
+    .lede { font-size: clamp(1.05rem, 2.2vh, 1.2rem); color: #3b4842; max-width: 34rem; margin: 0 0 clamp(1.25rem, 4.5vh, 2.75rem); }
     ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
     li { border-bottom: 1px solid var(--ink); }
-    li a { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1.25rem; align-items: baseline; padding: 1.4rem .25rem; color: inherit; text-decoration: none; }
+    li a { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1.25rem; align-items: baseline; padding: clamp(.75rem, 2.2vh, 1.3rem) .25rem; color: inherit; text-decoration: none; }
     li a:hover { background: rgba(28,40,36,.05); }
     li a:hover .name { color: var(--pencil-ink); }
-    .n { font: 3.4rem/.85 'Instrument Serif', serif; color: var(--pencil); }
-    .name { font: 400 2.2rem/1 'Instrument Serif', serif; }
-    .name small { display: block; font: 400 1rem/1.4 'Newsreader', serif; color: var(--muted); margin-top: .35rem; }
+    .n { font: clamp(2.4rem, 5.5vh, 3.2rem)/.85 'Instrument Serif', serif; color: var(--pencil); }
+    .name { font: 400 clamp(1.6rem, 3.8vh, 2.1rem)/1 'Instrument Serif', serif; }
+    .name small { display: block; font: 400 1rem/1.4 'Newsreader', serif; color: var(--muted); margin-top: .3rem; }
     .go { font: 500 .72rem 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
     .go::after { content: ' →'; }
-    footer { border-top: 1px solid var(--ink); padding-block: 1rem; font: 500 .7rem 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    footer { border-top: 1px solid var(--ink); padding-block: clamp(.7rem, 2vh, 1rem); font: 500 .7rem 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     :focus-visible { outline: 2px solid var(--pencil); outline-offset: 2px; }
-    @media (max-width: 600px) { li a { grid-template-columns: 3rem 1fr; } .go { grid-column: 2; } .n { font-size: 2.6rem; } }
+    @media (max-width: 600px) { li a { grid-template-columns: 3rem 1fr; row-gap: .45rem; } .go { grid-column: 2; } .n { font-size: 2.3rem; } .name small { font-size: .92rem; } }
   </style>
 </head>
 <body>
