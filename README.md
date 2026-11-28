@@ -7,11 +7,12 @@ Cada país vive en su propia carpeta y es independiente (se abre con su `index.h
 | País | Carpeta | Estado |
 |---|---|---|
 | Ecuador | `Ecuador/` | Provincia, ciudad y sector (3 secciones) |
-| Argentina | `Argentina/` | Provincia, partido y localidad; barrios de Buenos Aires, Córdoba y Rosario |
+| Argentina | `Argentina/` | Provincia, partido y localidad en un solo mapa; sección Buenos Aires |
+| Chile | `Chile/` | Región, comuna y ciudad en un solo mapa; sección Gran Santiago (sin casos todavía) |
 
 ## Cómo añadir un país
 
-1. Copiar `Ecuador/` a `NuevoPaís/` (sin `tools/node_modules` ni `tools/cache`).
+1. Copiar el módulo más parecido (`Argentina/` o `Chile/` tienen el mapa único que se acerca al hacer clic) a `NuevoPaís/`, sin `tools/node_modules` ni `tools/cache`. `Chile/README.md` cuenta cómo se adaptó Argentina.
 2. **Geometrías:** obtener los límites de la división de primer nivel del país (geoBoundaries, ADM1, CC0) y regenerar `js/geo-data.js` adaptando `tools/build-geo.js` (identificadores, nombres, capitales, proyección en `PROJ`).
 3. **Relieve:** ajustar las cajas de coordenadas en `tools/build-relief.js` y generar `assets/relief-*.webp`.
 4. **Contenido:** reescribir `js/content-provincias.js` (datos y textos por división) y `js/content-lecciones.js` (lecciones y preguntas). Los nombres «provincia», «cantón» y «región» pueden cambiar según el país.

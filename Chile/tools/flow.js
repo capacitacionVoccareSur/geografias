@@ -1,0 +1,65 @@
+// Prueba de flujos (smoke test): node tools/serve.js 5193 &  PORT=5193 node tools/flow.js
+const puppeteer = require('puppeteer-core');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PORT = process.env.PORT || 5193;
+(async () => {
+  const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', args: ['--no-sandbox'] });
+  const p = await b.newPage();
+  const errs = [];
+  p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
+  p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+  p.on('requestfailed', (r) => errs.push('fallo de red: ' + r.url()));
+  await p.setViewport({ width: 1440, height: 900 });
+  const go = async (h) => { await p.goto(`http://localhost:${PORT}/` + h, { waitUntil: 'load' }); await sleep(1200); };
+  const ok = (c, m) => { if (!c) errs.push('FALLO: ' + m); };
+  await go('#/');
+  ok((await p.$$('.nav a')).length === 2, 'menú: Mapa y Santiago');
+  ok(!!(await p.$('#division')), 'inicio explica región, provincia y comuna');
+  // mapa único: país → región → comuna → ciudad, sin cambiar de página
+  const h2 = () => p.$eval('#detail h2', (e) => e.textContent).catch(() => '');
+  const clickMap = (sel) => p.$eval(sel, (e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+  await go('#/mapa');
+  ok((await p.$$('#list button[data-id]')).length === 16, '16 regiones');
+  ok((await p.$eval('#list button[data-id]', (e) => e.dataset.id)) === 'arica-y-parinacota', 'regiones de norte a sur');
+  await p.evaluate(() => (window.__mismaPagina = true));
+  await clickMap('.hit[data-id="biobio"]'); await sleep(1500);
+  ok((await h2()) === 'Biobío', 'clic en Biobío: ficha de la región');
+  const nd = (await p.$$('.area')).length; ok(nd === 33, 'Biobío dibuja sus 33 comunas (hay ' + nd + ')');
+  // datos: comunas por región (CUT/INE) sin Isla de Pascua, Juan Fernández ni Antártica
+  const chk = await p.evaluate(() => {
+    const c = {}; window.EC_PARTIDOS.forEach((d) => (c[d.prov] = (c[d.prov] || 0) + 1));
+    const L = (n) => window.EC_LOCALIDADES.find((l) => l.name === n) || {};
+    return { c, total: window.EC_PARTIDOS.length, gs: window.EC_PARTIDOS.filter((d) => d.zona).length, pozo: window.EC_PARTIDOS.some((d) => d.name === 'Pozo Almonte' && d.prov === 'tarapaca'), ah: L('Alto Hospicio').partido, ph: L('Padre Las Casas').partido };
+  });
+  const INE = { 'arica-y-parinacota': 4, tarapaca: 7, antofagasta: 9, atacama: 9, coquimbo: 15, valparaiso: 36, metropolitana: 52, ohiggins: 33, maule: 30, nuble: 21, biobio: 33, araucania: 32, 'los-rios': 12, 'los-lagos': 30, aysen: 10, magallanes: 10 };
+  Object.entries(INE).forEach(([k, v]) => ok(chk.c[k] === v, k + ': ' + v + ' comunas en el mapa (hay ' + chk.c[k] + ')'));
+  ok(chk.total === 343, '343 comunas en el mapa (346 − Pascua, Juan Fernández, Antártica)');
+  ok(chk.gs === 34, 'Gran Santiago: 34 comunas con zona (hay ' + chk.gs + ')');
+  ok(chk.pozo, 'Pozo Almonte está (la BCN la llama «Tocopilla»)');
+  ok(chk.ah === 'tarapaca--alto-hospicio', 'Alto Hospicio es su propia comuna');
+  ok(chk.ph === 'araucania--padre-las-casas', 'Padre Las Casas es su propia comuna');
+  await clickMap('.area[data-id="biobio--concepcion"]'); await sleep(1000);
+  ok((await h2()) === 'Concepción', 'clic en Concepción: ficha de la comuna');
+  ok((await p.$$('.ref')).length >= 1, 'Concepción muestra sus ciudades');
+  await clickMap('.ref[data-id="concepcion"]'); await sleep(1000);
+  ok((await h2()) === 'Concepción', 'clic en la ciudad de Concepción: ficha de la ciudad');
+  ok(/Chile.*Biobío.*Concepción.*Concepción/.test(await p.$eval('#crumbs', (e) => e.textContent)), 'ruta Chile › Biobío › Concepción › Concepción');
+  await p.goBack(); await sleep(1000); ok(/^Comuna/.test(await p.$eval('#detail .eyebrow', (e) => e.textContent).catch(() => '')), 'atrás sube a la comuna');
+  await p.click('#crumbs a'); await sleep(1000); ok(!(await p.$('#mapa.has-detail')), 'la ruta vuelve al país');
+  ok(await p.evaluate(() => window.__mismaPagina === true), 'todo en la misma página (sin recargar)');
+  await go('#/mapa/metropolitana'); await sleep(800);
+  ok((await p.$$('#list button')).length === 52, 'Metropolitana: 52 comunas');
+  ok((await p.$$('.area.zarea')).length === 34, 'Gran Santiago pintado por zona');
+  await p.type('#q', 'nunoa'); await sleep(300); await p.click('#list button'); await sleep(900);
+  ok(/Ñuñoa/.test(await h2()), 'busca sin tildes y abre Ñuñoa');
+  await go('#/mapa'); await p.type('#q', 'valpara'); await sleep(400); ok((await p.$$('#list button')).length >= 3, 'busca Valparaíso (región, comuna y ciudad)');
+  await go('#/mapa'); await p.$eval('#q', (e) => (e.value = '')); await p.type('#q', 'VIII'); await sleep(400); ok(/Biobío/.test(await p.$eval('#list button', (e) => e.textContent)), 'busca la región por número romano');
+  await go('#/santiago'); await sleep(1500);
+  ok((await p.$$('#ba3 .ba3-btn')).length === 8, 'Santiago: Gran Santiago, 6 zonas y resto');
+  await p.click('#ba3 .ba3-btn:nth-child(4)'); await sleep(900);
+  ok(/Oriente/.test(await p.$eval('#info', (e) => e.textContent)), 'al elegir Zona Oriente se muestra su información');
+  ok((await p.$$('.area.zarea.in-sel')).length === 6, 'la Zona Oriente (6 comunas) se ilumina en el mapa');
+  ok((await p.$$('.area.zarea')).length === 52, 'Santiago: dibuja las 52 comunas de la región');
+  console.log(errs.length ? errs.join('\n') : 'sin errores');
+  await b.close();
+})().catch((e) => { console.error('FALLO', e); process.exit(1); });

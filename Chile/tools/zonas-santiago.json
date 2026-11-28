@@ -1,0 +1,11 @@
+{
+  "_nota": "Gran Santiago: las 32 comunas de la provincia de Santiago más Puente Alto y San Bernardo, agrupadas por zona según el uso habitual.",
+  "zonas": [
+    { "id": "centro", "name": "Centro", "comunas": ["Santiago"] },
+    { "id": "norte", "name": "Zona Norte", "comunas": ["Conchalí", "Huechuraba", "Independencia", "Quilicura", "Recoleta"] },
+    { "id": "oriente", "name": "Zona Oriente", "comunas": ["La Reina", "Las Condes", "Lo Barnechea", "Ñuñoa", "Providencia", "Vitacura"] },
+    { "id": "poniente", "name": "Zona Poniente", "comunas": ["Cerrillos", "Cerro Navia", "Estación Central", "Lo Prado", "Maipú", "Pudahuel", "Quinta Normal", "Renca"] },
+    { "id": "sur", "name": "Zona Sur", "comunas": ["El Bosque", "La Cisterna", "La Granja", "La Pintana", "Lo Espejo", "Pedro Aguirre Cerda", "San Bernardo", "San Joaquín", "San Miguel", "San Ramón"] },
+    { "id": "suroriente", "name": "Zona Suroriente", "comunas": ["La Florida", "Macul", "Peñalolén", "Puente Alto"] }
+  ]
+}

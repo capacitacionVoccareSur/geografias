@@ -1,0 +1,7 @@
+{
+  "_nota": "Correcciones a GeoNames por geonameid: name (nombre oficial), aka (también se dice), lon/lat (posición), drop (quitar).",
+  "11947989": { "drop": true, "_por": "Villa Mercedes (Quilleco): pueblo pequeño con la población mal cargada (131 936)" },
+  "3896951": { "lon": -71.457, "lat": -31.398, "_por": "Canela: la cabecera es Canela Baja; GeoNames la ubicaba dentro de Illapel" },
+  "3883035": { "name": "Llay-Llay", "aka": "Llaillay", "_por": "nombre oficial de la comuna" },
+  "3869821": { "aka": "Til Til" }
+}

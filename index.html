@@ -35,7 +35,9 @@
     .go::after { content: ' →'; }
     footer { border-top: 1px solid var(--ink); padding-block: clamp(.7rem, 2vh, 1rem); font: 500 .7rem 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     :focus-visible { outline: 2px solid var(--pencil); outline-offset: 2px; }
-    @media (max-width: 600px) { li a { grid-template-columns: 3rem 1fr; row-gap: .45rem; } .go { grid-column: 2; } .n { font-size: 2.3rem; } .name small { font-size: .92rem; } }
+    /* teléfono: «Abrir» en la misma fila; en pantallas bajas, sin la descripción de cada país para que todo entre sin scroll */
+    @media (max-width: 600px) { li a { grid-template-columns: 2.6rem 1fr auto; gap: .9rem; } .n { font-size: 2.1rem; } .name small { font-size: .9rem; } }
+    @media (max-width: 600px) and (max-height: 760px) { .name small { display: none; } }
   </style>
 </head>
 <body>
@@ -44,10 +46,11 @@
     <div class="wrap">
       <p class="eyebrow">Módulos de capacitación</p>
       <h1>Geografías<em>de cada país</em></h1>
-      <p class="lede">Mapa interactivo para ubicar provincia, ciudad y sector. Un módulo por país.</p>
+      <p class="lede">Mapa interactivo para ubicar cada dirección, de la provincia o región a la ciudad. Un módulo por país.</p>
       <ul>
         <li><a href="Ecuador/"><span class="n">01</span><span class="name">Ecuador<small>Provincia, ciudad y sector para ubicar direcciones dictadas</small></span><span class="go">Abrir</span></a></li>
         <li><a href="Argentina/"><span class="n">02</span><span class="name">Argentina<small>Provincias, partido y localidad; Capital, GBA e interior de Buenos Aires</small></span><span class="go">Abrir</span></a></li>
+        <li><a href="Chile/"><span class="n">03</span><span class="name">Chile<small>Región, comuna y ciudad; el Gran Santiago por zonas</small></span><span class="go">Abrir</span></a></li>
       </ul>
     </div>
   </main>
