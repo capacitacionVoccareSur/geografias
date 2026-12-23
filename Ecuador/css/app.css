@@ -552,3 +552,11 @@ select.search { appearance: none; cursor: pointer; }
 .chip.sec { cursor: pointer; text-transform: none; letter-spacing: 0.02em; font-size: 0.74rem; border-color: color-mix(in srgb, var(--zc) 60%, transparent); background: color-mix(in srgb, var(--zc) 12%, transparent); color: var(--ink); }
 .chip.sec:hover { background: color-mix(in srgb, var(--zc) 28%, transparent); }
 .chip.sec.is-active { background: var(--zc); color: #fff; border-color: var(--zc); }
+
+/* Volver a la portada para elegir otro país */
+.to-countries { display: inline-flex; align-items: center; gap: 0.45rem; flex: none; min-height: 36px; padding: 0 0.75rem 0 0.6rem; border: 1px solid var(--ink); font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink); text-decoration: none; }
+.to-countries svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.to-countries:hover { background: var(--ink); color: var(--paper); }
+@media (max-width: 640px) { .to-countries { padding: 0 0.5rem; font-size: 0.66rem; gap: 0.3rem; } }
+@media (max-width: 420px) { .site-header .flag { display: none; } }
+@media print { .to-countries { display: none; } }
