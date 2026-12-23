@@ -20,7 +20,7 @@
     ],
     contextLabels: [
       ['CHILE', -72.6, -34.0, 'land'], ['BOLIVIA', -65.3, -20.9, 'land'], ['PARAGUAY', -57.2, -22.1, 'land'],
-      ['BRASIL', -52.9, -26.0, 'land'], ['URUGUAY', -55.9, -32.9, 'land'], ['OCÉANO', -57.0, -41.5, 'sea'], ['ATLÁNTICO', -57.0, -42.2, 'sea'],
+      ['BRASIL', -52.9, -26.0, 'land'], ['URUGUAY', -55.9, -32.9, 'land'], ['ISLAS MALVINAS', -59.4, -50.5, 'land'], ['OCÉANO', -57.0, -41.5, 'sea'], ['ATLÁNTICO', -57.0, -42.2, 'sea'],
     ],
     borderNames: { Chile: 'Chile', Bolivia: 'Bolivia', Paraguay: 'Paraguay', Brasil: 'Brasil', Uruguay: 'Uruguay' },
     atlanticCoast: ['buenos-aires', 'rio-negro', 'chubut', 'santa-cruz', 'tierra-del-fuego'],

@@ -1,6 +1,7 @@
 // Construye js/geo-data.js para Argentina a partir de tools/cache.
 // Uso:  node tools/build-geo.js
 // Fuentes: Natural Earth 1:10m admin-1 (dominio público) para las 24 jurisdicciones;
+//          IGN, departamento Islas del Atlántico Sur, para las Islas Malvinas;
 //          geoBoundaries ADM0 (CC0) para los países vecinos.
 const fs = require('fs');
 const path = require('path');
@@ -93,6 +94,13 @@ const provs = raw.features.map((f) => {
   const [id, name] = IDS[f.properties.name] || (() => { throw new Error('Sin id: ' + f.properties.name); })();
   return { id, name, polys: polysOf(f.geometry) };
 }).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+// Islas Malvinas (provincia de Tierra del Fuego): Natural Earth no las trae en la provincia; se toman del IGN.
+// Del departamento Islas del Atlántico Sur solo entran las que caben en el lienzo (las Georgias y Sandwich del Sur quedan muy al este).
+{
+  const ias = readJSON(C('ign-departamentos.json')).features.find((f) => f.properties.in1 === '94021');
+  const malvinas = polysOf(ias.geometry).filter((p) => p[0].every(([lo]) => lo < LON_MAX) && Math.abs(areaRing(p[0])) > 0.001);
+  provs.find((p) => p.id === 'tierra-del-fuego').polys.push(...malvinas.map((p) => [dp(p[0], 0.003)]));
+}
 
 const TOL = 0.004;
 function ringPath(ring) {
@@ -174,7 +182,7 @@ for (const a of provs) {
 }
 out.adjacency = adj; out.borders = borders;
 
-fs.writeFileSync(path.join(ROOT, 'js', 'geo-data.js'), '/* Generado por tools/build-geo.js — no editar a mano.\n   Límites: Natural Earth (dominio público) y geoBoundaries (CC0); referenciales. */\nwindow.EC_GEO = ' + JSON.stringify(out) + ';\n');
+fs.writeFileSync(path.join(ROOT, 'js', 'geo-data.js'), '/* Generado por tools/build-geo.js — no editar a mano.\n   Límites: Natural Earth (dominio público), IGN (Islas Malvinas) y geoBoundaries (CC0); referenciales. */\nwindow.EC_GEO = ' + JSON.stringify(out) + ';\n');
 console.log('lienzo', W, 'x', H, '| geo-data.js', (fs.statSync(path.join(ROOT, 'js', 'geo-data.js')).size / 1024).toFixed(0), 'KB');
 console.log('Avisos de ciudades:', issues.length ? issues.join('; ') : 'ninguno');
 for (const k of Object.keys(adj)) console.log(k.padEnd(20), adj[k].join(', '), '|', (borders[k] || []).join(','));

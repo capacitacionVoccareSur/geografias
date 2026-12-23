@@ -87,7 +87,7 @@
             <div class="extra"><h3>Además: partido, departamento, comuna</h3><p>Es lo mismo con distinto nombre: en la provincia de Buenos Aires se dice <b>partido</b>; en el resto del país, <b>departamento</b>; en la Ciudad de Buenos Aires, <b>comuna</b> (15), aunque en la Capital se pregunta el <b>barrio</b>. Un partido reúne varias localidades: «Quilmes» puede ser el partido o la localidad, por eso se pregunta en orden.</p></div>
             <div class="extra"><h3>Además: el barrio</h3><p>La <b>localidad</b> es el pueblo o la ciudad del domicilio. Dentro de una ciudad grande, el <b>barrio</b> ayuda a ubicarlo (en Buenos Aires, Palermo, Caballito o Flores), pero no reemplaza a la localidad: un barrio no es otra ciudad.</p></div>
           </div>
-          <p class="foot-note" style="margin-top:var(--s5)">Es una ayuda de contexto: la dirección exacta se confirma siempre con el mapa de despacho o la ubicación que comparte el cliente. El mapa no incluye la Antártida ni las islas del Atlántico Sur.</p>
+          <p class="foot-note" style="margin-top:var(--s5)">Es una ayuda de contexto: la dirección exacta se confirma siempre con el mapa de despacho o la ubicación que comparte el cliente. El mapa no incluye la Antártida ni las islas Georgias y Sandwich del Sur.</p>
         </div>
       </section>
 

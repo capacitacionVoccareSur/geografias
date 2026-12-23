@@ -19,7 +19,7 @@ La portada explica, como agregado, que partido, departamento y comuna son lo mis
 ## Diferencias con Ecuador
 - Casos: reporte de asistencias de agosto a octubre de 2026 (8 198 casos, sin los de prueba). Solo se guarda el conteo agregado por lugar y servicio en `tools/data/frecuencia.json`; `tools/build-frecuencia.js` lo cruza con partidos, barrios y localidades.
 - En el sistema, Buenos Aires se carga como «BS. AS. CAPITAL FEDERAL», «BS. AS. GBA» o «BS. AS. INTERIOR», con el barrio o el partido; en el resto del país se carga la localidad.
-- El mapa no incluye la Antártida ni las islas del Atlántico Sur (se aclara en la portada).
+- Las Islas Malvinas aparecen en Tierra del Fuego (departamento Islas del Atlántico Sur, límites del IGN). El mapa no incluye la Antártida ni las Georgias y Sandwich del Sur, que quedan fuera del lienzo (se aclara en la portada).
 - `js/config.js` guarda lo propio del país (proyección, regiones, línea del Trópico de Capricornio). `tools/patch-engine.js` adapta el motor de Ecuador (`js/ec-map.js`, `js/ec-util.js`) cuando se actualiza.
 
 ## Regenerar datos
@@ -38,7 +38,7 @@ node tools/build-relief.js      # relieve (solo si cambia)
 
 ## Fuentes
 - Límites de provincias: Natural Earth (dominio público), referenciales; no sustituyen la cartografía oficial del IGN.
-- Partidos y departamentos: IGN, capa «departamento» (límites oficiales, simplificados para la web), con nombre y provincia de Georef (datos.gob.ar). Son los 512 del país sin la Antártida ni las islas del Atlántico Sur: coinciden uno a uno con el IGN.
+- Partidos y departamentos: IGN, capa «departamento» (límites oficiales, simplificados para la web), con nombre y provincia de Georef (datos.gob.ar). Son los 513 del país sin la Antártida: coinciden uno a uno con el IGN.
 - Localidades: GeoNames cities5000 (CC BY 4.0; población aproximada), revisadas contra el INDEC (BAHRA): `tools/correcciones-localidades.json` corrige nombres, posiciones y duplicados; el nombre de uso común queda como «también». La provincia y el partido de cada localidad salen del polígono del IGN.
 - Barrios: © colaboradores de OpenStreetMap (ODbL).
 - Población y superficie por provincia: INDEC, Censo 2022 (vía Wikipedia).

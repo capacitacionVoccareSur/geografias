@@ -37,7 +37,7 @@
     ['santa-cruz', 'patagonia', 'Río Gallegos', 243943, 337226, ['Santa Cruz'], 'Sur de la Patagonia y segunda provincia más extensa; allí están el glaciar Perito Moreno y El Calafate.'],
     ['santa-fe', 'pampeana', 'Santa Fe', 133007, 3544908, ['Santa Fe'], 'Pampeana, sobre el río Paraná. La capital es Santa Fe, pero la ciudad más grande es Rosario.'],
     ['santiago-del-estero', 'noa', 'Santiago del Estero', 136351, 1060906, ['Santiago', 'del Estero'], 'Llanura del noroeste; las ciudades de Santiago del Estero y La Banda forman una sola área urbana.'],
-    ['tierra-del-fuego', 'patagonia', 'Ushuaia', 21571, 185732, ['Tierra', 'del Fuego'], 'Extremo sur, en la isla Grande de Tierra del Fuego; sus ciudades son Ushuaia y Río Grande.'],
+    ['tierra-del-fuego', 'patagonia', 'Ushuaia', 21571, 185732, ['Tierra', 'del Fuego'], 'Extremo sur, en la isla Grande de Tierra del Fuego; sus ciudades son Ushuaia y Río Grande. A la provincia pertenecen también las Islas Malvinas.'],
     ['tucuman', 'noa', 'San Miguel de Tucumán', 22524, 1731820, ['Tucumán'], 'La provincia más pequeña y una de las más densas; su capital es la mayor ciudad del noroeste.'],
   ];
 

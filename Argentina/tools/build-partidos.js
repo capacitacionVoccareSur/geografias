@@ -34,8 +34,9 @@ function simplify(pts, tol) {
 const provIdOf = (name) => { const n = norm(name); if (n.includes('autonoma')) return 'caba'; if (n.startsWith('tierra del fuego')) return 'tierra-del-fuego'; const g = G.provinces.find((p) => norm(p.name) === n); return g ? g.id : null; };
 
 // ── partidos y departamentos (IGN) ──
-// El mapa no incluye la Antártida ni las islas del Atlántico Sur; la Capital va por barrios (más abajo), no por comunas.
-const FUERA = new Set(['94028', '94021']); // Antártida Argentina, Islas del Atlántico Sur
+// El mapa no incluye la Antártida; de las islas del Atlántico Sur entran las Malvinas (las Georgias y Sandwich quedan fuera del lienzo). La Capital va por barrios (más abajo), no por comunas.
+const FUERA = new Set(['94028']); // Antártida Argentina
+const MALVINAS = '94021'; // departamento Islas del Atlántico Sur
 const OFICIAL = {};
 JSON.parse(fs.readFileSync(path.join(__dirname, 'cache', 'georef', 'departamentos.json'), 'utf8')).departamentos.forEach((d) => (OFICIAL[d.id] = d));
 const IGN = JSON.parse(fs.readFileSync(path.join(__dirname, 'cache', 'ign-departamentos.json'), 'utf8')).features;
@@ -47,17 +48,18 @@ for (const f of IGN) {
   const prov = provIdOf(of.provincia.nombre);
   if (!prov) { report.push('provincia desconocida: ' + of.provincia.nombre); continue; }
   if (prov === 'caba' || FUERA.has(cod)) continue;
-  const ps = polysOf(f.geometry);
+  const ps = polysOf(f.geometry).filter((p) => cod !== MALVINAS || p[0].every(([lo]) => lo < -52));
+  const nombre = cod === MALVINAS ? of.nombre + ' (Malvinas)' : of.nombre;
   const main = ps.map((p) => p[0]).sort((a, b) => Math.abs(area(b)) - Math.abs(area(a)))[0];
   // punto para el nombre: el centroide oficial si cae dentro; si no (forma cóncava), el del polígono mayor o un vértice
   let c = [of.centroide.lon, of.centroide.lat];
   if (!inPolys(c, ps)) { c = centroid(main); if (!inRing(c, main)) c = main[Math.floor(main.length / 2)]; }
   const rings = [];
-  ps.forEach((p) => p.forEach((r) => { const s = simplify(r.map(([x, y]) => project(x, y)), 0.3); if (s.length >= 4 && Math.abs(area(s)) > 0.02) rings.push(s); }));
+  ps.forEach((p) => p.forEach((r) => { const s = simplify(r.map(([x, y]) => project(x, y)), cod === MALVINAS ? 0.6 : 0.3); if (s.length >= 4 && Math.abs(area(s)) > (cod === MALVINAS ? 3 : 0.02)) rings.push(s); }));
   if (!rings.length) { report.push('sin forma: ' + of.nombre); continue; }
   const pc = project(c[0], c[1]);
   partidos.push({
-    id: prov + '--' + slug(of.nombre), name: of.nombre, prov, cod,
+    id: prov + '--' + slug(of.nombre), name: nombre, prov, cod,
     x: r1(pc[0]), y: r1(pc[1]),
     d: rings.map((r) => 'M' + r.map(([x, y]) => r1(x) + ' ' + r1(y)).join('L') + 'Z').join(''),
     _ps: ps, _bb: bboxOf(ps),
