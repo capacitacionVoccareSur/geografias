@@ -1,4 +1,4 @@
-# Geografías
+# Geografías por país
 
 Módulos de consulta sobre la geografía de cada país para ubicar direcciones: mapa interactivo con provincia, ciudad y sector.
 
@@ -6,9 +6,10 @@ Cada país vive en su propia carpeta y es independiente (se abre con su `index.h
 
 | País | Carpeta | Estado |
 |---|---|---|
-| Ecuador | `Ecuador/` | Provincia, ciudad y sector (3 secciones) |
 | Argentina | `Argentina/` | Provincia, partido y localidad en un solo mapa; sección Buenos Aires |
 | Chile | `Chile/` | Región, comuna y ciudad en un solo mapa; sección Gran Santiago (sin casos todavía) |
+| Ecuador | `Ecuador/` | Provincia, ciudad y sector (3 secciones) |
+| Uruguay | `Uruguay/` | Departamento y localidad en un solo mapa; sección Montevideo por barrio (sin casos todavía) |
 
 ## Cómo añadir un país
 
