@@ -9,6 +9,7 @@ Cada país vive en su propia carpeta y es independiente (se abre con su `index.h
 | Argentina | `Argentina/` | Provincia, partido y localidad en un solo mapa; sección Buenos Aires |
 | Chile | `Chile/` | Región, comuna y ciudad en un solo mapa; sección Gran Santiago (sin casos todavía) |
 | Ecuador | `Ecuador/` | Provincia, ciudad y sector (3 secciones) |
+| Perú | `Peru/` | Departamento, provincia y distrito en un solo mapa; sección Lima y Callao (sin casos todavía) |
 | Uruguay | `Uruguay/` | Departamento y localidad en un solo mapa; sección Montevideo por barrio (sin casos todavía) |
 
 ## Cómo añadir un país

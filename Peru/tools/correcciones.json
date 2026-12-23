@@ -1,0 +1,190 @@
+{
+ "_": "Correcciones escritas a mano para build-geo.js. nuevos: distritos creados después de la capa del IGN (sin límite propio en el mapa); distritos: por UBIGEO.",
+ "provincias": {
+  "1003": "Dos de Mayo",
+  "1005": "Huamalíes",
+  "1304": "Chepén",
+  "1305": "Julcán",
+  "1309": "Sánchez Carrión",
+  "1310": "Santiago de Chuco",
+  "1311": "Gran Chimú",
+  "1312": "Virú",
+  "1507": "Huarochirí",
+  "1509": "Oyón",
+  "1604": "Mariscal Ramón Castilla",
+  "1607": "Datem del Marañón",
+  "1802": "General Sánchez Cerro",
+  "2004": "Morropón",
+  "2102": "Azángaro",
+  "2106": "Huancané",
+  "2110": "San Antonio de Putina",
+  "2111": "San Román",
+  "2209": "San Martín",
+  "0103": "Bongará",
+  "0402": "Camaná",
+  "0403": "Caravelí",
+  "0508": "Páucar del Sara Sara",
+  "0510": "Víctor Fajardo",
+  "0511": "Vilcas Huamán",
+  "0603": "Celendín",
+  "0605": "Contumazá",
+  "0608": "Jaén",
+  "0906": "Huaytará"
+ },
+ "distritos": {
+  "100106": { "name": "Quisqui (Kichki)", "wd": "Quisqui" },
+  "100208": { "wd": "Tomayquichua" },
+  "110301": { "name": "Nasca", "wd": "Nazca" },
+  "120129": { "name": "San Agustín de Cajas", "wd": "San Agustín de Cajas" },
+  "120132": { "wd": "San Pedro de Saño" },
+  "120699": { "name": "Mazamari y Pangoa", "une": [ "120604", "120606" ] },
+  "140104": { "name": "Puerto Eten", "wd": "Puerto Eten" },
+  "150118": { "name": "Lurigancho", "wd": "Lurigancho-Chosica" },
+  "150712": { "wd": "San Pedro de Laraos" },
+  "150716": { "wd": "San Antonio de Chaclla" },
+  "151003": { "name": "Allauca", "wd": "Ayauca" },
+  "160303": { "wd": "El Tigre" },
+  "180105": { "name": "San Cristóbal", "wd": "San Cristóbal de Calacoa" },
+  "200114": { "wd": "Tambogrande" },
+  "200503": { "name": "El Arenal", "wd": "El Arenal" },
+  "210502": { "wd": "Capaso" },
+  "220703": { "wd": "Caspizapa" },
+  "220706": { "name": "San Cristóbal", "wd": "San Cristóbal de Puerto Rico" },
+  "230404": { "wd": "Estiquepampa" },
+  "250201": { "wd": "Raimondi" },
+  "010110": { "wd": "Leymebamba" },
+  "030214": { "wd": "San Miguel de Chaccrapampa" },
+  "030216": { "wd": "Talavera de la Reyna" },
+  "030407": { "name": "Ihuayllo", "wd": "Huayllu" },
+  "030506": { "wd": "Chalhuahuacho" },
+  "030602": { "wd": "Anccohuayllo" },
+  "030703": { "wd": "Mariscal Gamarra" },
+  "050103": { "wd": "Acosvinchos" },
+  "050116": { "name": "Andrés Avelino Cáceres Dorregaray", "wd": "Andrés Avelino Cáceres" },
+  "050607": { "wd": "Huacuas" },
+  "050810": { "wd": "Sarasara" },
+  "051101": { "name": "Vilcas Huamán", "wd": "Vilcashuamán" },
+  "060105": { "name": "La Encañada", "wd": "La Encañada" },
+  "060108": { "wd": "Baños del Inca" },
+  "080801": { "wd": "Yauri" },
+  "090312": { "wd": "Seclla" },
+  "090718": { "wd": "Tintaypuncu" },
+  "090709": { "wd": "Distritro de Huaribamba" }
+ },
+ "nuevos": {
+  "120604": { "name": "Mazamari" },
+  "120606": { "name": "Pangoa" },
+  "130112": { "name": "Alto Trujillo" },
+  "160499": { "name": "Santa Rosa de Loreto", "interno": 1 },
+  "180107": { "name": "San Antonio" },
+  "221006": { "name": "Santa Lucía" },
+  "250306": { "name": "Huipoca" },
+  "250307": { "name": "Boquerón" },
+  "030612": { "name": "Ahuayro" },
+  "050413": { "name": "Putis" },
+  "050512": { "name": "Unión Progreso" },
+  "050513": { "name": "Río Magdalena" },
+  "050514": { "name": "Ninabamba" },
+  "050515": { "name": "Patibamba" },
+  "080915": { "name": "Kumpirushiato" },
+  "080916": { "name": "Cielo Punco", "wd": "Cielopunco" },
+  "080917": { "name": "Manitea" },
+  "080918": { "name": "Unión Asháninka", "wd": "Unión Asháninca" },
+  "090724": { "name": "Lambras" },
+  "090725": { "name": "Cochabamba" }
+ },
+ "capitales": {},
+ "capdep": {
+  "amazonas": "Chachapoyas",
+  "ancash": "Huaraz",
+  "apurimac": "Abancay",
+  "arequipa": "Arequipa",
+  "ayacucho": "Ayacucho",
+  "cajamarca": "Cajamarca",
+  "callao": "Callao",
+  "cusco": "Cusco",
+  "huancavelica": "Huancavelica",
+  "huanuco": "Huánuco",
+  "ica": "Ica",
+  "junin": "Huancayo",
+  "la-libertad": "Trujillo",
+  "lambayeque": "Chiclayo",
+  "lima": "Lima",
+  "loreto": "Iquitos",
+  "madre-de-dios": "Puerto Maldonado",
+  "moquegua": "Moquegua",
+  "pasco": "Cerro de Pasco",
+  "piura": "Piura",
+  "puno": "Puno",
+  "san-martin": "Moyobamba",
+  "tacna": "Tacna",
+  "tumbes": "Tumbes",
+  "ucayali": "Pucallpa"
+ },
+ "etiquetas": {
+  "callao": [
+   -77.75,
+   -11.95
+  ]
+ },
+ "limites": {
+  "tumbes": [
+   "Ecuador",
+   "Océano Pacífico"
+  ],
+  "piura": [
+   "Ecuador",
+   "Océano Pacífico"
+  ],
+  "cajamarca": [
+   "Ecuador"
+  ],
+  "amazonas": [
+   "Ecuador"
+  ],
+  "loreto": [
+   "Ecuador",
+   "Colombia",
+   "Brasil"
+  ],
+  "ucayali": [
+   "Brasil"
+  ],
+  "madre-de-dios": [
+   "Brasil",
+   "Bolivia"
+  ],
+  "puno": [
+   "Bolivia"
+  ],
+  "tacna": [
+   "Bolivia",
+   "Chile",
+   "Océano Pacífico"
+  ],
+  "moquegua": [
+   "Océano Pacífico"
+  ],
+  "arequipa": [
+   "Océano Pacífico"
+  ],
+  "ica": [
+   "Océano Pacífico"
+  ],
+  "lima": [
+   "Océano Pacífico"
+  ],
+  "callao": [
+   "Océano Pacífico"
+  ],
+  "ancash": [
+   "Océano Pacífico"
+  ],
+  "la-libertad": [
+   "Océano Pacífico"
+  ],
+  "lambayeque": [
+   "Océano Pacífico"
+  ]
+ }
+}
