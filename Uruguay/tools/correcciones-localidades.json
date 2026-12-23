@@ -1,0 +1,8 @@
+{
+  "_": "Correcciones a OpenStreetMap. Clave: «departamento|nombre en OSM». drop: no es una localidad.",
+  "san-jose|San José": { "name": "San José de Mayo", "aka": "San José" },
+  "maldonado|Balnerario Solís": { "name": "Balneario Solís" },
+  "rocha|La Ribiera": { "name": "La Riviera" },
+  "*|Parque forestal del BSE": { "drop": true },
+  "*|Libertador": { "drop": true }
+}
