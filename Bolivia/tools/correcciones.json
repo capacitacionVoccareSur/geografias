@@ -1,0 +1,28 @@
+{
+ "_": "capa: nombre en la capa de límites → código del municipio (solo los que no coinciden). nombres: nombre de uso común. aka: otros nombres (también sirven para buscar). wd: elemento de Wikidata cuando el nombre no coincide.",
+ "capa": {
+  "Puerto Menor de Rurrenabaque": "080304", "San Ignacio/Beni": "080501", "Santa Ana": "080401", "Villa Vaca Guzmán": "011001", "Alcalá": "010404",
+  "Mojocoya": "010303", "Zudañez": "010301", "Ayopaya": "030301", "Villa Gualberto Villarroel": "031405", "Sipesipe": "030902", "Sicasica": "021301",
+  "Puerto Mayor de Carabuco": "020403", "Jesús de Machaka": "020806", "La (Marka) San Andrés de Machaca": "020805", "Puerto Mayor de Guaqui": "020802",
+  "Tiahuanacu": "020803", "Villa Libertad Licoma": "021006", "Nuestra Señora de La Paz": "020101", "Villa Ancoraimes": "020202", "Corocoro": "020301",
+  "Santiago de Callapa": "020308", "Yunguyo del Litoral": "040504", "Santiago de Huayllamarca": "041601", "Uru Chipaya": "040903", "Andamarca": "041201",
+  "Santa Rosa/Pando": "090401", "San Pedro/Potosi": "050501", "Cotagaita": "050601", "Vitiche": "050602", "Chuquihuta Ayllu Jucumani": "050204",
+  "San Pablo": "051001", "San José": "070501", "Gutiérrez": "070705", "Pampa Grande": "070902", "Ascención de Guarayos": "071501", "San Juan": "070404",
+  "Yapacaní": "070403", "Santa Rosa/Santa Cruz": "070602", "Moromoro": "070803", "Trigal": "070802", "San Ignacio/Santa Cruz": "070301",
+  "San Miguel": "070302", "San Rafael": "070303"
+ },
+ "autonomias": { "TIOC-Raqaypampa": { "name": "Raqaypampa", "prov": "Mizque", "pop": 8056 }, "TIOC-Jatun Ayllu Yura": { "name": "Jatun Ayllu Yura", "prov": "Quijarro", "pop": 5819 } },
+ "nombres": {
+  "010301": "Zudáñez", "010303": "Mojocoya", "010404": "Alcalá", "011001": "Villa Vaca Guzmán", "020803": "Tiwanaku", "070403": "Yapacaní", "070404": "San Juan de Yapacaní",
+  "070705": "Gutiérrez", "070902": "Pampa Grande", "070804": "Postrer Valle"
+ },
+ "aka": {
+  "011001": "Muyupampa", "020803": "Tiahuanaco, Tiahuanacu", "070705": "Kereimba Iyambae", "020101": "Nuestra Señora de La Paz, Chuquiago", "030301": "Ayopaya", "031405": "Villa Gualberto Villarroel",
+  "040903": "Uru Chipaya", "050204": "Ayllu Jucumani", "060303": "Villamontes", "080101": "Santísima Trinidad", "080304": "Rurre", "030902": "Sipesipe", "021301": "Sicasica", "010101": "Chuquisaca, La Plata, Charcas",
+  "070101": "Santa Cruz", "020105": "El Alto de La Paz", "021602": "", "050101": "Villa Imperial"
+ },
+ "wd": { "020803": "Q681960", "030301": "Q1485787", "070403": "Q1108189", "070804": "Q918680", "070902": "Q1108240", "071501": "Q721682" },
+ "capdep": { "chuquisaca": "Sucre", "la-paz": "La Paz", "cochabamba": "Cochabamba", "oruro": "Oruro", "potosi": "Potosí", "tarija": "Tarija", "santa-cruz": "Santa Cruz de la Sierra", "beni": "Trinidad", "pando": "Cobija" },
+ "limites": { "pando": ["Perú", "Brasil"], "beni": ["Brasil"], "la-paz": ["Perú", "Chile"], "oruro": ["Chile"], "potosi": ["Chile", "Argentina"], "tarija": ["Argentina", "Paraguay"], "chuquisaca": ["Paraguay"], "santa-cruz": ["Brasil", "Paraguay"], "cochabamba": [] },
+ "poblacion": { "chuquisaca": 606027, "la-paz": 3030917, "cochabamba": 2016357, "oruro": 571471, "potosi": 861292, "tarija": 534210, "santa-cruz": 3122605, "beni": 488260, "pando": 134194 }
+}

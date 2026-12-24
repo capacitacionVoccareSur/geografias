@@ -7,6 +7,7 @@ Cada país vive en su propia carpeta y es independiente (se abre con su `index.h
 | País | Carpeta | Estado |
 |---|---|---|
 | Argentina | `Argentina/` | Provincia, partido y localidad en un solo mapa; sección Buenos Aires |
+| Bolivia | `Bolivia/` | Departamento, municipio y localidad en un solo mapa; sección Ciudades: Santa Cruz, La Paz, El Alto y Cochabamba por zona (sin casos todavía) |
 | Chile | `Chile/` | Región, comuna y ciudad en un solo mapa; sección Gran Santiago (sin casos todavía) |
 | Ecuador | `Ecuador/` | Provincia, ciudad y sector (3 secciones) |
 | Perú | `Peru/` | Departamento, provincia y distrito en un solo mapa; sección Lima y Callao (sin casos todavía) |
